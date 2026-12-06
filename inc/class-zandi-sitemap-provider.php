@@ -45,8 +45,8 @@ class Zandi_Sitemap_Provider extends WP_Sitemaps_Provider {
 	 * Every URL this provider owns.
 	 *
 	 * Deliberately excluded: /login/, /register/, /logout/ and /panel/, which
-	 * are noindex, and /placement/, which is unannounced and noindex while it
-	 * is being reviewed — see zandi_placement_noindex().
+	 * are noindex. /placement/ is listed only while it is indexable — see
+	 * zandi_placement_noindex() — and only its intro: a result is private.
 	 *
 	 * @return array<int,string>
 	 */
@@ -70,6 +70,11 @@ class Zandi_Sitemap_Provider extends WP_Sitemaps_Provider {
 		// The podcast page, once it is announced — never while it says noindex.
 		if ( function_exists( 'zandi_podcast_noindex' ) && ! zandi_podcast_noindex() ) {
 			$urls[] = zandi_podcast_url();
+		}
+
+		// The placement test's intro, on the same terms.
+		if ( function_exists( 'zandi_placement_noindex' ) && ! zandi_placement_noindex() ) {
+			$urls[] = zandi_placement_url();
 		}
 
 		/**

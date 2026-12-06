@@ -491,6 +491,12 @@ $zandi_sitemap = function () use ( $zandi_map ) {
 };
 $zandi_urls_listed = $zandi_sitemap();
 check_true( 'the sitemap lists all three', in_array( zandi_course_url( 'conversation-a1' ), $zandi_urls_listed, true ) && in_array( zandi_course_url( 'conversation-a2' ), $zandi_urls_listed, true ) && in_array( zandi_course_url( 'conversation-b1' ), $zandi_urls_listed, true ) );
+// Not a conversation course, but this is the test that can read the sitemap.
+check_true( 'the sitemap lists the placement test now it is indexable', in_array( zandi_placement_url(), $zandi_urls_listed, true ) );
+check_true( 'and only its intro, never a result', 1 === count( preg_grep( '#/placement/#', $zandi_urls_listed ) ) );
+add_filter( 'zandi_placement_noindex', '__return_true' );
+check_true( 'and drops it the moment it says noindex', ! in_array( zandi_placement_url(), $zandi_sitemap(), true ) );
+remove_filter( 'zandi_placement_noindex', '__return_true' );
 
 check_true( 'مکالمه A1\'s comparison names all three conversation levels', false !== strpos( render_part( 'compare', $conv ), 'مکالمه <span dir="ltr" class="latin-run">B1</span>' ) );
 check_true( 'and keeps its numbered steps and its arrow', false !== strpos( render_part( 'compare', $conv ), '<ol class="c-path__steps"' ) && false !== strpos( render_part( 'compare', $conv ), 'c-compare__arrow--across' ) );

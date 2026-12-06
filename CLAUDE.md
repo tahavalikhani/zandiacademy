@@ -1148,30 +1148,25 @@ Full detail in [`README.md`](README.md).
   point is the chip above it repeated. The row owns its own `overflow-x`, so ten
   sittings on a 360px screen scroll inside the card rather than making the page
   scroll sideways.
-- **The placement test's one public link is the homepage hero** (owner,
-  6 December 2026). Until then `/placement/` had no link anywhere. It still has
-  no menu item and no footer column, and it is still `noindex`: the other launch
-  steps are named on `zandi_placement_noindex()` in `inc/placement.php`, and
-  they are the owner's decision. A page linked from the homepage that tells
-  search engines to stay away is a half-launch, so ask her about it rather than
-  leaving it that way. It is open to everyone for now;
-  `zandi_placement_requires_login()` is the single line that closes it to
-  students, and nothing else has to change when it flips.
-- **The hero has three ways in, one for each kind of visitor** (owner,
-  6 December 2026): «شروع زبان فرانسه (از صفر)» to `/courses/a1/`, «قبلا زبان
-  فرانسه خوندم» with «A2 - B1» under it to `/courses/`, and «تعیین سطح رایگان»
-  to `/placement/`. The labels are too long for two pills to share a row on a
-  phone, so the second and third are `btn--tile`, side by side under the wide
-  first one. A tile is a button that may wrap, with an optional second line
-  (`note`). She chose this from three layouts, and **the test tile in green**
-  from four colours. `btn--emerald` is a pale green ground, a green hairline
-  and a green dot (`'dot' => true`), with navy text. It is the same green as
-  the live dot on the interview card over her photo. Like the course pages'
-  gold, it is a bounded exception to the palette: it is not to be a fill, and
-  not to be reused for a second component. The test tile has **no second
-  line**. «۳۰ سوال، حدود ۱۲ دقیقه» was mocked up under it, and she asked for it
-  to go. `tests/test-hero.php` pins the destinations, the order of «A2 - B1»,
-  the green, and the missing line.
+- **The placement test is open to search engines and in the sitemap, and
+  nothing on the site links to it** (owner, 6 December 2026: «google should be
+  able to find everything»). `zandi_placement_noindex()` returns false, so the
+  intro is indexable and `Zandi_Sitemap_Provider` lists it. A page of questions
+  and every result and report stay `noindex` whatever that function says,
+  because a result carries one person's score (`zandi_placement_head()`). A
+  homepage hero button to it was built and taken off the same day, at her
+  request. A menu item, and whether `zandi_placement_requires_login()` should
+  close it to students, are still her call. It is open to everyone for now,
+  and that one line is all that has to change when it flips.
+- **The homepage hero has two buttons** (owner, 6 December 2026): «شروع زبان
+  فرانسه (از صفر)», filled, to `/courses/a1/`, and «قبلا زبان فرانسه خوندم»,
+  outlined, to `/courses/`. They replaced «دوره‌ها رو ببین» and «روش تدریسم رو
+  ببین». The markup and the layout are the old ones; only the words and the
+  destinations changed. The same day she was shown a third button to the
+  placement test, and «A2 - B1» under the second, laid out as two-line tiles,
+  with the test tile in green. She chose that, then **took both back off**.
+  Do not bring either back without her asking. `tests/test-hero.php` pins two
+  buttons, her exact words with nothing after them, and their destinations.
 - **The placement test is scored in PHP, never in the browser.** The answer key
   stays on the server, the result has to be storable against an account, and
   with scripts off the page is a working thirty-question form. Options are
@@ -1310,8 +1305,9 @@ means four things together: drop it from `zandi_sections()`, add it there, bump
 data that described it (`zandi_schema_faq()` now takes the URL it is on, because
 a `FAQPage` node whose `@id` is a 301 is a structured-data error that costs the
 rich result site-wide).
-**The placement test is built, and linked only from the homepage hero** —
-`/placement/`, still `noindex`. See the rule above before touching it.
+**The placement test is built and indexable since 6 December 2026** —
+`/placement/`, in the sitemap but linked from nowhere on the site. See the rule
+above before touching it.
 **`/free-podcast/` is built (27 September 2026)** — the signup gift, linked from
 the owner's own posts rather than the menu. It followed `/podcast/`'s `noindex`
 and so became indexable with it on 29 October 2026. See the rule above before

@@ -302,16 +302,11 @@ function zandi_hero() {
 			'title'       => 'فرانسوی رو آسون یاد بگیر!',
 			'description' => 'من شیما زندی‌ام، توی پاریس زندگی می‌کنم و فرانسه درس می‌دم. اینجا از جلسه اول حرف می‌زنی، حتی اگه غلط باشه. چون غلط گفتن قدم اوله، سکوت هیچ قدمی نیست.',
 			/*
-			 * THREE WAYS IN, ONE FOR EACH KIND OF VISITOR (owner, 6 December 2026).
-			 * Someone starting from nothing goes straight to A1; someone who has
-			 * studied before goes to the catalogue to choose A2 or B1; someone who
-			 * does not know which of those they are takes the free test.
-			 *
-			 * `note` is the button's second line. The level codes are kept out of
-			 * the label and go through zandi_bidi() in zandi_button(), so «A2 - B1»
-			 * is one left-to-right island and never reads «B1 - A2». The test has
-			 * no note: «۳۰ سوال، حدود ۱۲ دقیقه» was tried under it and the owner
-			 * asked for it to go (6 December 2026).
+			 * TWO WAYS IN (owner, 6 December 2026). Someone starting from nothing
+			 * goes straight to A1; someone who has studied before goes to the
+			 * catalogue to choose. These replaced «دوره‌ها رو ببین» and «روش تدریسم
+			 * رو ببین». A third button to the placement test, and «A2 - B1» on the
+			 * second, were both tried the same day and taken back off by the owner.
 			 */
 			'primary'     => array(
 				'label' => 'شروع زبان فرانسه (از صفر)',
@@ -319,20 +314,8 @@ function zandi_hero() {
 			),
 			'secondary'   => array(
 				'label' => 'قبلا زبان فرانسه خوندم',
-				'note'  => 'A2 - B1',
 				'url'   => zandi_section_url( 'courses' ),
 			),
-			/*
-			 * The guard is for the test stub, which does not always load
-			 * inc/placement.php. functions.php always does, so on the site this
-			 * button is never missing; an empty array simply draws no button.
-			 */
-			'placement'   => function_exists( 'zandi_placement_url' )
-				? array(
-					'label' => 'تعیین سطح رایگان',
-					'url'   => zandi_placement_url(),
-				)
-				: array(),
 			/*
 			 * The three ticked lines under the buttons are gone. Everything they
 			 * said is said again a few hundred pixels further down — the stats

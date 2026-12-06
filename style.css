@@ -3,7 +3,7 @@ Theme Name: Zandi Academy
 Theme URI: https://github.com/tahavalikhani/zandiacademy
 Author: Zandi Academy
 Description: قالب اختصاصی آکادمی زندی — آموزش تخصصی زبان فرانسه. طراحی مینیمال و پریمیوم با پشتیبانی کامل از راست‌به‌چپ و فونت وزیرمتن.
-Version: 1.6.5
+Version: 1.6.6
 Requires at least: 6.0
 Tested up to: 6.7
 Requires PHP: 7.4
@@ -69,8 +69,6 @@ Tags: rtl-language-support, education, custom-menu, translation-ready, one-colum
 	--ink: #111111;
 	--success: #16a34a;
 	--emerald-50: #ecfdf5;
-	--emerald-100: #d1fae5;
-	--emerald-200: #a7f3d0;
 	--amber-400: #fbbf24;
 
 	--hairline: rgba(227, 234, 244, 0.8);
@@ -276,7 +274,6 @@ body :is(p, li, dd, dt, blockquote, td, th, label, legend, summary, figcaption, 
 	.no-results,
 	.empty-note,
 	.c-section__head,
-	.btn--tile,
 	.c-btn,
 	.c-empty,
 	.c-perk,
@@ -564,86 +561,6 @@ body :is(p, li, dd, dt, blockquote, td, th, label, legend, summary, figcaption, 
 .btn--outline-on-dark:hover {
 	background: rgba(255, 255, 255, 0.1);
 	box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.6);
-}
-
-/*
- * A two-line button: a label, and under it a short note (a level range).
- * Without a note it is one line, centred in the same height as its neighbour. Rounded like a card rather than a pill, because a pill's
- * half-circle ends swallow the corners of a second line, and allowed to wrap,
- * because it exists for labels too long to share a row as pills.
- */
-.btn--tile {
-	height: auto;
-	min-height: 4.25rem;
-	/*
-	 * Narrow sides on purpose: the text is centred, so the inline padding is
-	 * only a floor, and at 0.875rem «قبلا زبان فرانسه خوندم» broke onto two
-	 * lines in a 154px tile on a 360px phone. At 0.5rem it holds one line.
-	 */
-	padding: 0.625rem 0.5rem;
-	border-radius: var(--radius-soft);
-	font-size: 0.9375rem;
-	line-height: 1.6;
-	white-space: normal;
-	text-align: center;
-}
-
-/*
- * GREEN, AND ONLY HERE. The hero's «تعیین سطح رایگان» tile, chosen by the owner
- * on 6 December 2026 from four mock-ups (navy with a red dot, a red «رایگان»
- * label, this, and the course pages' gold). It is the same green as the live
- * dot on the interview card over her photograph, a few hundred pixels away, so
- * the hero does not gain a colour it did not already carry.
- *
- * A bounded exception to the navy-and-red palette, like the gold of .c-perk:
- * the green is a pale ground, a hairline and a dot, and the text stays navy.
- * Do not fill a button with it, and do not reuse it for a second component —
- * a site where every secondary action has its own colour has no hierarchy.
- */
-.btn--emerald {
-	background: var(--emerald-50);
-	color: var(--navy-700);
-	box-shadow: inset 0 0 0 1px var(--emerald-200);
-}
-
-.btn--emerald:hover {
-	background: var(--emerald-100);
-	transform: translateY(-2px);
-}
-
-.btn--emerald .btn__dot {
-	background: var(--success);
-}
-
-.btn__text {
-	display: flex;
-	flex-direction: column;
-	align-items: center;
-	gap: 0.125rem;
-	min-width: 0;
-}
-
-.btn__label {
-	display: inline-flex;
-	align-items: center;
-	gap: 0.4375rem;
-	text-wrap: balance;
-}
-
-.btn__note {
-	font-size: 0.75rem;
-	font-weight: 500;
-	line-height: 1.5;
-	color: var(--navy-500);
-}
-
-/* The logo's dot: the one place red may appear on a button. A variant may recolour it. */
-.btn__dot {
-	flex: none;
-	width: 0.5rem;
-	height: 0.5rem;
-	border-radius: var(--radius-pill);
-	background: var(--rouge-500);
 }
 
 .btn__icon {
@@ -1298,27 +1215,17 @@ body :is(p, li, dd, dt, blockquote, td, th, label, legend, summary, figcaption, 
 	}
 }
 
-/*
- * The start button across the top, two tiles under it. The grid is as wide as
- * its widest row on a tablet and a laptop — `.hero__content` aligns its
- * children to the start, so `width: auto` shrinks to fit — and the two 1fr
- * columns stay equal, so the tiles never come out lopsided because one label
- * is longer. The start button stretches to that width.
- */
 .hero__actions {
-	display: grid;
-	grid-template-columns: repeat(2, minmax(0, 1fr));
+	display: flex;
+	flex-direction: column;
 	gap: 0.75rem;
 	width: 100%;
 }
 
-.hero__actions > .hero__start,
-.hero__actions > .btn:last-child:nth-child(2) {
-	grid-column: 1 / -1;
-}
-
 @media (min-width: 640px) {
 	.hero__actions {
+		flex-direction: row;
+		align-items: center;
 		width: auto;
 	}
 }

@@ -18,7 +18,7 @@ defined( 'ABSPATH' ) || exit;
  * updater) reads the header, not this constant, so a header that never moves is
  * a theme that never looks updated.
  */
-define( 'ZANDI_VERSION', '1.6.5' );
+define( 'ZANDI_VERSION', '1.6.6' );
 
 /*
  * Bumped whenever a rewrite rule changes, so zandi_maybe_flush_rewrites() knows
@@ -1490,8 +1490,8 @@ add_action( 'wp_enqueue_scripts', 'zandi_panel_assets', 20 );
 /* =========================================================================
  * The placement test — /placement/
  *
- * NOT LINKED FROM ANYWHERE YET, on purpose: no menu item, no footer column, no
- * homepage section, and noindex while it is being reviewed. Everything the
+ * No menu item, footer column or homepage section points at it yet, but since
+ * 6 December 2026 search engines may index the intro. Everything the
  * feature knows about itself lives in inc/placement.php; this block is only the
  * wiring WordPress needs — the template, the head tags, the body class and the
  * two assets.
@@ -1578,9 +1578,9 @@ add_action( 'wp_enqueue_scripts', 'zandi_placement_assets', 20 );
 /**
  * Head tags for the placement test.
  *
- * `noindex` is the point of this function while the page is unannounced — see
- * zandi_placement_noindex() for the three steps that launch it. The result state
- * stays noindex whatever happens: those URLs carry one person's result.
+ * The intro is indexable since 6 December 2026 — see zandi_placement_noindex().
+ * The result state stays noindex whatever happens: those URLs carry one
+ * person's result.
  *
  * @return void
  */
@@ -1601,8 +1601,8 @@ function zandi_placement_head() {
 	 *           nothing on it worth following, whatever the setting says.
 	 *   test    a page of questions mid-flight. Never indexed either; the
 	 *           intro is the address that should rank.
-	 *   intro   noindex only while the page is unannounced. This is the line
-	 *           zandi_placement_noindex() exists to flip at launch.
+	 *   intro   noindex only while zandi_placement_noindex() says so. It has
+	 *           said false since 6 December 2026.
 	 */
 	if ( 'result' === $state || 'report' === $state ) {
 		echo '<meta name="robots" content="noindex, nofollow">' . "\n";

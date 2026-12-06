@@ -17,7 +17,7 @@ php tests/test-reviews.php    # the students' own words, pinned by content hash
 php tests/test-conversation.php  # a course page anyone can read and nobody can buy yet
 php tests/test-dictionary.php    # /dictionary/: filing keys against the built data, every view
 php tests/test-free-podcast.php  # who the signup gift reaches, from every way into /register/
-php tests/test-hero.php          # the homepage's three ways in: where each goes, and in what order
+php tests/test-hero.php          # the homepage's two buttons: their words, and where each goes
 ```
 
 `test-sections.php` and `test-conversation.php` are the two that load

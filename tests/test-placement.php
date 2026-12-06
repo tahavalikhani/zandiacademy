@@ -35,6 +35,9 @@ function check_true( $label, $got ) {
 	++$fail; echo "  FAIL $label\n";
 }
 
+echo "\n— Open to search engines —\n";
+check( 'the intro is indexable — the owner: «google should be able to find everything»', zandi_placement_noindex(), false );
+
 echo "\n— Where each button in the panel points —\n";
 check( 'the retake button asks for the test, not the intro', zandi_placement_url( 'start' ), 'https://example.test/placement/?start=1' );
 check( 'and ?start=1 is the state that renders the test', zandi_placement_state_for( array( 'start' => '1' ) ), 'test' );

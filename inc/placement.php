@@ -8,10 +8,9 @@
  * inc/data/questions.json, which is reproduced verbatim and MUST NOT be edited
  * here: nothing in this file rewrites a stem, an option or an answer.
  *
- * NOT LINKED FROM THE SITE YET, ON PURPOSE. The route exists and the page works,
- * but no menu, footer column or homepage section points at it, and
- * zandi_placement_noindex() keeps it out of search results. Launching it means
- * three deliberate steps, listed on that function.
+ * OPEN TO SEARCH ENGINES SINCE 6 DECEMBER 2026, and in the sitemap, though
+ * still with no menu item, footer column or homepage link pointing at it. See
+ * zandi_placement_noindex().
  *
  * ── Why the test is scored on the server ──────────────────────────────────
  *
@@ -173,9 +172,9 @@ function zandi_placement_report_requires_account() {
  *
  * GATED ON THE SAME CAPABILITY AS THE STUDENTS SCREEN, checked on every call
  * rather than trusted from a link. A student passing ?student=7 by hand gets 0
- * and sees their own report, exactly as before. The report already carries
- * `noindex` in every state — see zandi_placement_noindex() — so no crawler
- * follows this either.
+ * and sees their own report, exactly as before. The report is `noindex,
+ * nofollow` whatever zandi_placement_noindex() says — see
+ * zandi_placement_head() — so no crawler follows this either.
  *
  * @return int Student ID, or 0.
  */
@@ -260,21 +259,22 @@ function zandi_placement_requires_login() {
 /**
  * Whether to ask search engines to stay away.
  *
- * TRUE FOR NOW. Until 6 December 2026 the page was linked from nowhere. Its
- * one link now is the homepage hero's «تعیین سطح رایگان» button, which the
- * owner asked for, so visitors are already sent here. Whether search engines
- * may index it is still her call, and a homepage link to a noindex page is a
- * half-launch: ask her rather than leave it that way.
+ * FALSE SINCE 6 DECEMBER 2026. The owner: «google should be able to find
+ * everything». This opens the intro page only, and puts it in the sitemap
+ * (Zandi_Sitemap_Provider asks this function). A page of questions and every
+ * result and report stay noindex whatever this returns, because a result
+ * carries one person's score. See zandi_placement_head().
  *
- * TO LAUNCH THE TEST, three deliberate steps:
- *   1. return false here (or filter `zandi_placement_noindex`),
- *   2. add «تعیین سطح رایگان» to zandi_navigation() in inc/content.php,
- *   3. decide whether zandi_placement_requires_login() should now be true.
+ * Of the three launch steps this used to list, this was the first. The other
+ * two are still open, and both are the owner's call:
+ *   - a «تعیین سطح رایگان» item in zandi_navigation() in inc/content.php.
+ *     A button in the homepage hero was tried the same day and taken off.
+ *   - whether zandi_placement_requires_login() should now be true.
  *
  * @return bool
  */
 function zandi_placement_noindex() {
-	return (bool) apply_filters( 'zandi_placement_noindex', true );
+	return (bool) apply_filters( 'zandi_placement_noindex', false );
 }
 
 /**
