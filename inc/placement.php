@@ -260,8 +260,11 @@ function zandi_placement_requires_login() {
 /**
  * Whether to ask search engines to stay away.
  *
- * TRUE FOR NOW. The page is not linked from anywhere and is not announced, so
- * an indexed copy would be a half-finished page found by strangers.
+ * TRUE FOR NOW. Until 6 December 2026 the page was linked from nowhere. Its
+ * one link now is the homepage hero's «تعیین سطح رایگان» button, which the
+ * owner asked for, so visitors are already sent here. Whether search engines
+ * may index it is still her call, and a homepage link to a noindex page is a
+ * half-launch: ask her rather than leave it that way.
  *
  * TO LAUNCH THE TEST, three deliberate steps:
  *   1. return false here (or filter `zandi_placement_noindex`),
@@ -1447,6 +1450,32 @@ add_action( 'template_redirect', 'zandi_placement_handle_submit' );
  * بپرس» and zandi_support_url() carry that, and only /contact/ knows what the
  * channel actually is.
  * ====================================================================== */
+
+/**
+ * «۳۰ سوال، حدود ۱۲ دقیقه» — the test's size, for a link to it.
+ *
+ * Read from the bank rather than written out, so the homepage cannot go on
+ * promising thirty questions after the bank changes. The intro page states the
+ * same two numbers from the same source.
+ *
+ * @return string '' when the bank is missing, so nothing false is printed.
+ */
+function zandi_placement_facts() {
+	$data      = zandi_placement_data();
+	$questions = count( zandi_placement_questions() );
+	$minutes   = isset( $data['estimatedMinutes'] ) ? (int) $data['estimatedMinutes'] : 12;
+
+	if ( ! $questions ) {
+		return '';
+	}
+
+	/*
+	 * A Persian comma, not a middot: «۰» is drawn as a dot, so «۳۰ سوال · …»
+	 * set small sits one glyph away from reading as a stray zero. The intro
+	 * page punctuates the same pair the same way.
+	 */
+	return sprintf( '%s سوال، حدود %s دقیقه', zandi_fa_digits( $questions ), zandi_fa_digits( $minutes ) );
+}
 
 /**
  * Copy for the page in all three of its states.

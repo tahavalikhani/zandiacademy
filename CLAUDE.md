@@ -1148,12 +1148,30 @@ Full detail in [`README.md`](README.md).
   point is the chip above it repeated. The row owns its own `overflow-x`, so ten
   sittings on a 360px screen scroll inside the card rather than making the page
   scroll sideways.
-- **The placement test is built but deliberately not linked.** `/placement/` is
-  a real route with no menu item, no footer column, no homepage section, and
-  `noindex` while it is reviewed. Three steps launch it, all named on
-  `zandi_placement_noindex()` in `inc/placement.php`. It is open to everyone for
-  now; `zandi_placement_requires_login()` is the single line that closes it to
+- **The placement test's one public link is the homepage hero** (owner,
+  6 December 2026). Until then `/placement/` had no link anywhere. It still has
+  no menu item and no footer column, and it is still `noindex`: the other launch
+  steps are named on `zandi_placement_noindex()` in `inc/placement.php`, and
+  they are the owner's decision. A page linked from the homepage that tells
+  search engines to stay away is a half-launch, so ask her about it rather than
+  leaving it that way. It is open to everyone for now;
+  `zandi_placement_requires_login()` is the single line that closes it to
   students, and nothing else has to change when it flips.
+- **The hero has three ways in, one for each kind of visitor** (owner,
+  6 December 2026): «شروع زبان فرانسه (از صفر)» to `/courses/a1/`, «قبلا زبان
+  فرانسه خوندم» with «A2 - B1» under it to `/courses/`, and «تعیین سطح رایگان»
+  to `/placement/`. The labels are too long for two pills to share a row on a
+  phone, so the second and third are `btn--tile`: a two-line button, a label
+  and a `note`, side by side under the wide first one. The test's note,
+  «۳۰ سوال، حدود ۱۲ دقیقه», is counted from the question bank by
+  `zandi_placement_facts()`, never typed in. The test tile is `btn--tonal` with
+  the logo's red dot (`'dot' => true`). That dot is the only red a button may
+  carry, which is why it, rather than a new colour, is what sets the test
+  apart. **This layout is still a proposal.** The owner was shown three layouts
+  and four colours for the test tile (green and gold among them) and has not
+  picked yet. Rewrite this bullet when she does. `tests/test-hero.php` pins the
+  three destinations and the order of the level codes, which every layout
+  shares.
 - **The placement test is scored in PHP, never in the browser.** The answer key
   stays on the server, the result has to be storable against an account, and
   with scripts off the page is a working thirty-question form. Options are
@@ -1292,8 +1310,8 @@ means four things together: drop it from `zandi_sections()`, add it there, bump
 data that described it (`zandi_schema_faq()` now takes the URL it is on, because
 a `FAQPage` node whose `@id` is a 301 is a structured-data error that costs the
 rich result site-wide).
-**The placement test is built and unlinked** — `/placement/`, awaiting the
-owner's review before it is announced. See the rule above before touching it.
+**The placement test is built, and linked only from the homepage hero** —
+`/placement/`, still `noindex`. See the rule above before touching it.
 **`/free-podcast/` is built (27 September 2026)** — the signup gift, linked from
 the owner's own posts rather than the menu. It followed `/podcast/`'s `noindex`
 and so became indexable with it on 29 October 2026. See the rule above before

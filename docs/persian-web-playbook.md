@@ -355,6 +355,12 @@ emails and phone numbers in contact blocks, and user reviews.
   prints «تومان» as numeric entities (`&#x62A;…`), and a blind replace turned
   them into invalid entities that printed as raw text. Split on tags and
   entities first, then convert only the text in between.
+- **Persian zero is a dot, so don't put a middot next to a number.** «۰» is
+  drawn as a small dot at mid-height, which is exactly what «·» looks like.
+  «نسخه ۱ · پیشنهاد» reads as «نسخه ۱۰ پیشنهاد», and set small, «۳۰ سوال ·
+  ۱۲ دقیقه» can read as having an extra zero. Between Persian phrases that
+  carry numbers, use the Persian comma «،». The middot is still fine between
+  Latin codes («A1 · A2 · B1»).
 - **Browser-drawn counters can't be reached from PHP.** Use
   `list-style-type: persian` on ordered lists, or they number in Latin.
 - **Thousands separator:** the reference project formats numbers with

@@ -53,6 +53,11 @@ function zandi_fa_number( $value ) {
  *     @type string $sr_label Optional screen-reader-only label replacing $label
  *                            for assistive tech, for repeated actions in a grid.
  *     @type array  $attrs    Extra HTML attributes as name => value.
+ *     @type string $note     Optional second, smaller line under the label —
+ *                            a level range or a fact about the destination.
+ *                            Goes through zandi_bidi(), so «A2 - B1» stays in
+ *                            order. Pair it with size 'tile'.
+ *     @type bool   $dot      Whether to lead the label with the brand's red dot.
  * }
  * @return void
  */
@@ -70,6 +75,8 @@ function zandi_button( $args = array() ) {
 			'type'     => 'button',
 			'sr_label' => '',
 			'attrs'    => array(),
+			'note'     => '',
+			'dot'      => false,
 		)
 	);
 
@@ -94,6 +101,23 @@ function zandi_button( $args = array() ) {
 	// A leading icon reads before the label in the flex row.
 	if ( $args['icon_before'] ) {
 		$label_markup = zandi_get_icon( $args['icon_before'], array( 'class' => 'btn__icon' ) ) . $label_markup;
+	}
+
+	/*
+	 * The red dot is the logo's dot — the one place red is allowed — so it is
+	 * the only colour a button may borrow to stand apart from its neighbours.
+	 */
+	if ( $args['dot'] ) {
+		$label_markup = '<span class="btn__dot" aria-hidden="true"></span>' . $label_markup;
+	}
+
+	// A second line: the label and the dot stay together on the first.
+	if ( $args['note'] ) {
+		$label_markup = sprintf(
+			'<span class="btn__text"><span class="btn__label">%1$s</span><span class="btn__note">%2$s</span></span>',
+			$label_markup,
+			zandi_bidi( $args['note'] )
+		);
 	}
 
 	if ( $args['url'] ) {

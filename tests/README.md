@@ -1,6 +1,6 @@
 # tests
 
-Thirteen command-line scripts that run parts of the theme without a WordPress
+Fourteen command-line scripts that run parts of the theme without a WordPress
 install, so a change can be checked before it is deployed.
 
 ```
@@ -16,6 +16,8 @@ php tests/test-media.php      # finding an uploaded file by the name the owner t
 php tests/test-reviews.php    # the students' own words, pinned by content hash
 php tests/test-conversation.php  # a course page anyone can read and nobody can buy yet
 php tests/test-dictionary.php    # /dictionary/: filing keys against the built data, every view
+php tests/test-free-podcast.php  # who the signup gift reaches, from every way into /register/
+php tests/test-hero.php          # the homepage's three ways in: where each goes, and in what order
 ```
 
 `test-sections.php` and `test-conversation.php` are the two that load

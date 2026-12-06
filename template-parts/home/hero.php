@@ -58,6 +58,16 @@ $hero = zandi_hero();
 
 				<p class="hero__description"><?php echo zandi_bidi( $hero['description'] ); ?></p>
 
+				<?php
+				/*
+				 * One wide button for someone starting from nothing, and under it
+				 * two smaller ones side by side for everyone else: the catalogue,
+				 * and the free test for those who do not know their level. The
+				 * pairing is the point — both are for someone who has studied
+				 * before. The labels are too long to share a row as pills, so the
+				 * two are tiles that wrap, each with a short second line.
+				 */
+				?>
 				<div class="hero__actions">
 					<?php
 					zandi_button(
@@ -65,20 +75,29 @@ $hero = zandi_hero();
 							'label' => $hero['primary']['label'],
 							'url'   => $hero['primary']['url'],
 							'size'  => 'lg',
-							'class' => 'btn--block btn--block-mobile',
+							'class' => 'hero__start',
 							'icon'  => zandi_arrow_forward(),
 						)
 					);
 
-					zandi_button(
-						array(
-							'label'   => $hero['secondary']['label'],
-							'url'     => $hero['secondary']['url'],
-							'variant' => 'secondary',
-							'size'    => 'lg',
-							'class'   => 'btn--block btn--block-mobile',
-						)
-					);
+					foreach ( array( 'secondary', 'placement' ) as $zandi_hero_key ) {
+						if ( empty( $hero[ $zandi_hero_key ]['url'] ) ) {
+							continue;
+						}
+
+						$zandi_hero_test = 'placement' === $zandi_hero_key;
+
+						zandi_button(
+							array(
+								'label'   => $hero[ $zandi_hero_key ]['label'],
+								'note'    => isset( $hero[ $zandi_hero_key ]['note'] ) ? $hero[ $zandi_hero_key ]['note'] : '',
+								'url'     => $hero[ $zandi_hero_key ]['url'],
+								'variant' => $zandi_hero_test ? 'tonal' : 'secondary',
+								'size'    => 'tile',
+								'dot'     => $zandi_hero_test,
+							)
+						);
+					}
 					?>
 				</div>
 
