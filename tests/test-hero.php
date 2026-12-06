@@ -66,16 +66,17 @@ check_true( 'the old «روش تدریسم رو ببین» is gone', false === s
 echo "\n— The level range reads in order —\n";
 check_true( '«A2 - B1» is one left-to-right island, so it never reads «B1 - A2»', false !== strpos( $actions, '<span dir="ltr" class="latin-run">A2 - B1</span>' ) );
 
-echo "\n— The test's size is the bank's, not a number typed in —\n";
-$count = count( zandi_placement_questions() );
-check_true( 'the bank is there to count', $count > 0 );
-check_true( 'the note states its question count', false !== strpos( $actions, zandi_fa_digits( $count ) . ' سوال' ) );
-check_true( 'with a Persian comma — a middot beside «۰» reads as another zero', false === strpos( zandi_placement_facts(), '·' ) );
-check_true( 'red appears only as the dot, and only on the test', 1 === substr_count( $actions, 'btn__dot' ) && false !== strpos( substr( $actions, strrpos( $actions, '<a ' ) ), 'btn__dot' ) );
+echo "\n— The test's tile: green, with a dot and nothing under it —\n";
+$test = substr( $actions, strrpos( $actions, '<a ' ) );
+check_true( 'the test is the green tile', false !== strpos( $test, 'btn--emerald btn--tile' ) );
+check_true( 'and the only one', 1 === substr_count( $actions, 'btn--emerald' ) );
+check_true( 'only the test carries a dot', 1 === substr_count( $actions, 'btn__dot' ) && false !== strpos( $test, 'btn__dot' ) );
+check_true( 'no second line under it — the owner took «۳۰ سوال، حدود ۱۲ دقیقه» off', false === strpos( $test, 'btn__note' ) && false === strpos( $actions, 'دقیقه' ) );
 
 echo "\n— Layout —\n";
 $css = file_get_contents( $theme . '/style.css' );
 check_true( 'the tiles are in style.css\'s text-align restore list', (bool) preg_match( '/:is\([^{]*\.btn--tile,/s', $css ) );
+check_true( 'the green dot overrides the red one', false !== strpos( $css, ".btn--emerald .btn__dot {\n\tbackground: var(--success);" ) );
 
 echo "\n" . $pass . ' passed, ' . $fail . " failed\n";
 exit( $fail ? 1 : 0 );

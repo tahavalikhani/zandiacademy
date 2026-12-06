@@ -57,7 +57,8 @@ function zandi_fa_number( $value ) {
  *                            a level range or a fact about the destination.
  *                            Goes through zandi_bidi(), so «A2 - B1» stays in
  *                            order. Pair it with size 'tile'.
- *     @type bool   $dot      Whether to lead the label with the brand's red dot.
+ *     @type bool   $dot      Whether to lead the label with a dot. Red, the
+ *                            logo's dot, unless the variant recolours it.
  * }
  * @return void
  */
@@ -104,8 +105,8 @@ function zandi_button( $args = array() ) {
 	}
 
 	/*
-	 * The red dot is the logo's dot — the one place red is allowed — so it is
-	 * the only colour a button may borrow to stand apart from its neighbours.
+	 * Red by default: the logo's dot, the one place red is allowed. A variant
+	 * with an accent of its own recolours it — .btn--emerald does.
 	 */
 	if ( $args['dot'] ) {
 		$label_markup = '<span class="btn__dot" aria-hidden="true"></span>' . $label_markup;

@@ -65,7 +65,8 @@ $hero = zandi_hero();
 				 * and the free test for those who do not know their level. The
 				 * pairing is the point — both are for someone who has studied
 				 * before. The labels are too long to share a row as pills, so the
-				 * two are tiles that wrap, each with a short second line.
+				 * two are tiles that wrap. The test's tile is green, the owner's pick
+				 * of four (6 December 2026) — see .btn--emerald in style.css.
 				 */
 				?>
 				<div class="hero__actions">
@@ -92,7 +93,7 @@ $hero = zandi_hero();
 								'label'   => $hero[ $zandi_hero_key ]['label'],
 								'note'    => isset( $hero[ $zandi_hero_key ]['note'] ) ? $hero[ $zandi_hero_key ]['note'] : '',
 								'url'     => $hero[ $zandi_hero_key ]['url'],
-								'variant' => $zandi_hero_test ? 'tonal' : 'secondary',
+								'variant' => $zandi_hero_test ? 'emerald' : 'secondary',
 								'size'    => 'tile',
 								'dot'     => $zandi_hero_test,
 							)

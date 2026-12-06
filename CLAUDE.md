@@ -1161,17 +1161,17 @@ Full detail in [`README.md`](README.md).
   6 December 2026): «شروع زبان فرانسه (از صفر)» to `/courses/a1/`, «قبلا زبان
   فرانسه خوندم» with «A2 - B1» under it to `/courses/`, and «تعیین سطح رایگان»
   to `/placement/`. The labels are too long for two pills to share a row on a
-  phone, so the second and third are `btn--tile`: a two-line button, a label
-  and a `note`, side by side under the wide first one. The test's note,
-  «۳۰ سوال، حدود ۱۲ دقیقه», is counted from the question bank by
-  `zandi_placement_facts()`, never typed in. The test tile is `btn--tonal` with
-  the logo's red dot (`'dot' => true`). That dot is the only red a button may
-  carry, which is why it, rather than a new colour, is what sets the test
-  apart. **This layout is still a proposal.** The owner was shown three layouts
-  and four colours for the test tile (green and gold among them) and has not
-  picked yet. Rewrite this bullet when she does. `tests/test-hero.php` pins the
-  three destinations and the order of the level codes, which every layout
-  shares.
+  phone, so the second and third are `btn--tile`, side by side under the wide
+  first one. A tile is a button that may wrap, with an optional second line
+  (`note`). She chose this from three layouts, and **the test tile in green**
+  from four colours. `btn--emerald` is a pale green ground, a green hairline
+  and a green dot (`'dot' => true`), with navy text. It is the same green as
+  the live dot on the interview card over her photo. Like the course pages'
+  gold, it is a bounded exception to the palette: it is not to be a fill, and
+  not to be reused for a second component. The test tile has **no second
+  line**. «۳۰ سوال، حدود ۱۲ دقیقه» was mocked up under it, and she asked for it
+  to go. `tests/test-hero.php` pins the destinations, the order of «A2 - B1»,
+  the green, and the missing line.
 - **The placement test is scored in PHP, never in the browser.** The answer key
   stays on the server, the result has to be storable against an account, and
   with scripts off the page is a working thirty-question form. Options are

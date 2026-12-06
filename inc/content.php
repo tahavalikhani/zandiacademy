@@ -309,7 +309,9 @@ function zandi_hero() {
 			 *
 			 * `note` is the button's second line. The level codes are kept out of
 			 * the label and go through zandi_bidi() in zandi_button(), so «A2 - B1»
-			 * is one left-to-right island and never reads «B1 - A2».
+			 * is one left-to-right island and never reads «B1 - A2». The test has
+			 * no note: «۳۰ سوال، حدود ۱۲ دقیقه» was tried under it and the owner
+			 * asked for it to go (6 December 2026).
 			 */
 			'primary'     => array(
 				'label' => 'شروع زبان فرانسه (از صفر)',
@@ -328,7 +330,6 @@ function zandi_hero() {
 			'placement'   => function_exists( 'zandi_placement_url' )
 				? array(
 					'label' => 'تعیین سطح رایگان',
-					'note'  => zandi_placement_facts(),
 					'url'   => zandi_placement_url(),
 				)
 				: array(),

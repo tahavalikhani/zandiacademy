@@ -69,6 +69,8 @@ Tags: rtl-language-support, education, custom-menu, translation-ready, one-colum
 	--ink: #111111;
 	--success: #16a34a;
 	--emerald-50: #ecfdf5;
+	--emerald-100: #d1fae5;
+	--emerald-200: #a7f3d0;
 	--amber-400: #fbbf24;
 
 	--hairline: rgba(227, 234, 244, 0.8);
@@ -565,8 +567,8 @@ body :is(p, li, dd, dt, blockquote, td, th, label, legend, summary, figcaption, 
 }
 
 /*
- * A two-line button: a label, and under it a short note (a level range, the
- * size of a test). Rounded like a card rather than a pill, because a pill's
+ * A two-line button: a label, and under it a short note (a level range).
+ * Without a note it is one line, centred in the same height as its neighbour. Rounded like a card rather than a pill, because a pill's
  * half-circle ends swallow the corners of a second line, and allowed to wrap,
  * because it exists for labels too long to share a row as pills.
  */
@@ -587,20 +589,30 @@ body :is(p, li, dd, dt, blockquote, td, th, label, legend, summary, figcaption, 
 }
 
 /*
- * The quiet alternative: navy-tinted ground, no outline weight. Sits beside a
- * secondary button and reads as a different kind of thing without adding a
- * colour the palette does not have.
+ * GREEN, AND ONLY HERE. The hero's «تعیین سطح رایگان» tile, chosen by the owner
+ * on 6 December 2026 from four mock-ups (navy with a red dot, a red «رایگان»
+ * label, this, and the course pages' gold). It is the same green as the live
+ * dot on the interview card over her photograph, a few hundred pixels away, so
+ * the hero does not gain a colour it did not already carry.
+ *
+ * A bounded exception to the navy-and-red palette, like the gold of .c-perk:
+ * the green is a pale ground, a hairline and a dot, and the text stays navy.
+ * Do not fill a button with it, and do not reuse it for a second component —
+ * a site where every secondary action has its own colour has no hierarchy.
  */
-.btn--tonal {
-	background: var(--navy-50);
+.btn--emerald {
+	background: var(--emerald-50);
 	color: var(--navy-700);
-	box-shadow: inset 0 0 0 1px var(--navy-100);
+	box-shadow: inset 0 0 0 1px var(--emerald-200);
 }
 
-.btn--tonal:hover {
-	background: var(--navy-100);
-	box-shadow: inset 0 0 0 1px var(--navy-200);
+.btn--emerald:hover {
+	background: var(--emerald-100);
 	transform: translateY(-2px);
+}
+
+.btn--emerald .btn__dot {
+	background: var(--success);
 }
 
 .btn__text {
@@ -625,7 +637,7 @@ body :is(p, li, dd, dt, blockquote, td, th, label, legend, summary, figcaption, 
 	color: var(--navy-500);
 }
 
-/* The logo's dot: the one place red may appear on a button. */
+/* The logo's dot: the one place red may appear on a button. A variant may recolour it. */
 .btn__dot {
 	flex: none;
 	width: 0.5rem;

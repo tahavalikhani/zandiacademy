@@ -1452,32 +1452,6 @@ add_action( 'template_redirect', 'zandi_placement_handle_submit' );
  * ====================================================================== */
 
 /**
- * «۳۰ سوال، حدود ۱۲ دقیقه» — the test's size, for a link to it.
- *
- * Read from the bank rather than written out, so the homepage cannot go on
- * promising thirty questions after the bank changes. The intro page states the
- * same two numbers from the same source.
- *
- * @return string '' when the bank is missing, so nothing false is printed.
- */
-function zandi_placement_facts() {
-	$data      = zandi_placement_data();
-	$questions = count( zandi_placement_questions() );
-	$minutes   = isset( $data['estimatedMinutes'] ) ? (int) $data['estimatedMinutes'] : 12;
-
-	if ( ! $questions ) {
-		return '';
-	}
-
-	/*
-	 * A Persian comma, not a middot: «۰» is drawn as a dot, so «۳۰ سوال · …»
-	 * set small sits one glyph away from reading as a stray zero. The intro
-	 * page punctuates the same pair the same way.
-	 */
-	return sprintf( '%s سوال، حدود %s دقیقه', zandi_fa_digits( $questions ), zandi_fa_digits( $minutes ) );
-}
-
-/**
  * Copy for the page in all three of its states.
  *
  * @return array<string,mixed>
