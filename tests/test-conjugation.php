@@ -43,7 +43,9 @@ require ZANDI_THEME . '/inc/content.php';
 require ZANDI_THEME . '/inc/icons.php';
 require ZANDI_THEME . '/inc/template-tags.php';
 require ZANDI_THEME . '/inc/dictionary.php';
-require ZANDI_THEME . '/inc/conjugation.php';
+// Only the part every request carries. The tool itself is loaded below, by
+// its own loader, the way a /conjugation/ request loads it.
+require ZANDI_THEME . '/inc/conjugation-route.php';
 
 $pass = 0;
 $fail = 0;
@@ -125,7 +127,42 @@ function all_verbs() {
 	return $out;
 }
 
-echo "The data is installed\n";
+/**
+ * Whether a hook was registered, by callback name.
+ */
+function hooked( $hook, $callback ) {
+	foreach ( array_merge( (array) ( $GLOBALS['stub_actions'] ?? array() ), array_map( function ( $f ) use ( $hook ) { return array( $hook, $f[0] ); }, (array) ( $GLOBALS['stub_filters'][ $hook ] ?? array() ) ) ) as $entry ) {
+		if ( $entry[0] === $hook && $entry[1] === $callback ) {
+			return true;
+		}
+	}
+
+	return false;
+}
+
+echo "Loaded only for /conjugation/ — the owner's «lazy load it»\n";
+check( 'every other page carries only the address part', function_exists( 'zandi_conjugation_table' ) || function_exists( 'zandi_conj_read' ) || function_exists( 'zandi_conjugation_head' ), false );
+check_true( 'which knows the address and the sitemap', function_exists( 'zandi_conjugation_url' ) && function_exists( 'zandi_conjugation_sitemap_urls' ) && function_exists( 'zandi_is_conjugation' ) );
+check_true( 'and puts its loader on parse_request', hooked( 'parse_request', 'zandi_conjugation_maybe_load' ) );
+zandi_conjugation_maybe_load( (object) array( 'query_vars' => array( 'pagename' => 'about' ) ) );
+zandi_conjugation_maybe_load( (object) array( 'query_vars' => array() ) );
+zandi_conjugation_maybe_load( (object) array( 'query_vars' => array( 'zandi_dictionary' => '1' ) ) );
+check( 'the homepage, a page, the dictionary: the tool is not loaded', function_exists( 'zandi_conjugation_table' ), false );
+check( 'and none of its hooks exist', hooked( 'template_redirect', 'zandi_conjugation_redirect' ) || hooked( 'wp_enqueue_scripts', 'zandi_conjugation_assets' ) || hooked( 'wp_head', 'zandi_conjugation_head' ) || hooked( 'template_include', 'zandi_conjugation_template' ), false );
+zandi_conjugation_maybe_load( (object) array( 'query_vars' => array( 'zandi_conjugation' => '1', 'zandi_conj_verb' => 'prendre' ) ) );
+check_true( 'a /conjugation/ request loads it', function_exists( 'zandi_conjugation_table' ) );
+check_true( 'and its hooks, every one after parse_request', hooked( 'template_redirect', 'zandi_conjugation_redirect' ) && hooked( 'wp', 'zandi_conjugation_status' ) && hooked( 'wp_enqueue_scripts', 'zandi_conjugation_assets' ) && hooked( 'wp_head', 'zandi_conjugation_head' ) && hooked( 'template_include', 'zandi_conjugation_template' ) && hooked( 'document_title_parts', 'zandi_conjugation_title' ) );
+$functions_php = file_get_contents( ZANDI_THEME . '/functions.php' );
+check_true( 'functions.php requires the address part and never the tool', false !== strpos( $functions_php, "inc/conjugation-route.php'" ) && false === strpos( $functions_php, "inc/conjugation.php'" ) );
+$requirers = array();
+foreach ( array_merge( glob( ZANDI_THEME . '/*.php' ), glob( ZANDI_THEME . '/inc/*.php' ), glob( ZANDI_THEME . '/template-parts/*/*.php' ) ) as $file ) {
+	if ( preg_match( "#(require|include)(_once)?\\s*\\(?[^;]*inc/conjugation\\.php#", file_get_contents( $file ) ) ) {
+		$requirers[] = str_replace( ZANDI_THEME . '/', '', $file );
+	}
+}
+check( 'nothing but the loader requires the tool', $requirers, array( 'inc/conjugation-route.php' ) );
+
+echo "\nThe data is installed\n";
 $meta = zandi_conj_read( 'meta' );
 check_true( 'meta.json reads', zandi_conj_available() );
 check_true( 'thousands of verbs — not only the dictionary\'s 375', $meta['counts']['verbs'] > 4000 );
@@ -312,26 +349,20 @@ check_true( 'the credit line is on every page — the licence requires it', fals
 check_true( 'the suggestion list is a static file, versioned', false !== strpos( $html, 'data-verbs="https://example.test/assets/conjugation/verbs.json?ver=' ) );
 check_true( 'controls that need JS ship hidden', 3 === preg_match_all( '/class="conj-(suggest|accents)"[^>]*hidden|class="conj-search__hint"/', $html ) );
 
-foreach ( array( 'cards', 'pairs', 'moods' ) as $layout ) {
-	$GLOBALS['stub_filters']['zandi_conjugation_layout'] = array(
-		array(
-			function () use ( $layout ) {
-				return $layout;
-			},
-			1,
-		),
-	);
-	visit( 'prendre' );
-	$html = render();
-	check_true( "the «{$layout}» layout renders prendre", false !== strpos( $html, '<b class="conj-row__form">prends</b>' ) && false !== strpos( $html, 'conj-verb--' . $layout ) );
-	check( "every tense is on the «{$layout}» page", substr_count( $html, 'class="conj-tense"' ), 16 );
-}
-unset( $GLOBALS['stub_filters']['zandi_conjugation_layout'] );
+visit( 'prendre' );
+$html = render();
+check_true( 'a verb page renders its table', false !== strpos( $html, '<b class="conj-row__form">prends</b>' ) );
+check( 'every tense is on the page', substr_count( $html, 'class="conj-tense"' ), 16 );
+// The owner's choice of three (7 December 2026): the seven tenses taught in
+// class open, the other nine folded under «زمان‌های دیگر».
+$parts = explode( '<details class="conj-more"', $html, 2 );
+check( 'seven tenses open', substr_count( $parts[0], 'class="conj-tense"' ), 7 );
+check( 'nine behind «زمان‌های دیگر», closed', array( substr_count( $parts[1], 'class="conj-tense"' ), 0 === strpos( $parts[1], '>' ) ), array( 9, true ) );
 
 visit( 'prendre' );
 $html = render();
 check_true( 'the verb is the heading', (bool) preg_match( '#<h1 class="conj-verb__title">.*?<span class="conj-verb__word" lang="fr" dir="ltr">prendre</span>#s', $html ) );
-check_true( 'its forms read left to right', false !== strpos( $html, '<ul class="conj-rows conj-rows--six" dir="ltr" lang="fr">' ) );
+check_true( 'its forms read left to right', false !== strpos( $html, '<ul class="conj-rows" dir="ltr" lang="fr">' ) );
 check_true( 'its facts are shown', false !== strpos( $html, '>pris</dd>' ) && false !== strpos( $html, '>avoir</dd>' ) && false !== strpos( $html, '>en prenant</dd>' ) );
 check_true( 'and its group', false !== strpos( $html, 'گروه سوم، بی‌قاعده' ) );
 check_true( 'the listen button ships hidden', (bool) preg_match( '/<button class="conj-listen" type="button" data-say="prendre" hidden>/', $html ) );

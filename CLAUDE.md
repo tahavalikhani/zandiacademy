@@ -129,6 +129,20 @@ assets/js/dictionary.js       Suggestions, French letters, the French voice,
                               recent searches. Additive; the pages work without it.
 tools/dictionary/             The offline pipeline and its README — the exact
                               source URLs and licences. Never run by WordPress.
+template-conjugation.php      /conjugation/ — صرف فعل, every tense, no meanings
+template-parts/conjugation/   Search band, a verb, the front page, a miss, the credit
+inc/conjugation-route.php     Its address, sitemap list and LOADER — the only part
+                              of the tool functions.php requires
+inc/conjugation.php           The tool itself. Required on parse_request for a
+                              /conjugation/ address, never on another page.
+inc/class-zandi-conjugation-sitemap-provider.php
+                              Its sitemap: 5,245 URLs, paged by core
+inc/data/conjugation/         BUILT by tools/conjugation/build.py. Never edit.
+assets/conjugation/verbs.json Every verb, for suggestions while typing
+assets/css/conjugation.css    The tool's components, on the site palette
+assets/js/conjugation.js      Suggestions, French letters, the French voice.
+                              Additive; the pages work without it.
+tools/conjugation/            Its offline pipeline and README. Never run by WordPress.
 inc/students.php              پنل دانشجوها — the owner's own screen. wp-admin
                               ONLY: functions.php requires it under is_admin().
 inc/class-zandi-students-table.php
@@ -661,6 +675,37 @@ Full detail in [`README.md`](README.md).
   nothing answers 404.
   `zandi_dictionary_aside` is the hook for the course promotions the owner plans
   for the dictionary's side column.
+- **`/conjugation/` loads only when somebody opens it — the owner's condition
+  (7 December 2026: «lazy load it so it doesn't load with the actual
+  website»).** `functions.php` requires `inc/conjugation-route.php` alone: the
+  slug, `zandi_is_conjugation()`, the URL helpers, the noindex switch and the
+  sitemap list — what a page that is not the tool can need — and
+  `zandi_conjugation_maybe_load()`, which requires `inc/conjugation.php` on
+  `parse_request` when the query var is set. Every hook that file registers
+  fires after `parse_request`, which is why loading it there is enough. **Never
+  require `inc/conjugation.php` from anywhere else, and never move a function
+  into the route file unless a page outside the tool calls it**:
+  `tests/test-conjugation.php` fails on either. The rest is the dictionary's
+  promise — one data file of at most 100 KB per page (`build.py`'s
+  `SHARD_LIMIT`; a two-letter group over it is split by three letters and
+  listed in `meta.json`, and `zandi_conj_shard()` reads that list), no
+  database query, no outbound request, no cookie, CSS and JS on its pages only,
+  and the suggestion list fetched by the browser on the first keystroke.
+  **Conjugation only, no meanings** — that is the owner's ask, and it is what
+  lets it hold 5,244 verbs where the dictionary holds the 375 somebody
+  translated. **Layout: the owner chose «A» of three on 7 December 2026** — the
+  seven tenses taught in class as cards, the other nine closed under «زمان‌های
+  دیگر». The other two («two columns», «by mood») were built, shown and
+  removed. **Indexable and in the sitemap, linked from nowhere** — her call the
+  same day; a menu tab or footer link waits for her. Only the eight simple
+  tenses are stored, without pronouns; `zandi_conjugation_pronoun()` and
+  `zandi_conjugation_compound()` rebuild the rest by the same rules as
+  `build.py`, which keeps Wiktionary's original wherever the rule would
+  differ, and the test checks the rebuild against Wiktionary's own tables for
+  65 verbs. Change a rule in one and change it in the other. The credit line
+  is CC BY-SA's condition, as on the dictionary. French text on its pages
+  carries `word-spacing: 0.2em`: Peyda's Latin space is so narrow that
+  «j’ai pris» read as one word.
 - **`hidden` does not hide a `.btn`.** `[hidden] { display: none }` is a
   user-agent rule and any author `display` beats it — including
   `.btn { display: inline-flex }`. Every control that ships `hidden` and is
@@ -1315,6 +1360,9 @@ touching the signup logic.
 **`/dictionary/` is built (10 November 2026)** — the French ⇄ Persian
 dictionary, unlinked and noindex until the owner launches it. See the rule
 above before touching it.
+**`/conjugation/` is built (7 December 2026)** — صرف فعل for 5,244 verbs,
+indexable and in the sitemap, linked from nowhere yet. See the rule above:
+its PHP loads on its own pages only.
 
 Every page uses **one header and one footer** (`header.php` / `footer.php`) and
 **one palette** (`style.css`). The course pages once had their own chrome and

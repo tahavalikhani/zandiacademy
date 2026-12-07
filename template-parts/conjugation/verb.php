@@ -23,7 +23,6 @@ $zandi_info   = $zandi_state['info'];
 $zandi_table  = (array) $zandi_state['table'];
 $zandi_tenses = zandi_dictionary_tenses();
 $zandi_from   = isset( $zandi_state['from'] ) ? zandi_dict_norm_fr( $zandi_state['from'] ) : '';
-$zandi_layout = zandi_conjugation_layout();
 
 $zandi_facts = array();
 
@@ -46,10 +45,9 @@ if ( '' !== $zandi_info['ger'] ) {
 /**
  * Draws one tense.
  *
- * @param string $name  Tense name.
- * @param string $level 'h2' or 'h3'.
+ * @param string $name Tense name.
  */
-$zandi_render = function ( $name, $level = 'h2' ) use ( $zandi_table, $zandi_tenses, $zandi_from ) {
+$zandi_render = function ( $name ) use ( $zandi_table, $zandi_tenses, $zandi_from ) {
 	if ( empty( $zandi_table[ $name ] ) || ! isset( $zandi_tenses[ $name ] ) ) {
 		return;
 	}
@@ -58,12 +56,12 @@ $zandi_render = function ( $name, $level = 'h2' ) use ( $zandi_table, $zandi_ten
 	$rows  = $zandi_table[ $name ];
 	?>
 	<section class="conj-tense" id="<?php echo esc_attr( 'tense-' . str_replace( '_', '-', $name ) ); ?>">
-		<<?php echo tag_escape( $level ); ?> class="conj-tense__title">
+		<h2 class="conj-tense__title">
 			<span class="conj-tense__fa"><?php echo esc_html( $tense['fa'] ); ?></span>
 			<span class="conj-tense__fr" lang="fr" dir="ltr"><?php echo esc_html( $tense['fr'] ); ?></span>
-		</<?php echo tag_escape( $level ); ?>>
+		</h2>
 		<p class="conj-tense__use"><?php echo esc_html( $tense['use'] ); ?></p>
-		<ul class="conj-rows<?php echo count( $rows ) > 3 ? ' conj-rows--six' : ''; ?>" dir="ltr" lang="fr">
+		<ul class="conj-rows" dir="ltr" lang="fr">
 			<?php foreach ( $rows as $zandi_row ) : ?>
 				<?php echo zandi_conjugation_row( $zandi_row[0], $zandi_row[1], $zandi_from ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Escaped inside. ?>
 			<?php endforeach; ?>
@@ -72,7 +70,7 @@ $zandi_render = function ( $name, $level = 'h2' ) use ( $zandi_table, $zandi_ten
 	<?php
 };
 ?>
-<article class="conj-verb conj-verb--<?php echo esc_attr( $zandi_layout ); ?>" data-verb="<?php echo esc_attr( $zandi_verb ); ?>">
+<article class="conj-verb" data-verb="<?php echo esc_attr( $zandi_verb ); ?>">
 	<header class="conj-verb__head">
 		<h1 class="conj-verb__title">
 			<span class="conj-verb__label"><?php echo esc_html( $zandi_copy['verb_title'] ); ?></span>
@@ -131,62 +129,37 @@ $zandi_render = function ( $name, $level = 'h2' ) use ( $zandi_table, $zandi_ten
 		</ul>
 	<?php endif; ?>
 
-	<?php if ( 'moods' === $zandi_layout ) : ?>
-		<?php $zandi_groups = zandi_conjugation_by_mood( array_keys( $zandi_table ) ); ?>
-		<nav class="conj-jump" aria-label="<?php echo esc_attr( $zandi_copy['jump_label'] ); ?>">
-			<?php foreach ( array_keys( $zandi_groups ) as $zandi_mood ) : ?>
-				<a class="conj-jump__link" href="#mood-<?php echo esc_attr( $zandi_mood ); ?>"><?php echo esc_html( $zandi_copy['moods'][ $zandi_mood ][0] ); ?></a>
-			<?php endforeach; ?>
-		</nav>
-
-		<?php foreach ( $zandi_groups as $zandi_mood => $zandi_names ) : ?>
-			<section class="conj-mood" id="mood-<?php echo esc_attr( $zandi_mood ); ?>">
-				<h2 class="conj-mood__title">
-					<?php echo esc_html( $zandi_copy['moods'][ $zandi_mood ][0] ); ?>
-					<span lang="fr" dir="ltr"><?php echo esc_html( $zandi_copy['moods'][ $zandi_mood ][1] ); ?></span>
-				</h2>
-				<div class="conj-tenses">
-					<?php
-					foreach ( $zandi_names as $zandi_name ) {
-						$zandi_render( $zandi_name, 'h3' );
-					}
-					?>
-				</div>
-			</section>
+	<nav class="conj-jump" aria-label="<?php echo esc_attr( $zandi_copy['jump_label'] ); ?>">
+		<?php foreach ( $zandi_tenses as $zandi_name => $zandi_tense ) : ?>
+			<?php if ( $zandi_tense['main'] && ! empty( $zandi_table[ $zandi_name ] ) ) : ?>
+				<a class="conj-jump__link" href="#tense-<?php echo esc_attr( str_replace( '_', '-', $zandi_name ) ); ?>"><?php echo esc_html( $zandi_tense['fa'] ); ?></a>
+			<?php endif; ?>
 		<?php endforeach; ?>
-	<?php else : ?>
-		<nav class="conj-jump" aria-label="<?php echo esc_attr( $zandi_copy['jump_label'] ); ?>">
-			<?php foreach ( $zandi_tenses as $zandi_name => $zandi_tense ) : ?>
-				<?php if ( $zandi_tense['main'] && ! empty( $zandi_table[ $zandi_name ] ) ) : ?>
-					<a class="conj-jump__link" href="#tense-<?php echo esc_attr( str_replace( '_', '-', $zandi_name ) ); ?>"><?php echo esc_html( $zandi_tense['fa'] ); ?></a>
-				<?php endif; ?>
-			<?php endforeach; ?>
-		</nav>
+	</nav>
 
+	<div class="conj-tenses">
+		<?php
+		foreach ( $zandi_tenses as $zandi_name => $zandi_tense ) {
+			if ( $zandi_tense['main'] ) {
+				$zandi_render( $zandi_name );
+			}
+		}
+		?>
+	</div>
+
+	<details class="conj-more"<?php echo $zandi_from && zandi_conjugation_from_in_more( $zandi_table, $zandi_from ) ? ' open' : ''; ?>>
+		<summary>
+			<span class="conj-more__title"><?php echo esc_html( $zandi_copy['more'] ); ?></span>
+			<span class="conj-more__hint"><?php echo esc_html( $zandi_copy['more_hint'] ); ?></span>
+		</summary>
 		<div class="conj-tenses">
 			<?php
 			foreach ( $zandi_tenses as $zandi_name => $zandi_tense ) {
-				if ( $zandi_tense['main'] ) {
+				if ( ! $zandi_tense['main'] ) {
 					$zandi_render( $zandi_name );
 				}
 			}
 			?>
 		</div>
-
-		<details class="conj-more"<?php echo $zandi_from && zandi_conjugation_from_in_more( $zandi_table, $zandi_from ) ? ' open' : ''; ?>>
-			<summary>
-				<span class="conj-more__title"><?php echo esc_html( $zandi_copy['more'] ); ?></span>
-				<span class="conj-more__hint"><?php echo esc_html( $zandi_copy['more_hint'] ); ?></span>
-			</summary>
-			<div class="conj-tenses">
-				<?php
-				foreach ( $zandi_tenses as $zandi_name => $zandi_tense ) {
-					if ( ! $zandi_tense['main'] ) {
-						$zandi_render( $zandi_name );
-					}
-				}
-				?>
-			</div>
-		</details>
-	<?php endif; ?>
+	</details>
 </article>

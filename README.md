@@ -41,6 +41,9 @@ inc/
   placement.php           Placement test — route, scoring, copy, storage
   podcast.php             پادکست Bonjour Monjour — plans, access, the bot bridge
   free-podcast.php        /free-podcast/ — the signup gift and its on/off switch
+  conjugation-route.php   /conjugation/ — the address and the loader; every request
+  conjugation.php         /conjugation/ — the tool itself; loaded on its pages only
+  data/conjugation/       5,244 verbs as small JSON files, built by tools/conjugation/
   data/questions.json     The question bank. Verbatim; never edited by hand.
   students.php            پنل دانشجوها — the owner's screen. wp-admin only.
   class-zandi-students-table.php  Its WP_List_Table.
@@ -49,6 +52,8 @@ template-placement.php    /placement/ — the free placement test
 template-parts/placement/ Intro, one question, the form, the result
 template-free-podcast.php /free-podcast/ — free podcast days for signing up here
 template-parts/free-podcast/ Hero, cards, closing band
+template-conjugation.php  /conjugation/ — صرف فعل, every tense of a French verb
+template-parts/conjugation/ Search band, a verb, the front page, a miss, the credit
 assets/
   images/shima.webp       Portrait — hero and course pages
   images/shima-avatar.webp  Square — the teacher-card avatar
@@ -483,6 +488,32 @@ anywhere else on the site and get nothing.
 - **The Telegram button** now goes through the site: it re-sends the student's
   date to the bot before opening Telegram, because a push lost on the way from
   Iran was otherwise never retried.
+
+---
+
+## The conjugation tool — `/conjugation/`
+
+صرف فعل: every tense of 5,244 French verbs, reflexive ones included, with no
+meanings — the owner asked for «just conjugation, not dictionary». Type a verb
+or any form of one («prends», «etais» without its accent) and it opens the
+verb, with that form marked. The seven tenses taught in class are open; the
+other nine sit under «زمان‌های دیگر».
+
+- **Where the tables come from.** French Wiktionary (CC BY-SA), built offline by
+  `tools/conjugation/` — its README has the sources and the rebuild steps. The
+  credit line at the foot of every page is the licence's condition.
+- **It costs the rest of the site nothing.** `functions.php` carries only
+  `inc/conjugation-route.php`; the tool itself is required on `parse_request`
+  for a `/conjugation/` address and for nothing else. Its CSS and JS are
+  enqueued on its pages only; a page reads one data file of at most 100 KB;
+  no database query, no outbound request, no cookie — so LiteSpeed caches
+  every verb page. The suggestion list (20 KB compressed) is fetched by the
+  browser on the first keystroke, never before.
+- **Linked from nowhere, indexable.** It is in the sitemap
+  (`wp-sitemap-conjugation-1.xml` to `-3`) and open to search engines; nothing
+  on the site links to it yet. `zandi_conjugation_noindex` hides it whole.
+- `php tests/test-conjugation.php` checks the rebuilt tables against
+  Wiktionary's own, and that no other page loads the tool.
 
 ---
 

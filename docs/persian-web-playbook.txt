@@ -431,6 +431,12 @@ emails and phone numbers in contact blocks, and user reviews.
   can't be chosen for symbols.
 - **Font stack used:** `'Peyda', <emoji fonts>, 'Vazirmatn', 'IRANSansX',
   'IRANSans', Tahoma, system-ui, sans-serif`.
+- **A Persian font's Latin can have a very narrow word space.** Peyda's is
+  narrow enough that a page of French verb forms read «j’ai pris» as one word
+  and «se lever» as «selever». Where Latin text is the content (a French or
+  English tool, a table of forms), give its runs `word-spacing: 0.2em` through
+  `[lang='fr']` (or whichever language). It costs nothing to download, which a
+  second Latin font would.
 
 ### 3.7 Typographic details that differ in Persian
 

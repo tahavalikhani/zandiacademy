@@ -89,7 +89,7 @@ require_once get_theme_file_path( 'inc/placement.php' );
 require_once get_theme_file_path( 'inc/podcast.php' );
 require_once get_theme_file_path( 'inc/free-podcast.php' );
 require_once get_theme_file_path( 'inc/dictionary.php' );
-require_once get_theme_file_path( 'inc/conjugation.php' );
+require_once get_theme_file_path( 'inc/conjugation-route.php' ); // The tool itself loads only on /conjugation/ — see that file.
 require_once get_theme_file_path( 'inc/performance.php' );
 require_once get_theme_file_path( 'inc/seo.php' );
 

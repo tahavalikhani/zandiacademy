@@ -56,132 +56,26 @@
  * through zandi_conjugation_url(), and given a title filter below — the rules in
  * CLAUDE.md for every route.
  *
+ * THIS FILE IS NOT LOADED ON ANY OTHER PAGE
+ *
+ * functions.php requires only inc/conjugation-route.php — the address, the
+ * sitemap list and the loader, a hundred-odd lines. This file is required by
+ * zandi_conjugation_maybe_load() on `parse_request`, and only when the request
+ * is for /conjugation/. The homepage, a course page, the panel and the
+ * checkout never parse a line of it and never register one of its hooks —
+ * the owner's instruction of 7 December 2026, «lazy load it so it doesn't
+ * load with the actual website». Every hook below fires after
+ * `parse_request`, which is what makes loading it there enough.
+ *
  * @package Zandi
  */
 
 defined( 'ABSPATH' ) || exit;
 
-/* =========================================================================
- * 1. The route
- * ====================================================================== */
-
-/**
- * The slug the tool answers on.
- *
- * @return string
- */
-function zandi_conjugation_slug() {
-	return (string) apply_filters( 'zandi_conjugation_slug', 'conjugation' );
-}
-
-/**
- * Whether the current request is any conjugation page.
- *
- * @return bool
- */
-function zandi_is_conjugation() {
-	return (bool) get_query_var( 'zandi_conjugation' );
-}
-
-/**
- * The verb segment of the address, decoded, or ''.
- *
- * WordPress hands the rewrite capture over percent-encoded or decoded
- * depending on which of its two matches succeeded — the dictionary's note.
- *
- * @return string
- */
-function zandi_conjugation_request_path() {
-	$path = wp_unslash( (string) get_query_var( 'zandi_conj_verb' ) );
-
-	if ( false !== strpos( $path, '%' ) ) {
-		$path = rawurldecode( $path );
-	}
-
-	return zandi_dictionary_clean_query( $path );
-}
-
-/**
- * The address segment for a verb: «se lever» → se-lever, «s’appeler» →
- * s-appeler, anything else → itself.
- *
- * A space or a curly apostrophe in an address is percent-encoded into
- * something nobody can read or type, and these are the only two a verb in the
- * data contains. No other verb in the data starts with «se-» or «s-», which
- * tests/test-conjugation.php checks, so the mapping is one-to-one.
- *
- * @param string $verb Verb.
- * @return string
- */
-function zandi_conjugation_path( $verb ) {
-	$verb = (string) $verb;
-
-	if ( 0 === strpos( $verb, 'se ' ) ) {
-		return 'se-' . substr( $verb, 3 );
-	}
-
-	if ( 0 === strpos( $verb, 's’' ) ) {
-		return 's-' . substr( $verb, strlen( 's’' ) );
-	}
-
-	return $verb;
-}
-
-/**
- * The verb an address segment names: the inverse of zandi_conjugation_path().
- *
- * @param string $path Address segment.
- * @return string
- */
-function zandi_conjugation_verb_of_path( $path ) {
-	$path = (string) $path;
-
-	if ( 0 === strpos( $path, 'se-' ) ) {
-		return 'se ' . substr( $path, 3 );
-	}
-
-	if ( 0 === strpos( $path, 's-' ) ) {
-		return 's’' . substr( $path, 2 );
-	}
-
-	return $path;
-}
-
-/**
- * The URL of the tool, or of one verb.
- *
- * `add_query_arg()` does not urlencode (CLAUDE.md), so the plain-permalink
- * branch builds its query string by hand with rawurlencode().
- *
- * @param string $verb Verb, or '' for the front page.
- * @return string
- */
-function zandi_conjugation_url( $verb = '' ) {
-	$segment = '' === (string) $verb ? '' : zandi_conjugation_path( $verb );
-
-	if ( zandi_pretty_permalinks() ) {
-		return home_url( '/' . zandi_conjugation_slug() . '/' . ( '' === $segment ? '' : rawurlencode( $segment ) . '/' ) );
-	}
-
-	return home_url( '/?zandi_conjugation=1' . ( '' === $segment ? '' : '&zandi_conj_verb=' . rawurlencode( $segment ) ) );
-}
-
-/**
- * Whether the tool is hidden from search engines.
- *
- * False: the owner's word on 6 December 2026 was «google should be able to
- * find everything», and a page per verb is what people find by searching
- * «صرف فعل prendre». Return true from the filter to hide the whole tool.
- * A search, a «which verb?» page and a miss are noindex whatever this says.
- *
- * @return bool
- */
-function zandi_conjugation_noindex() {
-	return (bool) apply_filters( 'zandi_conjugation_noindex', false );
-}
+require_once get_theme_file_path( 'inc/conjugation-route.php' );
 
 /* =========================================================================
- * 2. Reading the data
+ * 1. Reading the data
  *
  * One shard per lookup, decoded once per request. A shard is named by the
  * first two letters of the dictionary's own filing key (zandi_dict_fr_shard(),
@@ -453,7 +347,7 @@ function zandi_conj_suggestions( $query, $limit = 8 ) {
 }
 
 /* =========================================================================
- * 3. The table — rebuilt from the stored simple tenses
+ * 2. The table — rebuilt from the stored simple tenses
  *
  * MUST MATCH tools/conjugation/build.py: SIMPLE, COMPOUND, pronoun(),
  * compound(). tests/test-conjugation.php holds this to Wiktionary's originals.
@@ -767,53 +661,8 @@ function zandi_conjugation_from_in_more( $table, $from_key ) {
 	return $closed && ! $open;
 }
 
-/**
- * Tenses grouped by mood, in the order a learner meets them.
- *
- * @param string[] $names Tense names present in a table.
- * @return array<string,string[]> mood => tense names; empty moods left out.
- */
-function zandi_conjugation_by_mood( $names ) {
-	$groups = array(
-		'indicatif'    => array(),
-		'subjonctif'   => array(),
-		'conditionnel' => array(),
-		'imperatif'    => array(),
-	);
-
-	foreach ( (array) $names as $name ) {
-		foreach ( array_keys( $groups ) as $mood ) {
-			if ( 0 === strpos( $name, $mood ) ) {
-				$groups[ $mood ][] = $name;
-				continue 2;
-			}
-		}
-
-		$groups['indicatif'][] = $name;
-	}
-
-	return array_filter( $groups );
-}
-
-/**
- * How a verb page lays out its tenses.
- *
- * TEMPORARY, for the owner's choice between three layouts (7 December 2026):
- * 'cards' — the seven common tenses as cards, the rest behind «زمان‌های
- * دیگر»; 'pairs' — the same with the six persons in two columns; 'moods' —
- * every tense, grouped under its mood. Once she picks, the other two and this
- * switch go.
- *
- * @return string
- */
-function zandi_conjugation_layout() {
-	$layout = (string) apply_filters( 'zandi_conjugation_layout', 'cards' );
-
-	return in_array( $layout, array( 'cards', 'pairs', 'moods' ), true ) ? $layout : 'cards';
-}
-
 /* =========================================================================
- * 4. The page's state
+ * 3. The page's state
  * ====================================================================== */
 
 /**
@@ -994,7 +843,7 @@ function zandi_conjugation_status() {
 add_action( 'wp', 'zandi_conjugation_status', 20 );
 
 /* =========================================================================
- * 5. Copy
+ * 4. Copy
  * ====================================================================== */
 
 /**
@@ -1019,12 +868,6 @@ function zandi_conjugation_copy() {
 			'suggest_label'  => 'پیشنهادها',
 			'common_title'   => 'فعل‌های پرکاربرد',
 			'reflexive_title' => 'فعل‌های ضمیری پرکاربرد',
-			'moods'          => array(
-				'indicatif'    => array( 'وجه اخباری', 'Indicatif' ),
-				'subjonctif'   => array( 'وجه التزامی', 'Subjonctif' ),
-				'conditionnel' => array( 'وجه شرطی', 'Conditionnel' ),
-				'imperatif'    => array( 'وجه امری', 'Impératif' ),
-			),
 			'stats'          => '%s فعل فرانسوی، با صرف کامل در همه‌ی زمان‌ها.',
 			'verb_title'     => 'صرف فعل',
 			'listen'         => 'شنیدن تلفظ',
@@ -1058,7 +901,7 @@ function zandi_conjugation_copy() {
 }
 
 /* =========================================================================
- * 6. Head and title
+ * 5. Head and title
  * ====================================================================== */
 
 /**
@@ -1164,36 +1007,8 @@ function zandi_conjugation_head() {
 }
 add_action( 'wp_head', 'zandi_conjugation_head', 3 );
 
-/**
- * Every verb's address, most common first, for the sitemap.
- *
- * Reads the suggestion list — the one file that holds every verb in order —
- * and only when a sitemap is requested.
- *
- * @return string[]
- */
-function zandi_conjugation_sitemap_urls() {
-	if ( zandi_conjugation_noindex() ) {
-		return array();
-	}
-
-	$path = get_theme_file_path( 'assets/conjugation/verbs.json' );
-
-	if ( ! is_readable( $path ) ) {
-		return array();
-	}
-
-	$urls = array( zandi_conjugation_url() );
-
-	foreach ( (array) json_decode( (string) file_get_contents( $path ), true ) as $verb ) { // phpcs:ignore WordPress.WP.AlternativeFunctions.file_get_contents_file_get_contents -- A local theme file.
-		$urls[] = zandi_conjugation_url( (string) $verb );
-	}
-
-	return $urls;
-}
-
 /* =========================================================================
- * 7. Template and assets
+ * 6. Template and assets
  * ====================================================================== */
 
 /**
