@@ -1,6 +1,6 @@
 # tests
 
-Fourteen command-line scripts that run parts of the theme without a WordPress
+Fifteen command-line scripts that run parts of the theme without a WordPress
 install, so a change can be checked before it is deployed.
 
 ```
@@ -18,6 +18,7 @@ php tests/test-conversation.php  # a course page anyone can read and nobody can 
 php tests/test-dictionary.php    # /dictionary/: filing keys against the built data, every view
 php tests/test-free-podcast.php  # who the signup gift reaches, from every way into /register/
 php tests/test-hero.php          # the homepage's two buttons: their words, and where each goes
+php tests/test-conjugation.php   # /conjugation/: the rebuilt tables against Wiktionary's, every verb, every view
 ```
 
 `test-sections.php` and `test-conversation.php` are the two that load

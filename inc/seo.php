@@ -580,6 +580,13 @@ function zandi_add_sitemap_provider() {
 	require_once get_theme_file_path( 'inc/class-zandi-sitemap-provider.php' );
 
 	wp_register_sitemap_provider( 'zandi', new Zandi_Sitemap_Provider() );
+
+	// The conjugation tool's verbs: thousands of URLs, so a sitemap of their own.
+	if ( function_exists( 'zandi_conjugation_noindex' ) && ! zandi_conjugation_noindex() ) {
+		require_once get_theme_file_path( 'inc/class-zandi-conjugation-sitemap-provider.php' );
+
+		wp_register_sitemap_provider( 'conjugation', new Zandi_Conjugation_Sitemap_Provider() );
+	}
 }
 add_action( 'init', 'zandi_add_sitemap_provider', 20 );
 

@@ -1,0 +1,725 @@
+/*
+ * صرف فعل — the conjugation tool's pages, and only those.
+ *
+ * Enqueued by zandi_conjugation_assets() on /conjugation/ addresses; no other
+ * page loads it. Everything is scoped to .conj-page and coloured from the
+ * tokens in style.css: one palette, the site's own header and footer
+ * (CLAUDE.md, «Do not reintroduce a second set of chrome»).
+ *
+ * Red appears nowhere here: it is only ever the logo's dot.
+ *
+ * Nothing is centred, so nothing needs adding to style.css's text-align
+ * restore list.
+ */
+
+.conj-page {
+	--conj-hair: var(--navy-100);
+	--conj-muted: #4a5b72;
+	--conj-quiet: #5b6b80;
+	background: #fff;
+}
+
+/* French is set in the site's Persian face, whose Latin word space is narrow
+   enough that «j’ai pris» reads as one word and «se lever» as «selever». On
+   this page the French IS the content, so its runs get a wider space — and
+   nothing else changes: no second font, no extra download. */
+.conj-page [lang='fr'] {
+	word-spacing: 0.2em;
+}
+
+/* ---------------------------------------------------------------- search band */
+
+/* The site header is fixed, so the band pads itself below it — the way
+   .page-hero and .placement-page do. The band's colour runs up under the
+   header's transparent top. */
+.conj-hero {
+	background: var(--mist);
+	border-block-end: 1px solid var(--conj-hair);
+	padding-block: calc(var(--header-height, 4.5rem) + 1.25rem) 1.25rem;
+}
+
+.conj-hero--home {
+	padding-block: calc(var(--header-height, 4.5rem) + 2.5rem) 2rem;
+}
+
+.conj-hero .breadcrumb {
+	margin-block-end: 1rem;
+}
+
+.conj-hero__eyebrow {
+	margin: 0 0 0.5rem;
+	font-size: 0.875rem;
+	font-weight: 700;
+	color: var(--navy-500);
+}
+
+.conj-hero__title {
+	margin: 0;
+	font-size: var(--display-sm, 2rem);
+	line-height: 1.25;
+	font-weight: 800;
+	color: var(--navy-700);
+}
+
+.conj-hero__lead {
+	margin: 0.75rem 0 1.5rem;
+	max-width: 40rem;
+	color: var(--conj-muted);
+	font-size: 1.0625rem;
+	line-height: 1.8;
+}
+
+.conj-search {
+	position: relative;
+	max-width: 48rem;
+}
+
+.conj-search__label {
+	display: block;
+	margin-block-end: 0.5rem;
+	font-size: 0.9375rem;
+	font-weight: 700;
+	color: var(--navy-700);
+}
+
+.conj-search__row {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.75rem;
+}
+
+.conj-search__field {
+	flex: 1 1 18rem;
+	display: flex;
+	align-items: center;
+	gap: 0.75rem;
+	min-height: 3.5rem;
+	padding-inline: 1rem;
+	background: #fff;
+	border: 2px solid var(--navy-700);
+	border-radius: var(--radius-soft, 16px);
+	box-shadow: var(--shadow-soft);
+}
+
+.conj-search__field:focus-within {
+	box-shadow: 0 0 0 4px var(--navy-100), var(--shadow-soft);
+}
+
+.conj-search__icon {
+	flex: none;
+	width: 1.375rem;
+	height: 1.375rem;
+	color: var(--conj-quiet);
+}
+
+.conj-search__input {
+	flex: 1;
+	min-width: 0;
+	border: 0;
+	outline: 0;
+	background: transparent;
+	font: inherit;
+	font-size: 1.25rem;
+	color: var(--navy-900);
+	padding-block: 0.75rem;
+}
+
+/* The input is LTR (French) inside an RTL row: keep its text on the right,
+   next to the icon, until something is typed — then it reads left to right. */
+.conj-search__input:placeholder-shown {
+	text-align: right;
+}
+
+.conj-search__input::placeholder {
+	color: var(--navy-300);
+}
+
+/* The field draws the focus ring (:focus-within above); the input inside it
+   must not draw the site's own second ring on top. */
+.conj-search__input:focus-visible {
+	box-shadow: none;
+	border-radius: 0;
+}
+
+.conj-search__submit {
+	min-height: 3.5rem;
+}
+
+.conj-search__hint {
+	margin: 0.75rem 0 0;
+	font-size: 0.8125rem;
+	line-height: 1.8;
+	color: var(--conj-quiet);
+}
+
+/* Suggestions: a list under the field, over the page. */
+.conj-suggest {
+	position: absolute;
+	inset-inline: 0;
+	z-index: 20;
+	margin: 0.375rem 0 0;
+	padding: 0.375rem;
+	list-style: none;
+	background: #fff;
+	border: 1px solid var(--navy-200);
+	border-radius: var(--radius-soft, 16px);
+	box-shadow: var(--shadow-lift);
+}
+
+.conj-suggest[hidden] {
+	display: none;
+}
+
+.conj-suggest__item a {
+	display: block;
+	min-height: 2.75rem;
+	padding: 0.625rem 0.875rem;
+	border-radius: 10px;
+	text-decoration: none;
+	font-weight: 700;
+	color: var(--navy-900);
+	text-align: left;
+}
+
+.conj-suggest__item a:hover,
+.conj-suggest__item.is-active a {
+	background: var(--navy-50);
+}
+
+/* French letters. */
+.conj-accents {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.375rem;
+	margin-block-start: 0.75rem;
+	direction: ltr;
+	justify-content: flex-end;
+}
+
+.conj-accents[hidden] {
+	display: none;
+}
+
+.conj-accents__key {
+	min-width: 2.75rem;
+	min-height: 2.75rem;
+	padding: 0 0.5rem;
+	font: inherit;
+	font-size: 1.125rem;
+	color: var(--navy-700);
+	background: #fff;
+	border: 1px solid var(--navy-200);
+	border-radius: 10px;
+	cursor: pointer;
+}
+
+.conj-accents__key:hover {
+	background: var(--navy-50);
+	border-color: var(--navy-300);
+}
+
+/* ---------------------------------------------------------------- body */
+
+.conj-body {
+	padding-block: 2rem 3.5rem;
+}
+
+/* ---------------------------------------------------------------- a verb */
+
+.conj-verb {
+	display: flex;
+	flex-direction: column;
+	gap: 1.5rem;
+}
+
+.conj-verb__head {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: flex-end;
+	gap: 0.5rem 1rem;
+}
+
+.conj-verb__title {
+	display: flex;
+	flex-direction: column;
+	align-items: flex-start;
+	gap: 0.125rem;
+	margin: 0;
+	min-width: 0;
+}
+
+.conj-verb__label {
+	font-size: 0.9375rem;
+	font-weight: 700;
+	color: var(--navy-500);
+}
+
+.conj-verb__word {
+	font-size: clamp(2.25rem, 1.6rem + 3vw, 3.5rem);
+	line-height: 1.15;
+	font-weight: 800;
+	color: var(--navy-700);
+	overflow-wrap: anywhere;
+}
+
+.conj-verb__group {
+	flex-basis: 100%;
+	margin: 0;
+	font-size: 0.9375rem;
+	color: var(--conj-muted);
+}
+
+.conj-listen {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	width: 3rem;
+	height: 3rem;
+	margin-block-end: 0.25rem;
+	padding: 0;
+	color: #fff;
+	background: var(--navy-700);
+	border: 0;
+	border-radius: 999px;
+	cursor: pointer;
+	flex: none;
+}
+
+.conj-listen:hover {
+	background: var(--navy-800);
+}
+
+.conj-listen[hidden] {
+	display: none;
+}
+
+.conj-listen__icon {
+	width: 1.375rem;
+	height: 1.375rem;
+}
+
+/* The facts: helper verb, participles, gérondif. */
+.conj-facts {
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(min(100%, 12rem), 1fr));
+	gap: 0.75rem;
+	margin: 0;
+}
+
+.conj-fact {
+	display: flex;
+	flex-direction: column;
+	gap: 0.25rem;
+	padding: 0.875rem 1rem;
+	background: var(--navy-50);
+	border-radius: 14px;
+}
+
+.conj-fact__label {
+	font-size: 0.8125rem;
+	font-weight: 700;
+	color: var(--conj-muted);
+}
+
+.conj-fact__label span {
+	font-weight: 500;
+	color: var(--conj-quiet);
+}
+
+.conj-fact__value {
+	margin: 0;
+	font-size: 1.1875rem;
+	font-weight: 800;
+	color: var(--navy-900);
+	text-align: left;
+}
+
+.conj-fact.is-match {
+	box-shadow: inset 0 0 0 2px var(--navy-700);
+}
+
+/* Notes: agreement with être, a searched form, the reflexive partner. */
+.conj-notes {
+	display: flex;
+	flex-direction: column;
+	gap: 0.5rem;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.conj-note {
+	padding: 0.75rem 1rem;
+	font-size: 0.9375rem;
+	line-height: 1.8;
+	color: var(--conj-muted);
+	background: var(--mist);
+	border-radius: 12px;
+}
+
+.conj-note.is-match {
+	color: var(--navy-900);
+	background: var(--navy-50);
+	border-inline-start: 3px solid var(--navy-700);
+}
+
+.conj-note a {
+	font-weight: 700;
+	color: var(--navy-700);
+}
+
+/* Jump links to each tense. One row that scrolls sideways on a phone rather
+   than four rows of pills above the content. */
+.conj-jump {
+	display: flex;
+	gap: 0.5rem;
+	overflow-x: auto;
+	padding-block-end: 0.25rem;
+	scrollbar-width: thin;
+}
+
+.conj-jump__link {
+	flex: none;
+	display: inline-flex;
+	align-items: center;
+	min-height: 2.5rem;
+	padding: 0.375rem 0.875rem;
+	font-size: 0.875rem;
+	font-weight: 700;
+	color: var(--navy-700);
+	text-decoration: none;
+	white-space: nowrap;
+	background: #fff;
+	border: 1px solid var(--navy-200);
+	border-radius: 999px;
+}
+
+.conj-jump__link:hover {
+	background: var(--navy-50);
+	border-color: var(--navy-300);
+}
+
+/* ---------------------------------------------------------------- tenses */
+
+.conj-tenses {
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(min(100%, 17rem), 1fr));
+	gap: 1rem;
+}
+
+.conj-tense {
+	display: flex;
+	flex-direction: column;
+	gap: 0.25rem;
+	padding: 1.125rem 1.25rem;
+	border: 1px solid var(--conj-hair);
+	border-radius: var(--radius-card, 20px);
+	background: #fff;
+	scroll-margin-block-start: calc(var(--header-height, 4.5rem) + 1rem);
+}
+
+.conj-tense__title {
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: space-between;
+	align-items: baseline;
+	gap: 0.25rem 0.75rem;
+	margin: 0;
+	font-size: 1.0625rem;
+	font-weight: 800;
+	color: var(--navy-700);
+}
+
+.conj-tense__fr {
+	font-size: 0.8125rem;
+	font-weight: 500;
+	color: var(--conj-quiet);
+}
+
+.conj-tense__use {
+	margin: 0 0 0.5rem;
+	font-size: 0.8125rem;
+	line-height: 1.7;
+	color: var(--conj-muted);
+}
+
+.conj-rows {
+	margin: 0;
+	padding: 0;
+	list-style: none;
+	text-align: left;
+}
+
+.conj-row {
+	padding: 0.5rem 0.5rem;
+	margin-inline: -0.5rem;
+	border-block-end: 1px solid var(--navy-100);
+	font-size: 1rem;
+	border-radius: 0;
+}
+
+.conj-row:last-child {
+	border-block-end: 0;
+}
+
+.conj-row__pron {
+	color: var(--conj-quiet);
+}
+
+.conj-row__form {
+	font-weight: 700;
+	color: var(--navy-900);
+}
+
+/* A searched form: the row, marked on its leading (left, French) edge. */
+.conj-row.is-match {
+	background: var(--navy-50);
+	border-radius: 8px;
+	box-shadow: inset 3px 0 0 var(--navy-700);
+}
+
+/* The rest of the tenses, closed. */
+.conj-more {
+	border: 1px solid var(--conj-hair);
+	border-radius: var(--radius-card, 20px);
+	padding: 0.25rem 1.25rem;
+}
+
+.conj-more[open] {
+	padding-block-end: 1.25rem;
+}
+
+.conj-more summary {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: baseline;
+	gap: 0.25rem 0.75rem;
+	min-height: 3.25rem;
+	padding-block: 0.875rem;
+	cursor: pointer;
+	list-style: none;
+}
+
+.conj-more summary::-webkit-details-marker {
+	display: none;
+}
+
+.conj-more summary::before {
+	content: '';
+	align-self: center;
+	width: 0.5rem;
+	height: 0.5rem;
+	border-block-end: 2px solid var(--navy-700);
+	border-inline-start: 2px solid var(--navy-700);
+	transform: rotate(-45deg);
+	transition: transform 0.2s var(--ease-premium, ease);
+	margin-inline-end: 0.25rem;
+}
+
+.conj-more[open] summary::before {
+	transform: rotate(135deg);
+}
+
+.conj-more__title {
+	font-weight: 800;
+	color: var(--navy-700);
+}
+
+.conj-more__hint {
+	font-size: 0.8125rem;
+	color: var(--conj-quiet);
+}
+
+/* ---------------------------------------------------------------- layout B: two columns of persons */
+
+.conj-verb--pairs .conj-tenses {
+	grid-template-columns: repeat(auto-fill, minmax(min(100%, 24rem), 1fr));
+}
+
+/* Two columns only where they fit: on a phone a reflexive verb's long forms
+   («que nous nous recroquevillassions») wrapped in almost every row, and one
+   ran out of its card at 360px. There it is one column, the same as A. */
+@media (min-width: 640px) {
+	.conj-verb--pairs .conj-rows--six {
+		display: grid;
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		grid-template-rows: repeat(3, auto);
+		grid-auto-flow: column;
+		column-gap: 1.5rem;
+	}
+
+	.conj-verb--pairs .conj-rows--six .conj-row:nth-child(3) {
+		border-block-end: 0;
+	}
+}
+
+/* ---------------------------------------------------------------- layout C: by mood */
+
+.conj-mood {
+	display: flex;
+	flex-direction: column;
+	gap: 1rem;
+	scroll-margin-block-start: calc(var(--header-height, 4.5rem) + 1rem);
+}
+
+.conj-mood + .conj-mood {
+	margin-block-start: 1rem;
+	padding-block-start: 1.75rem;
+	border-block-start: 1px solid var(--conj-hair);
+}
+
+.conj-mood__title {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: baseline;
+	gap: 0.25rem 0.75rem;
+	margin: 0;
+	font-size: 1.375rem;
+	font-weight: 800;
+	color: var(--navy-700);
+}
+
+.conj-mood__title span {
+	font-size: 0.9375rem;
+	font-weight: 500;
+	color: var(--conj-quiet);
+}
+
+/* ---------------------------------------------------------------- front page, misses */
+
+.conj-home,
+.conj-none {
+	display: flex;
+	flex-direction: column;
+	gap: 2rem;
+}
+
+.conj-home__stats,
+.conj-none__lead {
+	margin: 0;
+	color: var(--conj-muted);
+	line-height: 1.8;
+}
+
+.conj-none {
+	gap: 1rem;
+}
+
+.conj-none__title {
+	margin: 0;
+	font-size: 1.75rem;
+	font-weight: 800;
+	color: var(--navy-700);
+}
+
+.conj-section {
+	display: flex;
+	flex-direction: column;
+	gap: 1rem;
+}
+
+.conj-section__title {
+	margin: 0;
+	font-size: 1.125rem;
+	font-weight: 800;
+	color: var(--navy-700);
+}
+
+.conj-chips {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.5rem;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.conj-chip {
+	display: inline-flex;
+	align-items: center;
+	min-height: 2.75rem;
+	padding: 0.5rem 1rem;
+	font-weight: 700;
+	color: var(--navy-700);
+	text-decoration: none;
+	background: #fff;
+	border: 1px solid var(--navy-200);
+	border-radius: 999px;
+}
+
+.conj-chip:hover {
+	background: var(--navy-50);
+	border-color: var(--navy-300);
+}
+
+/* ---------------------------------------------------------------- credit */
+
+.conj-credit {
+	padding-block: 1.25rem;
+	border-block-start: 1px solid var(--conj-hair);
+	background: var(--mist);
+}
+
+.conj-credit__line {
+	margin: 0;
+	font-size: 0.8125rem;
+	line-height: 1.9;
+	color: var(--conj-quiet);
+}
+
+.conj-credit a {
+	color: var(--navy-600);
+}
+
+/* ---------------------------------------------------------------- phones */
+
+@media (max-width: 639px) {
+	.conj-hero--home {
+		padding-block: calc(var(--header-height, 4.5rem) + 1.75rem) 1.5rem;
+	}
+
+	/* The front page is about the search: a full-width button and every
+	   letter in view. On a verb page the table is what the reader came for,
+	   so the band stays short — button beside the field, letters in one row
+	   that scrolls sideways. */
+	.conj-hero--home .conj-search__submit {
+		flex: 1 1 100%;
+	}
+
+	/* min-width: 0 — a flex item will not shrink below an input's own
+	   default width otherwise, and the button wraps under it anyway. */
+	.conj-hero:not(.conj-hero--home) .conj-search__field {
+		flex-basis: 10rem;
+		min-width: 0;
+	}
+
+	.conj-hero:not(.conj-hero--home) .conj-search__submit {
+		padding-inline: 1.25rem;
+	}
+
+	.conj-hero:not(.conj-hero--home) .conj-accents {
+		flex-wrap: nowrap;
+		justify-content: flex-start;
+		overflow-x: auto;
+		scrollbar-width: none;
+		margin-inline: -1rem;
+		padding-inline: 1rem;
+	}
+
+	.conj-hero:not(.conj-hero--home) .conj-accents__key {
+		flex: none;
+	}
+
+	.conj-body {
+		padding-block-start: 1.5rem;
+	}
+
+	.conj-facts {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+	}
+
+	.conj-tense {
+		padding: 1rem;
+	}
+
+}

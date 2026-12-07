@@ -25,7 +25,7 @@ define( 'ZANDI_VERSION', '1.6.6' );
  * to re-register the routes. Without this, updating the theme over git leaves
  * stale rules in the database and every custom URL 404s.
  */
-define( 'ZANDI_ROUTES_VERSION', '9' );
+define( 'ZANDI_ROUTES_VERSION', '10' );
 
 /**
  * A cache-busting version string for one asset, from its own timestamp.
@@ -89,6 +89,7 @@ require_once get_theme_file_path( 'inc/placement.php' );
 require_once get_theme_file_path( 'inc/podcast.php' );
 require_once get_theme_file_path( 'inc/free-podcast.php' );
 require_once get_theme_file_path( 'inc/dictionary.php' );
+require_once get_theme_file_path( 'inc/conjugation.php' );
 require_once get_theme_file_path( 'inc/performance.php' );
 require_once get_theme_file_path( 'inc/seo.php' );
 
@@ -743,6 +744,11 @@ function zandi_register_routes() {
 	add_rewrite_rule( $dict . '/?$', 'index.php?zandi_dictionary=1', 'top' );
 	add_rewrite_rule( $dict . '/([^/]+)/?$', 'index.php?zandi_dictionary=1&zandi_dict_word=$matches[1]', 'top' );
 	add_rewrite_rule( $dict . '/([^/]+)/conjugation/?$', 'index.php?zandi_dictionary=1&zandi_dict_word=$matches[1]&zandi_dict_conj=1', 'top' );
+
+	// The conjugation tool.
+	$conj = zandi_conjugation_slug();
+	add_rewrite_rule( $conj . '/?$', 'index.php?zandi_conjugation=1', 'top' );
+	add_rewrite_rule( $conj . '/([^/]+)/?$', 'index.php?zandi_conjugation=1&zandi_conj_verb=$matches[1]', 'top' );
 	add_rewrite_rule( 'courses/([^/]+)/?$', 'index.php?zandi_course=$matches[1]', 'top' );
 }
 add_action( 'init', 'zandi_register_routes' );
@@ -768,6 +774,8 @@ function zandi_query_vars( $vars ) {
 	$vars[] = 'zandi_dictionary';
 	$vars[] = 'zandi_dict_word';
 	$vars[] = 'zandi_dict_conj';
+	$vars[] = 'zandi_conjugation';
+	$vars[] = 'zandi_conj_verb';
 
 	return $vars;
 }
@@ -795,7 +803,8 @@ function zandi_parse_request( $wp ) {
 		|| isset( $wp->query_vars['zandi_placement'] )
 		|| isset( $wp->query_vars['zandi_podcast'] )
 		|| isset( $wp->query_vars['zandi_free_podcast'] )
-		|| isset( $wp->query_vars['zandi_dictionary'] ) ) {
+		|| isset( $wp->query_vars['zandi_dictionary'] )
+		|| isset( $wp->query_vars['zandi_conjugation'] ) ) {
 		return; // A rewrite rule already matched.
 	}
 
@@ -829,6 +838,19 @@ function zandi_parse_request( $wp ) {
 
 		if ( ! empty( $matches[2] ) ) {
 			$wp->query_vars['zandi_dict_conj'] = '1';
+		}
+
+		return;
+	}
+
+	// The conjugation tool, on the same terms: the raw path, decoded here.
+	$conj = preg_quote( zandi_conjugation_slug(), '#' );
+
+	if ( preg_match( '#^' . $conj . '(?:/([^/]+))?$#', $path, $matches ) ) {
+		$wp->query_vars['zandi_conjugation'] = '1';
+
+		if ( ! empty( $matches[1] ) ) {
+			$wp->query_vars['zandi_conj_verb'] = rawurldecode( $matches[1] );
 		}
 
 		return;
@@ -924,7 +946,7 @@ add_action( 'parse_request', 'zandi_parse_request' );
  * @return void
  */
 function zandi_prepare_virtual_page() {
-	if ( ! zandi_current_course() && ! zandi_current_section() && ! zandi_account_route() && ! zandi_is_placement() && ! zandi_is_podcast() && ! zandi_is_free_podcast() && ! zandi_is_dictionary() ) {
+	if ( ! zandi_current_course() && ! zandi_current_section() && ! zandi_account_route() && ! zandi_is_placement() && ! zandi_is_podcast() && ! zandi_is_free_podcast() && ! zandi_is_dictionary() && ! zandi_is_conjugation() ) {
 		return;
 	}
 
@@ -948,7 +970,7 @@ add_action( 'wp', 'zandi_prepare_virtual_page' );
  * @return string|false
  */
 function zandi_block_canonical_redirect( $redirect_url, $requested_url = '' ) {
-	if ( zandi_current_course() || zandi_current_section() || zandi_account_route() || zandi_is_placement() || zandi_is_free_podcast() || zandi_is_dictionary() ) {
+	if ( zandi_current_course() || zandi_current_section() || zandi_account_route() || zandi_is_placement() || zandi_is_free_podcast() || zandi_is_dictionary() || zandi_is_conjugation() ) {
 		return false;
 	}
 
