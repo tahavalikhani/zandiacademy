@@ -1,0 +1,28 @@
+# Decisions Shima approved
+
+Newest at the bottom. One line each: date, decision, her words if short.
+
+## Sentence reels (made in a claude.ai session, October 2026)
+- 2026-10-19: Brief for short vertical French + Persian sentence videos: calm motion, worth saving, lots of soft sound effects, low background music.
+- 2026-10-19: First three plain layouts rejected ("not near the things I want"). Six design directions made; her ranking: 6 Grand mot, 2 Carnet, 3 Fiche, 5 Split, 1 Editorial.
+- 2026-10-19: First full reel ("Phrases de survie") with sound effects and lo-fi music: "Great!"
+- 2026-10-21: Giant background words removed (readability). Hook in Peyda Bold / ExtraBold. Website CTA end screen added.
+- 2026-10-21: She sends an ElevenLabs audio file per post; each sentence is placed when its text appears; motion is never retimed.
+- 2026-10-21: «فرانسوی» in red in the hook. "It is perfect!"
+- 2026-10-21: Red in the hook every time; red may be used elsewhere when something deserves it (recap numbers, «وبسایت» in the CTA). Voice louder.
+- 2026-10-21: Progress bar: the stepper (numbered circles) chosen: "The 2nd one is awesome." Topic title appears with the bar after the hook.
+
+## Academy Instagram page
+- 2026-12-09: A separate Instagram page for the academy. This repository holds its work, apart from the website. Next: handle, bio, link, profile picture, then 3 to 5 highlights. Everything needs her approval.
+
+## Sentence reels, rebuilt in the website repository (from ../docs/video-editing.md §10)
+- 2026-11-27: The two finished October reels kept whole in ../docs/video-style/phrase-reel/, at her request, so they are never lost again.
+- 2026-11-27: 60 fps instead of 30: the motion was not smooth enough.
+- 2026-11-27: Voice louder: music and effects 4 dB lower than in the October reels.
+- 2026-11-27: Optional hook mascot: "a cute croissant with eyes. Just for the hook."
+
+## Academy Instagram page, continued
+- 2026-12-09: The handle is @zandiacademy.
+- 2026-12-09: The workspace lives in instagram/ inside the website repository, not a separate repository: "add a small section in this one so it doesn't pile up", on condition it does not affect the website.
+- 2026-12-09: For new content she sends text only; Claude makes the voice with ElevenLabs and then edits.
+- 2026-12-09: More layouts for reels, posts and stories will come from her later. Now: set up the page.

@@ -186,6 +186,11 @@ docs/persian-web-playbook.md  This project's lessons, written for agents on the
                               here changes. The .txt beside it is a byte-for-byte
                               copy for tools that refuse .md files: after editing,
                               `cp docs/persian-web-playbook.md docs/persian-web-playbook.txt`.
+instagram/                    The academy's Instagram page, @zandiacademy: facts,
+                              brand, Shima's approvals, the setup plan. Notes and
+                              images only, never PHP, so WordPress never loads it
+                              (owner, 9 December 2026: a section here rather than
+                              a second repository). Has its own CLAUDE.md.
 ```
 
 Full detail in [`README.md`](README.md).

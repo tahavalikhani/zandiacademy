@@ -63,6 +63,8 @@ assets/
   css/admin-students.css  The students screen, enqueued on that screen alone
   favicon.svg
 tests/                    Command-line checks against a WordPress stub
+instagram/                The academy's Instagram page (@zandiacademy): notes,
+                          approvals and images. No PHP; WordPress never loads it.
 ```
 
 **Rule of thumb:** section partials compose the helpers in `inc/template-tags.php`
