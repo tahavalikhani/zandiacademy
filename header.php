@@ -41,7 +41,16 @@ $zandi_contact = zandi_contact();
 <header class="site-header" id="site-header">
 	<div class="container">
 		<nav class="site-nav" aria-label="ناوبری اصلی">
-			<a href="<?php echo esc_url( home_url( '/' ) ); ?>" aria-label="<?php echo esc_attr( get_bloginfo( 'name' ) . ' — خانه' ); ?>">
+			<?php
+			/*
+			 * Named by its own visible text — «آکادمی زندی FRANÇAIS» — plus
+			 * «خانه» for screen readers only. An aria-label replaced that text
+			 * with «آکادمی زندی — خانه», which left out a word the link visibly
+			 * shows: someone using voice control who says what they see does
+			 * not match it, and Lighthouse fails it (label-content-name-mismatch).
+			 */
+			?>
+			<a href="<?php echo esc_url( home_url( '/' ) ); ?>">
 				<?php
 				if ( has_custom_logo() ) {
 					the_custom_logo();
@@ -49,6 +58,7 @@ $zandi_contact = zandi_contact();
 					zandi_logo();
 				}
 				?>
+				<span class="screen-reader-text"> — خانه</span>
 			</a>
 
 			<div class="menu-desktop">

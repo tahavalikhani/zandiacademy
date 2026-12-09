@@ -470,7 +470,7 @@ function zandi_logo( $on_dark = false ) {
 
 		<span class="logo__text">
 			<span class="logo__name"><?php echo esc_html( $site['name'] ); ?></span>
-			<span class="logo__sub">FRANÇAIS</span>
+			<span class="logo__sub" lang="fr">FRANÇAIS</span>
 		</span>
 	</span>
 	<?php

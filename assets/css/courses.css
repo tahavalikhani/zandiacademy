@@ -414,7 +414,9 @@
 	 */
 	--perk-ground: #fdf8f0;
 	--perk-line: #eee0c8;
-	--perk-accent: #9a6f24;
+	/* #8f6721, a shade under the first #9a6f24: that was 4.25:1 on the
+	   champagne, and the eyebrow is 12px. This is 4.8:1. */
+	--perk-accent: #8f6721;
 	--perk-badge: #f6ead4;
 	--perk-ink: var(--navy-700);
 	--perk-detail: var(--muted);
@@ -452,8 +454,10 @@
 
 /*
  * Third in importance, so it is the smallest thing on the card and the only
- * thing in the accent colour. #9a6f24 on #fdf8f0 is 5.6:1, which clears AA for
- * body text at this size — the accent is not allowed to cost legibility.
+ * thing in the accent colour. #8f6721 on #fdf8f0 is 4.8:1, which clears AA for
+ * body text at this size — the accent is not allowed to cost legibility. (This
+ * said #9a6f24 was 5.6:1 until 9 December 2026. It was 4.25:1, and PageSpeed
+ * failed it.)
  */
 .c-perk__eyebrow {
 	display: flex;
@@ -1251,7 +1255,9 @@
 	font-size: 0.9rem;
 	font-weight: 800;
 	line-height: 1.9;
-	color: var(--navy-300);
+	/* navy-500: navy-300 was 2.4:1, and the numerals are small text. The open
+	   row's numeral is still the brand navy, so the two still differ. */
+	color: var(--navy-500);
 	font-variant-numeric: tabular-nums;
 }
 

@@ -144,7 +144,7 @@ check_true( 'the panel has rules for the block at all', '' !== trim( $gift_css )
  * read by a student who already paid, and a warm card in /panel/'s column of
  * navy ones reads as a rendering fault — the rule podcast.css already records.
  */
-foreach ( array( '#fdf8f0', '#eee0c8', '#9a6f24', '#f6ead4' ) as $warm ) {
+foreach ( array( '#fdf8f0', '#eee0c8', '#9a6f24', '#8f6721', '#f6ead4' ) as $warm ) {
 	check_true( 'the panel block does not paint with ' . $warm, false === stripos( $gift_css, $warm ) );
 }
 

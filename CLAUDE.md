@@ -552,6 +552,20 @@ Full detail in [`README.md`](README.md).
   **Do not add `llms.txt`:** no measurement in 2026 found ChatGPT or Google
   reading it. **Do not suggest OpenAI's Business Hub:** it is for businesses
   located where ChatGPT is available, and Iran is not on OpenAI's list.
+- **PageSpeed's failures that come from the eNamad seal stay unfixed, on
+  purpose.** The owner's first PageSpeed run (9 December 2026) failed three
+  items because of the seal: its link has no name (`alt=''` inside the `<a>`),
+  its image has no width and height, and its image fails to load from Google's
+  servers, which is a console error. All three come from eNamad's issued code,
+  which must stay verbatim (see the eNamad row below). Do not add `aria-label`,
+  `alt`, `width` or `height` to it in order to pass an audit. Everything else
+  that run flagged was fixed in 1.6.9: small text under 4.5:1 contrast (the
+  logo's «FRANÇAIS», the breadcrumb, the gift card's eyebrow, the syllabus
+  numbers), and the logo link's spoken name, which did not contain its visible
+  words. **`opacity` on text lowers its contrast** — the breadcrumb was navy at
+  0.65 and measured 3.2:1. Check a colour change with axe at 412 and 1350px
+  before calling it done. The real Core Web Vitals failure in that run was the
+  server: 3.7 s to first byte in field data. See `docs/performance.md`.
 - **A virtual route with no `document_title_parts` filter has no title.**
   `zandi_prepare_virtual_page()` sets `is_home = false` and claims nothing in
   its place, so every branch `wp_get_document_title()` tests is false,

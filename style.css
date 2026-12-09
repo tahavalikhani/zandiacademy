@@ -3,7 +3,7 @@ Theme Name: Zandi Academy
 Theme URI: https://github.com/tahavalikhani/zandiacademy
 Author: Zandi Academy
 Description: قالب اختصاصی آکادمی زندی — آموزش تخصصی زبان فرانسه. طراحی مینیمال و پریمیوم با پشتیبانی کامل از راست‌به‌چپ و فونت وزیرمتن.
-Version: 1.6.8
+Version: 1.6.9
 Requires at least: 6.0
 Tested up to: 6.7
 Requires PHP: 7.4
@@ -915,7 +915,13 @@ body :is(p, li, dd, dt, blockquote, td, th, label, legend, summary, figcaption, 
 	font-size: 0.75rem;
 	font-weight: 500;
 	letter-spacing: 0.3em;
-	color: var(--navy-400);
+	/*
+	 * navy-500, not navy-400. At 12px, 400 is 4.3:1 on white and 4.0:1 on the
+	 * hero's mist: under the 4.5:1 small text needs, and it is in the header
+	 * of every page, so PageSpeed failed contrast on all of them (9 December
+	 * 2026). 500 is 7.3:1.
+	 */
+	color: var(--navy-500);
 }
 
 /*
@@ -3194,8 +3200,13 @@ body :is(p, li, dd, dt, blockquote, td, th, label, legend, summary, figcaption, 
 .breadcrumb {
 	margin-block-end: 1.25rem;
 	font-size: 0.75rem;
-	/* Orientation, not content: it should be findable, never loud. */
-	opacity: 0.65;
+	/*
+	 * Orientation, not content: it should be findable, never loud. 0.85 is as
+	 * quiet as it can go and still be read: at 0.65 the links were 3.2:1 at
+	 * 12px, and PageSpeed failed contrast on every page with a breadcrumb
+	 * (9 December 2026). At 0.85 they are 5.0:1 on white and 4.7:1 on mist.
+	 */
+	opacity: 0.85;
 }
 
 /*
