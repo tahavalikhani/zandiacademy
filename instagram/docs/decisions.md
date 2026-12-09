@@ -26,3 +26,4 @@ Newest at the bottom. One line each: date, decision, her words if short.
 - 2026-12-09: The workspace lives in instagram/ inside the website repository, not a separate repository: "add a small section in this one so it doesn't pile up", on condition it does not affect the website.
 - 2026-12-09: For new content she sends text only; Claude makes the voice with ElevenLabs and then edits.
 - 2026-12-09: More layouts for reels, posts and stories will come from her later. Now: set up the page.
+- 2026-12-09: Name field: «آکادمی زندی | زبان فرانسه» (option 1 of 2, over «Zandi Academy | آموزش فرانسه»).

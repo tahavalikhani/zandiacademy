@@ -12,7 +12,7 @@ Then tell her in two lines that everything is ready and what comes first.
 
 ## Step 1. Handle and name
 - [x] Ask whether the page already exists. (Handle: @zandiacademy, Shima, 9 Dec 2026.) If not, propose 3 handles that are short and easy to spell (for example zandi.academy, zandiacademy, zandiacademy.fr). She checks which are free in the app.
-- [ ] Name field (it is searchable): propose 2 options mixing Persian and Latin keywords, for example «آموزش زبان فرانسه | Zandi Academy». Check the current length limit in the app.
+- [x] Name field (it is searchable): propose 2 options mixing Persian and Latin keywords, for example «آموزش زبان فرانسه | Zandi Academy». Check the current length limit in the app. (Approved 9 Dec 2026: «آکادمی زندی | زبان فرانسه», 25 characters. Guides put the limit at 30; Instagram does not publish it, the Edit profile counter shows it.)
 
 ## Step 2. Bio
 - [ ] Write 3 options, each from a different angle:
