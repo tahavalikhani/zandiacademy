@@ -36,4 +36,13 @@ The Telegram link is the public channel (content), never support. Support is @ta
 `../assets/profile/zandiacademy-profile.png`, 1080 × 1080, approved 9 December 2026. The pack's badge (white ز / Z, red dot, Nuit #0E1B3A) filling the circle, at the badge's own proportions, so the logo sits well inside Instagram's circle crop. Its source is the .svg beside it.
 
 ## Highlights
-Not chosen yet (Step 5).
+All six, approved 9 December 2026. Her order for the first three; the rest she left open.
+
+1. نظرات: students' messages and results, each shared only with that student's permission.
+2. دوره‌ها: each level, who it is for, the price, how to buy.
+3. پادکست: Bonjour Monjour. Her words: "we need to present it so good so they can get it". Its cover is the podcast's own logo, not the shared style, on purpose: "it's odd and visible".
+4. نمونه درس: short real clips from the courses.
+5. سوالات: Spot Player, devices, paying in rial or euro, Telegram support, how long a course takes.
+6. تعیین سطح: the free placement test, and how to keep the result.
+
+Covers: style not chosen yet.

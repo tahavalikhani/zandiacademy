@@ -30,3 +30,4 @@ Newest at the bottom. One line each: date, decision, her words if short.
 - 2026-12-09: Bio: her own text, "for now", instead of the three drafts (texts in docs/profile.md). ZWNJ in «زبان‌آموز» and a space before 🇫🇷 added.
 - 2026-12-09: Links: three, in this order: «دوره‌ها» (courses page), «تعیین سطح رایگان» (placement test), «کانال تلگرام» (the channel). Website links carry utm_source=instagram&utm_medium=bio&utm_campaign=academy_page.
 - 2026-12-09: Profile picture: navy, option 1 of 3 (white mark and red dot on Nuit, filling the circle), over a light ground and the square badge on light. assets/profile/zandiacademy-profile.png.
+- 2026-12-09: Highlights: all six. Order: نظرات, دوره‌ها, پادکست, then the rest ("after this the order doesnt matter"). The پادکست cover is the podcast's own logo: "its odd and visible". The podcast must be presented "so good so they can get it".

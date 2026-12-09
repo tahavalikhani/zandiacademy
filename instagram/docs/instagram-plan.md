@@ -33,7 +33,7 @@ Then tell her in two lines that everything is ready and what comes first.
 - [x] Save the approved file in assets/profile/. (9 Dec 2026: navy, option 1 of 3. docs/profile.md.)
 
 ## Step 5. Highlights (3 to 5)
-- [ ] First agree on what each highlight is for. No design yet. Offer these candidates and let her pick 3 to 5 and the order:
+- [x] First agree on what each highlight is for. No design yet. (9 Dec 2026: all six, see docs/profile.md for the order.) Offer these candidates and let her pick 3 to 5 and the order:
   - دوره‌ها: what each level is, for whom, price, how to buy
   - تعیین سطح: the free placement test, how to keep your result
   - نتایج / نظرات: learner messages and results (only with permission)
