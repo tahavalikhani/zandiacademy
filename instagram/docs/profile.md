@@ -45,4 +45,4 @@ All six, approved 9 December 2026. Her order for the first three; the rest she l
 5. سوالات: Spot Player, devices, paying in rial or euro, Telegram support, how long a course takes.
 6. تعیین سطح: the free placement test, and how to keep the result.
 
-Covers: style not chosen yet.
+Covers: the light style (navy line icons on Craie), chosen 9 December 2026; the پادکست cover is the podcast's microphone alone on its purple, without the lettering, at her request. Files: `../assets/highlights/1-nazarat.png` to `6-taeen-sath.png`, numbered in this order.

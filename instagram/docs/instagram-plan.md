@@ -40,9 +40,9 @@ Then tell her in two lines that everything is ready and what comes first.
   - سوالات: Spot Player, devices, payment in rial or euro, Telegram support, how long a course takes
   - نمونه درس: short real clips from the courses
   - پادکست: Bonjour Monjour
-- [ ] Then the covers: one style for all, from the brand palette, simple line icons, short Persian labels (Instagram cuts long names; aim for about 10 characters). Show 2 or 3 cover styles as a row of circles like on the profile. 1080×1920 PNG with the icon inside the central circle.
+- [x] Then the covers: one style for all, from the brand palette, simple line icons, short Persian labels (Instagram cuts long names; aim for about 10 characters). Show 2 or 3 cover styles as a row of circles like on the profile. 1080×1920 PNG with the icon inside the central circle.
 - [ ] For each chosen highlight, a short checklist of the stories that go inside.
-- [ ] Save approved covers in assets/highlights/.
+- [x] Save approved covers in assets/highlights/. (9 Dec 2026: light style, podcast = its mic on purple.)
 
 ## Step 6. Content (after steps 1 to 5)
 - [ ] Talk about the mix of reels, carousels and stories, the weekly rhythm, and how the first 9 posts look together on the grid.
