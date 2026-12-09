@@ -14,7 +14,7 @@ Different from below (the site is newer):
 - مکالمه courses have no support and no end-of-course interview (Shima, 17 October 2026). The support, the interview and the 24/7 line below are for the main courses only.
 - "No bundles" is no longer exact: each main course (A1, A2, B1) comes with 30 days of Bonjour Monjour free. The مکالمه courses do not.
 - Bonjour Monjour is now also sold on the site, at /podcast/: 590,000 تومان for 1 month, 990,000 for 3 months, 1,990,000 for 6 months. Access still runs through the Telegram bot.
-- Signing up at zandiacademy.com/free-podcast/ gives 7 days of Bonjour Monjour free (Shima can switch the offer off in wp-admin).
+- The 7 free days of Bonjour Monjour for signing up at /free-podcast/ are NO LONGER OFFERED (Shima, 9 December 2026). Never claim them in copy. The website page and its on/off switch still exist (wp-admin, تنظیمات ← همگانی ← «هدیه‌ی پادکست رایگان»). The 30 days with each main course still stand.
 - New free tool: صرف فعل, French verb conjugation, at /conjugation/ (in the site menu since 9 December 2026).
 - Telegram has three addresses, not one: support is @tav_1089, Shima's own @shima_zandi is for students only (shown in the panel), and t.me/zandiacademy_fr is the public channel (content, not support). Never send people to the channel for help.
 - Pages that exist and could be linked: /courses/, /courses/a1/, /courses/a2/, /courses/b1/, /courses/conversation-a1/, /courses/conversation-a2/, /placement/, /podcast/, /free-podcast/, /conjugation/, /about/, /contact/.
