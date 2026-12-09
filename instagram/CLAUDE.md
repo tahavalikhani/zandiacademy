@@ -28,6 +28,7 @@ This folder is the workshop for the academy's own Instagram page, @zandiacademy.
 - docs/academy.md: what the academy sells, to whom, what learners worry about, and what the website says today
 - docs/brand-and-taste.md: colors, fonts, logo, and what she liked and rejected. Read it before any design work.
 - docs/instagram-plan.md: the step-by-step plan for setting up the page, with status
+- docs/profile.md: the approved text of every profile field (name, bio, links), ready to copy
 - docs/decisions.md: everything she approved, newest at the bottom
 - docs/handover.md: the original handover, verbatim. It also holds the October code (engine/reel.py, engine/designs.py with the six still design directions, the audio synthesis). To use it, run the extraction script at the top of the handover on a copy in the scratchpad, never into this repo.
 - assets/logo/: the logo, copied from the website (see its README). Approved exports go in assets/profile/ and assets/highlights/.

@@ -27,3 +27,4 @@ Newest at the bottom. One line each: date, decision, her words if short.
 - 2026-12-09: For new content she sends text only; Claude makes the voice with ElevenLabs and then edits.
 - 2026-12-09: More layouts for reels, posts and stories will come from her later. Now: set up the page.
 - 2026-12-09: Name field: «آکادمی زندی | زبان فرانسه» (option 1 of 2, over «Zandi Academy | آموزش فرانسه»).
+- 2026-12-09: Bio: her own text, "for now", instead of the three drafts (texts in docs/profile.md). ZWNJ in «زبان‌آموز» and a space before 🇫🇷 added.

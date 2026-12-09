@@ -15,12 +15,12 @@ Then tell her in two lines that everything is ready and what comes first.
 - [x] Name field (it is searchable): propose 2 options mixing Persian and Latin keywords, for example «آموزش زبان فرانسه | Zandi Academy». Check the current length limit in the app. (Approved 9 Dec 2026: «آکادمی زندی | زبان فرانسه», 25 characters. Guides put the limit at 30; Instagram does not publish it, the Edit profile counter shows it.)
 
 ## Step 2. Bio
-- [ ] Write 3 options, each from a different angle:
+- [x] Write 3 options, each from a different angle: (Done 9 Dec 2026. She chose her own text instead, "for now"; it is in docs/profile.md.)
   - Result: speaking French in real situations
   - Method: conversation-based recorded courses A1 to B1, with Telegram support
   - Proof: 5000+ learners, a teacher who lives in Paris
 - Rules: under 150 characters (count them and show the count), 3 or 4 short lines, a few well-chosen emojis, the last line points to the link. Only facts from the site and docs/academy.md.
-- [ ] Show each option on a phone-size profile mockup (profile picture circle, name, bio, link) so she sees it like Instagram. Recommend one.
+- [x] Show each option on a phone-size profile mockup (profile picture circle, name, bio, link) so she sees it like Instagram. Recommend one.
 
 ## Step 3. Link in bio
 - Use only pages that already exist on zandiacademy.com. Don't build pages; the website is off limits here.
