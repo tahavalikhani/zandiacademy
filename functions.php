@@ -18,7 +18,7 @@ defined( 'ABSPATH' ) || exit;
  * updater) reads the header, not this constant, so a header that never moves is
  * a theme that never looks updated.
  */
-define( 'ZANDI_VERSION', '1.6.6' );
+define( 'ZANDI_VERSION', '1.6.7' );
 
 /*
  * Bumped whenever a rewrite rule changes, so zandi_maybe_flush_rewrites() knows
@@ -599,6 +599,11 @@ function zandi_current_nav_url() {
 	// The gift page is the podcast's own way in, so it sits under «پادکست».
 	if ( zandi_is_podcast() || zandi_is_free_podcast() ) {
 		return untrailingslashit( zandi_podcast_url() );
+	}
+
+	// Every verb page sits under «صرف فعل», not only the tool's front page.
+	if ( function_exists( 'zandi_is_conjugation' ) && zandi_is_conjugation() ) {
+		return untrailingslashit( zandi_conjugation_url() );
 	}
 
 	$section = zandi_current_section();

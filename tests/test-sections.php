@@ -51,6 +51,11 @@ require ZANDI_THEME . '/inc/content.php';
 // The menu's «پادکست» tab is built from the podcast route's own URL helper.
 require ZANDI_THEME . '/inc/podcast.php';
 
+// And «صرف فعل» from the conjugation tool's route file — the small part every
+// request carries. The tool itself (inc/conjugation.php) is NOT loaded here,
+// which is the point: the menu must not need it.
+require ZANDI_THEME . '/inc/conjugation-route.php';
+
 $pass = 0;
 $fail = 0;
 
@@ -99,10 +104,20 @@ foreach ( array( 'inc/content.php', 'header.php', 'footer.php', 'template-sectio
 }
 check_true( 'no nav or footer link builds a /faq/ URL', false === strpos( $zandi_links, "zandi_section_url( 'faq' )" ) );
 check_true( 'no nav or footer link builds a /method/ URL', false === strpos( $zandi_links, "zandi_section_url( 'method' )" ) );
-check_true( 'the menu is five items — four, plus «پادکست» since 29 October 2026', 5 === count( zandi_navigation() ) );
-check_true( 'in the owner\'s order', array( 'خانه', 'دوره‌ها', 'پادکست', 'درباره من', 'تماس' ) === array_column( zandi_navigation(), 'label' ) );
+check_true( 'the menu is six items — «پادکست» since 29 October 2026, «صرف فعل» since 9 December', 6 === count( zandi_navigation() ) );
+check_true( 'in the owner\'s order', array( 'خانه', 'دوره‌ها', 'پادکست', 'صرف فعل', 'درباره من', 'تماس' ) === array_column( zandi_navigation(), 'label' ) );
+check_true( '«صرف فعل» goes to the tool\'s front page', zandi_conjugation_url() === zandi_navigation()[3]['href'] );
+check_true( 'and building it does not load the tool', ! function_exists( 'zandi_conjugation_table' ) );
 check_true( 'and every tab is a real page, not an anchor', array() === array_filter( array_column( zandi_navigation(), 'href' ), function ( $h ) { return 0 === strpos( $h, '#' ); } ) );
 check_true( 'and «روش تدریس» survives in the footer as an anchor', false !== strpos( $zandi_links, "zandi_resolve_anchor( '#about' )" ) );
+
+// The active tab. zandi_current_nav_url() asks the gift page's route too.
+require_once ZANDI_THEME . '/inc/free-podcast.php';
+$GLOBALS['stub_query_vars'] = array( 'zandi_conjugation' => '1', 'zandi_conj_verb' => 'prendre' );
+check_true( 'a verb page lights «صرف فعل», not only the tool\'s front page', untrailingslashit( zandi_conjugation_url() ) === zandi_current_nav_url() );
+$GLOBALS['stub_query_vars'] = array( 'zandi_conjugation' => '1' );
+check_true( 'and so does the front page', untrailingslashit( zandi_conjugation_url() ) === zandi_current_nav_url() );
+$GLOBALS['stub_query_vars'] = array();
 
 /*
  * The FAQ partial invites a reader to /contact/. On /contact/ that invitation

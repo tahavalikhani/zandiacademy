@@ -509,9 +509,11 @@ other nine sit under «زمان‌های دیگر».
   no database query, no outbound request, no cookie — so LiteSpeed caches
   every verb page. The suggestion list (20 KB compressed) is fetched by the
   browser on the first keystroke, never before.
-- **Linked from nowhere, indexable.** It is in the sitemap
-  (`wp-sitemap-conjugation-1.xml` to `-3`) and open to search engines; nothing
-  on the site links to it yet. `zandi_conjugation_noindex` hides it whole.
+- **In the main menu, and indexable.** «صرف فعل» is a tab since 9 December
+  2026, after «پادکست»; it is lit on the tool's front page and on every verb.
+  It is in the sitemap (`wp-sitemap-conjugation-1.xml` to `-3`) and open to
+  search engines. `zandi_conjugation_noindex` hides it whole. The tab is built
+  from `inc/conjugation-route.php`, so a link to the tool never loads the tool.
 - `php tests/test-conjugation.php` checks the rebuilt tables against
   Wiktionary's own, and that no other page loads the tool.
 

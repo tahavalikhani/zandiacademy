@@ -696,8 +696,15 @@ Full detail in [`README.md`](README.md).
   translated. **Layout: the owner chose «A» of three on 7 December 2026** — the
   seven tenses taught in class as cards, the other nine closed under «زمان‌های
   دیگر». The other two («two columns», «by mood») were built, shown and
-  removed. **Indexable and in the sitemap, linked from nowhere** — her call the
-  same day; a menu tab or footer link waits for her. Only the eight simple
+  removed. **Indexable and in the sitemap** — her call the same day. **«صرف
+  فعل» is a main-menu tab since 9 December 2026**, at her request, after
+  «پادکست»: what the site sells first, then the free tool, then the pages
+  about the academy. `zandi_current_nav_url()` lights it on every verb page,
+  not only `/conjugation/`. It is built in `zandi_navigation()` from
+  `zandi_conjugation_url()`, which is in the route file — so the link on every
+  page of the site still never loads the tool; `tests/test-sections.php`
+  checks both. Like «پادکست», it lives in the fallback menu and disappears if a
+  menu is ever assigned in نمایش ← فهرست‌ها. Only the eight simple
   tenses are stored, without pronouns; `zandi_conjugation_pronoun()` and
   `zandi_conjugation_compound()` rebuild the rest by the same rules as
   `build.py`, which keeps Wiktionary's original wherever the rule would
@@ -706,6 +713,13 @@ Full detail in [`README.md`](README.md).
   is CC BY-SA's condition, as on the dictionary. French text on its pages
   carries `word-spacing: 0.2em`: Peyda's Latin space is so narrow that
   «j’ai pris» read as one word.
+- **The header is fixed, so every page's first band pads itself by
+  `--header-height`.** `.page-hero`, `.placement-page` and the course hero all
+  do; `/dictionary/` and `/conjugation/` were built without it, and on both the
+  eyebrow and the breadcrumb sat under the logo. Neither the stub nor a test
+  sees this; a screenshot does (7 December 2026). A phone media query that
+  resets `padding-block` has to keep the header height in it too — the
+  conjugation page's did not, the first time.
 - **`hidden` does not hide a `.btn`.** `[hidden] { display: none }` is a
   user-agent rule and any author `display` beats it — including
   `.btn { display: inline-flex }`. Every control that ships `hidden` and is
@@ -1146,8 +1160,8 @@ Full detail in [`README.md`](README.md).
   bonus under a buy button that swallows the click is a way off the checkout at
   the moment somebody had decided to take it. **This was the first public link
   to `/podcast/`**, while the page was still `noindex` for the owner's review.
-  **Since 29 October 2026 «پادکست» is a tab in the main menu**, between
-  «دوره‌ها» and «درباره من», and `zandi_podcast_noindex()` returns false: the
+  **Since 29 October 2026 «پادکست» is a tab in the main menu**, after
+  «دوره‌ها» (and since 9 December before «صرف فعل»), and `zandi_podcast_noindex()` returns false: the
   owner asked for the tab, and the theme's own note paired the two as the launch
   — a page in the main menu that tells search engines to stay away contradicts
   itself. The sitemap lists `/podcast/` only while it is indexable. The tab is
@@ -1361,8 +1375,8 @@ touching the signup logic.
 dictionary, unlinked and noindex until the owner launches it. See the rule
 above before touching it.
 **`/conjugation/` is built (7 December 2026)** — صرف فعل for 5,244 verbs,
-indexable and in the sitemap, linked from nowhere yet. See the rule above:
-its PHP loads on its own pages only.
+indexable and in the sitemap, and a main-menu tab since 9 December 2026. See
+the rule above: its PHP loads on its own pages only.
 
 Every page uses **one header and one footer** (`header.php` / `footer.php`) and
 **one palette** (`style.css`). The course pages once had their own chrome and

@@ -33,14 +33,18 @@
 
 /* ---------------------------------------------------------------- search band */
 
+/* The site header is fixed, so the band pads itself below it — the way
+   .page-hero and .placement-page do. Without the header's height here the
+   eyebrow «واژه‌نامه» sat under the logo (caught by screenshot, 7 December
+   2026). The band's colour runs up under the header's transparent top. */
 .dict-hero {
 	background: var(--mist);
 	border-block-end: 1px solid var(--dict-hair);
-	padding-block: 1.5rem 1.25rem;
+	padding-block: calc(var(--header-height, 4.5rem) + 1.5rem) 1.25rem;
 }
 
 .dict-hero--home {
-	padding-block: 2.5rem 2rem;
+	padding-block: calc(var(--header-height, 4.5rem) + 2.5rem) 2rem;
 }
 
 .dict-hero .breadcrumb {
@@ -834,7 +838,7 @@
 
 @media (max-width: 639px) {
 	.dict-hero--home {
-		padding-block: 1.75rem 1.5rem;
+		padding-block: calc(var(--header-height, 4.5rem) + 1.75rem) 1.5rem;
 	}
 
 	.dict-search__submit {

@@ -249,6 +249,17 @@ function zandi_navigation() {
 		$items[] = array( 'label' => 'پادکست', 'href' => zandi_podcast_url() );
 	}
 
+	/*
+	 * «صرف فعل» since 9 December 2026, when the owner asked for the
+	 * conjugation tool in the menu. After «پادکست»: the things the site sells
+	 * come first, then the free tool, then the pages about the academy.
+	 * zandi_conjugation_url() lives in inc/conjugation-route.php, the small
+	 * part every request carries — building this link never loads the tool.
+	 */
+	if ( function_exists( 'zandi_conjugation_url' ) ) {
+		$items[] = array( 'label' => 'صرف فعل', 'href' => zandi_conjugation_url() );
+	}
+
 	return apply_filters(
 		'zandi_navigation',
 		array_merge(
