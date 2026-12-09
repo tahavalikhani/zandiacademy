@@ -24,8 +24,8 @@ Then tell her in two lines that everything is ready and what comes first.
 
 ## Step 3. Link in bio
 - Use only pages that already exist on zandiacademy.com. Don't build pages; the website is off limits here.
-- [ ] Recommend a main link, probably the courses page or the homepage, with a tracking tag so she can see bio visits in her site stats if the site has them: ?utm_source=instagram&utm_medium=bio&utm_campaign=academy_page. Explain this in one plain sentence.
-- [ ] Instagram allows several links. Suggest the free placement test and the Telegram channel as extras. She picks.
+- [x] Recommend a main link, probably the courses page or the homepage, with a tracking tag so she can see bio visits in her site stats if the site has them: ?utm_source=instagram&utm_medium=bio&utm_campaign=academy_page. Explain this in one plain sentence.
+- [x] Instagram allows several links. Suggest the free placement test and the Telegram channel as extras. She picks. (9 Dec 2026: all three, courses first. docs/profile.md.)
 
 ## Step 4. Profile picture
 - [ ] From her logo file, make 2 or 3 versions, for example the navy badge filling the circle, the badge on Craie, the mark alone on navy. 1080×1080 PNG, logo centered with enough padding for the circle crop.

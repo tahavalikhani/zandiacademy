@@ -20,7 +20,17 @@ Her own text, 9 December 2026, "for now". 112 characters (115 if each emoji coun
 ```
 
 ## Links
-Not chosen yet (Step 3).
+Three, approved 9 December 2026, in this order. The first is the one shown on the profile. In the app: Edit profile, Links, Add external link, then the URL and the Title.
+
+The tag on the website links (utm_...) is invisible to visitors. It lets WooCommerce's order list show «instagram / bio / academy_page» as the origin of a sale, apart from her personal page.
+
+| Title | URL |
+| --- | --- |
+| دوره‌ها | `https://zandiacademy.com/courses/?utm_source=instagram&utm_medium=bio&utm_campaign=academy_page` |
+| تعیین سطح رایگان | `https://zandiacademy.com/placement/?utm_source=instagram&utm_medium=bio&utm_campaign=academy_page` |
+| کانال تلگرام | `https://t.me/zandiacademy_fr` |
+
+The Telegram link is the public channel (content), never support. Support is @tav_1089, reached through the website's contact page.
 
 ## Profile picture
 Not chosen yet (Step 4).
