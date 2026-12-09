@@ -41,7 +41,14 @@ Then tell her in two lines that everything is ready and what comes first.
   - نمونه درس: short real clips from the courses
   - پادکست: Bonjour Monjour
 - [x] Then the covers: one style for all, from the brand palette, simple line icons, short Persian labels (Instagram cuts long names; aim for about 10 characters). Show 2 or 3 cover styles as a row of circles like on the profile. 1080×1920 PNG with the icon inside the central circle.
-- [ ] For each chosen highlight, a short checklist of the stories that go inside.
+- [x] For each chosen highlight, a short checklist of the stories that go inside. (9 Dec 2026, her changes included. No prices in highlight stories: a story that sells ends with a link sticker to its website page, so a price change never means remaking a story.)
+  - نظرات, 6 to 10: one student message per story, with their name (permission given).
+  - دوره‌ها, 6: which course is for me; A1; A2; B1; مکالمه A1 and A2; what every main course includes. The croissant may appear here or in نظرات, with its own expression.
+  - پادکست, 6: Bonjour (the microphone); what's inside; the topics; how it works; free ways to get it (7 days for signing up, 30 days with each main course); free episodes on the website plus the call to action. No sample story.
+  - نمونه درس: she uploads the clips herself.
+  - سوالات, 8: the website's own questions and answers, one per story; the croissant asks.
+  - تعیین سطح, 3: what the test is; how it works; sign up to keep the result.
+- [ ] Make the stories, one highlight at a time, starting with پادکست. Each set approved before the next.
 - [x] Save approved covers in assets/highlights/. (9 Dec 2026: light style, podcast = its mic on purple.)
 
 ## Step 6. Content (after steps 1 to 5)

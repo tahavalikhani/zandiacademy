@@ -38,7 +38,7 @@ The Telegram link is the public channel (content), never support. Support is @ta
 ## Highlights
 All six, approved 9 December 2026. Her order for the first three; the rest she left open.
 
-1. نظرات: students' messages and results, each shared only with that student's permission.
+1. نظرات: students' messages and results. They gave permission, and their names may be shown.
 2. دوره‌ها: each level, who it is for, the price, how to buy.
 3. پادکست: Bonjour Monjour. Her words: "we need to present it so good so they can get it". Its cover is the podcast's own logo, not the shared style, on purpose: "it's odd and visible".
 4. نمونه درس: short real clips from the courses.

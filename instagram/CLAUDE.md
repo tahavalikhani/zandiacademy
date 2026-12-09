@@ -31,7 +31,7 @@ This folder is the workshop for the academy's own Instagram page, @zandiacademy.
 - docs/profile.md: the approved text of every profile field (name, bio, links), ready to copy
 - docs/decisions.md: everything she approved, newest at the bottom
 - docs/handover.md: the original handover, verbatim. It also holds the October code (engine/reel.py, engine/designs.py with the six still design directions, the audio synthesis). To use it, run the extraction script at the top of the handover on a copy in the scratchpad, never into this repo.
-- assets/logo/: the logo, copied from the website (see its README). assets/profile/ and assets/highlights/: the approved files, each with its .svg source. assets/podcast/: the Bonjour Monjour logo as she sent it, and its traced microphone.
+- assets/logo/: the logo, copied from the website (see its README). assets/profile/ and assets/highlights/: the approved files, each with its .svg source. assets/podcast/: the Bonjour Monjour logo as she sent it, and its traced microphone. assets/mascots/: the approved microphone mascot (the croissant stays in the reel tool).
 - Outside this folder, in the same repository:
   - ../docs/video-editing.md §10 and ../tools/video/phrase-reel/: the sentence reels («phrase reels»). This is the CURRENT reel maker: rebuilt from the approved October reels, then changed with her on 27 November 2026 (60 fps, louder voice, the optional croissant hook). Use it, not the October code in the handover.
   - ../docs/video-editing.md §8 and ../tools/video/stories/: stories cut from lesson clips.
