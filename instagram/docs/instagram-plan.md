@@ -44,11 +44,11 @@ Then tell her in two lines that everything is ready and what comes first.
 - [x] For each chosen highlight, a short checklist of the stories that go inside. (9 Dec 2026, her changes included. No prices in highlight stories: a story that sells ends with a link sticker to its website page, so a price change never means remaking a story.)
   - نظرات, 6 to 10: one student message per story, with their name (permission given).
   - دوره‌ها, 6: which course is for me; A1; A2; B1; مکالمه A1 and A2; what every main course includes. The croissant may appear here or in نظرات, with its own expression.
-  - پادکست, 6: Bonjour (the microphone); what's inside; the topics; how it works; the free month with each main course (the 7-day signup gift is no longer offered); free episodes on the website plus the call to action. No sample story.
+  - پادکست, 5: Bonjour (the microphone); what's inside; the topics; how it works; free episodes on the website plus the call to action. No sample story, and nothing about courses (story 5, the free month with each main course, removed 9 Dec 2026).
   - نمونه درس: she uploads the clips herself.
   - سوالات, 8: the website's own questions and answers, one per story; the croissant asks.
   - تعیین سطح, 3: what the test is; how it works; sign up to keep the result.
-- [ ] Make the stories. پادکست approved 9 Dec 2026 (with story 5 changed); the other four shown together the same day for her comments. Then final files.
+- [x] Make the stories. (9 Dec 2026: all approved, final files sent to her. 31 stories, 6 of them moving. The maker and its rules: ../tools/video/highlights/README.md.)
 - [x] Save approved covers in assets/highlights/. (9 Dec 2026: light style, podcast = its mic on purple.)
 
 ## Step 6. Content (after steps 1 to 5)

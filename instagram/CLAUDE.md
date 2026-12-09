@@ -35,6 +35,7 @@ This folder is the workshop for the academy's own Instagram page, @zandiacademy.
 - Outside this folder, in the same repository:
   - ../docs/video-editing.md §10 and ../tools/video/phrase-reel/: the sentence reels («phrase reels»). This is the CURRENT reel maker: rebuilt from the approved October reels, then changed with her on 27 November 2026 (60 fps, louder voice, the optional croissant hook). Use it, not the October code in the handover.
   - ../docs/video-editing.md §8 and ../tools/video/stories/: stories cut from lesson clips.
+  - ../tools/video/highlights/: the stories inside the six highlights (approved 9 December 2026). make.sh rebuilds all of them, text fresh from the website.
   - ../docs/video-style/: reference frames and the two approved reels.
   - ../assets/fonts/peyda/: Peyda (licensed; the repository must stay private).
 

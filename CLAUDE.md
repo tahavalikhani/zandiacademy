@@ -168,6 +168,8 @@ tools/video/preview/          A course page's sample-lesson video: a title,
 tools/video/phrase-reel/      «Phrase reels»: French phrases in her voice,
                               one card each, then recap + website card.
                               Specs in reels/ — video-editing.md §10.
+tools/video/highlights/       The stories inside @zandiacademy's six
+                              highlights. make.sh rebuilds them all.
 docs/video-style/phrase-reel/ The two approved phrase reels, kept WHOLE
                               (MP4) at the owner's request, 27 Nov 2026.
 docs/video-editing.md         How the owner's course videos are edited —

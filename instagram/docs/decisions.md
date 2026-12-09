@@ -37,3 +37,6 @@ Newest at the bottom. One line each: date, decision, her words if short.
 - 2026-12-09: Stories start with پادکست. Her rule for all of them: "simple, not too crowded stories", nothing that looks AI-made.
 - 2026-12-09: پادکست highlight, 6 stories: approved ("it's good"). One change: the 7 free days for signing up are no longer offered, "so don't claim that fact". Story 5 now shows only the 30 free days with each main course. docs/academy.md updated.
 - 2026-12-09: Next: the other highlights (نظرات, دوره‌ها, سوالات, تعیین سطح) shown all together for her comments, to finish the highlights section.
+- 2026-12-09: نظرات, دوره‌ها, سوالات and تعیین سطح stories: approved as shown ("Okay, they're good"). The lines written for Instagram (listed in tools/video/highlights/build.py as MINE) are approved with them.
+- 2026-12-09: پادکست story 5 (30 free days with each main course) removed, so the highlight has 5 stories: "if they clicked on the podcast, they want the podcast, not the uh, courses payments".
+- 2026-12-09: Final highlight files sent to her in order (zip with covers, 6 moving MP4s with soft music, and the link sticker guide). The maker is tools/video/highlights/. Highlights section done.
