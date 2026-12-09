@@ -28,9 +28,9 @@ Then tell her in two lines that everything is ready and what comes first.
 - [x] Instagram allows several links. Suggest the free placement test and the Telegram channel as extras. She picks. (9 Dec 2026: all three, courses first. docs/profile.md.)
 
 ## Step 4. Profile picture
-- [ ] From her logo file, make 2 or 3 versions, for example the navy badge filling the circle, the badge on Craie, the mark alone on navy. 1080×1080 PNG, logo centered with enough padding for the circle crop.
-- [ ] Show each version big and at real phone size (a circle about 110 px wide) on the profile mockup. Recommend the one that still reads when tiny.
-- [ ] Save the approved file in assets/profile/.
+- [x] From her logo file, make 2 or 3 versions, for example the navy badge filling the circle, the badge on Craie, the mark alone on navy. 1080×1080 PNG, logo centered with enough padding for the circle crop.
+- [x] Show each version big and at real phone size (a circle about 110 px wide) on the profile mockup. Recommend the one that still reads when tiny.
+- [x] Save the approved file in assets/profile/. (9 Dec 2026: navy, option 1 of 3. docs/profile.md.)
 
 ## Step 5. Highlights (3 to 5)
 - [ ] First agree on what each highlight is for. No design yet. Offer these candidates and let her pick 3 to 5 and the order:

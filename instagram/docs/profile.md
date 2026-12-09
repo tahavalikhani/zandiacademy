@@ -33,7 +33,7 @@ The tag on the website links (utm_...) is invisible to visitors. It lets WooComm
 The Telegram link is the public channel (content), never support. Support is @tav_1089, reached through the website's contact page.
 
 ## Profile picture
-Not chosen yet (Step 4).
+`../assets/profile/zandiacademy-profile.png`, 1080 × 1080, approved 9 December 2026. The pack's badge (white ز / Z, red dot, Nuit #0E1B3A) filling the circle, at the badge's own proportions, so the logo sits well inside Instagram's circle crop. Its source is the .svg beside it.
 
 ## Highlights
 Not chosen yet (Step 5).
