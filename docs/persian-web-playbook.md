@@ -1064,6 +1064,26 @@ stylesheet can change it.
   Iranian audiences. Use real artwork at an acceptable size (course covers at
   800×500 worked). A tall portrait gets cropped to landscape badly, so leave it
   out rather than serve it.
+- **Being recommended by ChatGPT is mostly decided off the site** (the
+  reference owner asked on 9 December 2026). ChatGPT's search finds pages
+  through its own crawler, **OAI-SearchBot**, and leans heavily on **Bing's**
+  index. So the work is mostly outside the code: verify the site in **Bing
+  Webmaster Tools** (it imports from Google Search Console in a click), submit
+  the sitemap, and get the business named on the pages ChatGPT already cites for
+  the question (comparison articles, directories). Three Iran-specific traps:
+  - **Every one of those crawlers is foreign** (§4.3). If the host filters
+    foreign traffic, the site is invisible to them however good the pages are.
+    Check first with Search Console's «Test live URL» and Bing's URL inspection.
+  - **OpenAI's «Business Hub» (beta, November 2026)** is only for businesses
+    located where ChatGPT is available, and Iran is not on OpenAI's list.
+    Don't suggest registering somewhere the business isn't.
+  - **`llms.txt` isn't read** by ChatGPT or Google, by every measurement found
+    in 2026. Don't spend the client's time on it.
+
+  What the code can do is small. Give the business node its Latin name
+  (`alternateName`) and the founder's, because an assistant matches a name
+  across sites. Print it on every course page, not only the homepage, because
+  an `@id` only resolves on the page it's printed on.
 
 ---
 

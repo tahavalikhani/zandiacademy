@@ -536,6 +536,22 @@ Full detail in [`README.md`](README.md).
   one deploy (see the eNamad row below) — changing the site title in wp-admin
   will no longer do it. Filter `zandi_home_meta` instead, and remove the filter
   afterwards.
+- **Recommended by ChatGPT: what the site can do is small, and it is done.**
+  The owner found on 9 December 2026 that ChatGPT names other academies and not
+  this one. ChatGPT's search reads pages through OAI-SearchBot and leans on
+  Bing's index. Every one of those crawlers is foreign, and a remote session has
+  never reached this site (see the performance bullet). So the first question is
+  whether they can fetch it at all, and only the owner can answer that, from
+  Search Console's «Test live URL» and Bing Webmaster Tools. In the code,
+  `zandi_schema_organization()` carries the Latin names («Zandi Academy», «Shima
+  Zandi») and Shima as a full Person node, because an assistant matches a
+  business across sites by name. It is printed on every course and section page
+  as well as the homepage, because a Course's `provider` is an `@id`, and an
+  `@id` only resolves on the page it is printed on. `tests/test-seo.php` holds
+  both, and holds the facts-only rule there: no address, phone or rating.
+  **Do not add `llms.txt`:** no measurement in 2026 found ChatGPT or Google
+  reading it. **Do not suggest OpenAI's Business Hub:** it is for businesses
+  located where ChatGPT is available, and Iran is not on OpenAI's list.
 - **A virtual route with no `document_title_parts` filter has no title.**
   `zandi_prepare_virtual_page()` sets `is_home = false` and claims nothing in
   its place, so every branch `wp_get_document_title()` tests is false,

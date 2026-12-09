@@ -136,24 +136,50 @@ function zandi_schema_organization() {
 		}
 	}
 
-	$node = array(
-		'@type'       => 'EducationalOrganization',
-		'@id'         => home_url( '/#organization' ),
-		'name'        => $site['name'],
-		'url'         => home_url( '/' ),
-		'description' => $site['description'],
-		'inLanguage'  => 'fa-IR',
-		/*
-		 * Shima founded the academy and teaches every course — that is stated
-		 * in Persian on /about/, so it is a fact the markup may repeat. No
-		 * address, no telephone and no aggregateRating: zandi_contact() has no
-		 * address or phone number yet, and there is no review data anywhere on
-		 * this site. An empty field is better than a plausible-looking one.
-		 */
-		'founder'     => array(
-			'@type' => 'Person',
-			'name'  => 'شیما زندی',
+	$contact = zandi_contact();
+
+	/*
+	 * Shima founded the academy, teaches every course and lives in Paris — all
+	 * three are stated in Persian on /about/ and in the homepage description,
+	 * so they are facts the markup may repeat. Her name in Latin letters is
+	 * the one she uses herself (@shima_zandi.fr). No address, no telephone and
+	 * no aggregateRating: zandi_contact() has no address or phone number yet,
+	 * and there is no review data anywhere on this site. An empty field is
+	 * better than a plausible-looking one.
+	 */
+	$founder = array(
+		'@type'         => 'Person',
+		'@id'           => home_url( '/#shima' ),
+		'name'          => 'شیما زندی',
+		'alternateName' => 'Shima Zandi',
+		'jobTitle'      => 'مدرس زبان فرانسه',
+		'knowsLanguage' => array( 'fr', 'fa' ),
+		'homeLocation'  => array(
+			'@type' => 'Place',
+			'name'  => 'Paris, France',
 		),
+		'worksFor'      => array( '@id' => home_url( '/#organization' ) ),
+	);
+
+	if ( ! empty( $contact['instagram'] ) ) {
+		$founder['sameAs'] = array( $contact['instagram'] );
+	}
+
+	$node = array(
+		'@type'         => 'EducationalOrganization',
+		'@id'           => home_url( '/#organization' ),
+		'name'          => $site['name'],
+		/*
+		 * The Latin name is the domain's and the theme's. An assistant asked
+		 * in English, or one matching «Zandi Academy» on another site to this
+		 * one, has nothing else on the page that says the two are the same.
+		 */
+		'alternateName' => array( 'Zandi Academy', 'آکادمی زبان فرانسه زندی' ),
+		'url'           => home_url( '/' ),
+		'description'   => $site['description'],
+		'inLanguage'    => 'fa-IR',
+		'knowsAbout'    => array( 'زبان فرانسه', 'French language' ),
+		'founder'       => $founder,
 	);
 
 	if ( $socials ) {
@@ -302,7 +328,19 @@ function zandi_schema_head() {
 		);
 	}
 
-	$course = zandi_current_course();
+	$course  = zandi_current_course();
+	$section = zandi_current_section();
+
+	/*
+	 * The academy itself on every course and section page too, not only the
+	 * homepage. A Course names its provider by @id, and an @id is only
+	 * resolved within the page it is printed on: without the node beside it,
+	 * a crawler reading /courses/a1/ learns that the course has a provider and
+	 * nothing about who that is.
+	 */
+	if ( ! is_front_page() && ( $course || $section ) ) {
+		$graph[] = zandi_schema_organization();
+	}
 
 	if ( $course ) {
 		$graph[] = zandi_schema_course( $course );
@@ -328,8 +366,6 @@ function zandi_schema_head() {
 			)
 		);
 	}
-
-	$section = zandi_current_section();
 
 	if ( $section ) {
 		/*

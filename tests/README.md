@@ -1,6 +1,6 @@
 # tests
 
-Fifteen command-line scripts that run parts of the theme without a WordPress
+Sixteen command-line scripts that run parts of the theme without a WordPress
 install, so a change can be checked before it is deployed.
 
 ```
@@ -19,10 +19,11 @@ php tests/test-dictionary.php    # /dictionary/: filing keys against the built d
 php tests/test-free-podcast.php  # who the signup gift reaches, from every way into /register/
 php tests/test-hero.php          # the homepage's two buttons: their words, and where each goes
 php tests/test-conjugation.php   # /conjugation/: the rebuilt tables against Wiktionary's, every verb, every view
+php tests/test-seo.php           # what the site tells search engines about the academy and Shima
 ```
 
-`test-sections.php` and `test-conversation.php` are the two that load
-`functions.php` rather than only files from `inc/` — the section registry, the
+`test-sections.php`, `test-conversation.php` and `test-seo.php` are the three
+that load `functions.php` rather than only files from `inc/` — the section registry, the
 rewrite rules and the no-WooCommerce enrol handler live there. Four helpers are
 declared in both the stub and `functions.php`, so those files evaluate a copy
 with the four renamed and the `require_once` lines dropped.
