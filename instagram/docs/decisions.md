@@ -48,3 +48,4 @@ Newest at the bottom. One line each: date, decision, her words if short.
 - 2026-12-10: Every sentence breakdown's hook carries the whole French sentence, small, under the Persian hook, «so their mind can know it's French». The conjugation hooks carry the French verb the same way.
 - 2026-12-10: Music and effects quieter: «our priority is for the voice to be heard». Everything but the voice now sits 10 dB under the October measurements (was 4), and the music dips 8 dB under the voice (was 6). For every reel from now on.
 - 2026-12-10: A second ElevenLabs account is connected (free plan). On the business-use terms of the free plan: «don't worry about the business use of the 11 Labs free plan, just create them».
+- 2026-12-10: All 15 rendered (60 fps, Victoire, take A of each generation, the quieter mix) and sent to her in three groups: phrase reels, conjugation, sentence breakdowns. Not approved yet: waiting for her verdict on the finished files.
