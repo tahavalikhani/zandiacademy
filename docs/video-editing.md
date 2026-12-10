@@ -596,3 +596,72 @@ Then a check by ear or by Whisper that phrase N's clip really is phrase N. An
 `ebur128` of the mix, which should land near −13 LUFS, with her phrases near
 −9. And `ffprobe`: h264 + aac at 60 fps, `moov` first. Commit the new spec in `reels/`,
 and the finished MP4 only if she asks for it to be kept.
+
+**For the academy page, @zandiacademy (10 December 2026).** Five more,
+each with `"handle": "@zandiacademy"`: `au-cafe` and `la-surprise` (croissant
+hook), `au-telephone`, `demander-son-chemin`, `encourager`. Since that day
+the owner sends text only and the voice is made in her ElevenLabs account
+(Victoire, `eleven_multilingual_v2`): one generation per reel, every line
+separated by `<break time="1.2s" />`. A spec may carry `voice`, the lines as
+spoken where they differ from the card: the feminine «perdue», «trompée»,
+«fière» for «perdu(e)». ElevenLabs returns word timings with the audio, so
+nothing is guessed: `split.py --spans 0-1.16,2.40-3.52,…` cuts each line at
+exactly the span it reports. (`--cuts` merged neighbouring lines on these
+files: the speech starts a few hundredths before the reported word start,
+inside the previous window.) Download the takes from
+`elevenlabsusercontent.com`, which the environment's network allows since
+that day.
+
+**Quieter since 10 December 2026.** «Our priority is for the voice to be
+heard»: `audio.py` puts the music and every effect `UNDER = -10` dB below
+the October measurements (it was −4) and dips the music `DUCK = -8` dB
+under the voice (it was −6). Every reel made after that date mixes this way.
+
+
+## 11. Lesson reels: a verb's conjugation, a sentence word by word
+
+The owner asked on 10 December 2026 for two new kinds of reel beside the
+phrase reels, and approved a layout for each the same day. Both live in
+`tools/video/lesson-reels/` and share one page, `reel.html`, with the phrase
+reel's look (ground, logo-pack navy and red, Playfair and Peyda, the pink
+highlighter, the website card) and its sound (`../phrase-reel/audio.py`).
+Specs are in `tools/video/lesson-reels/reels/`. Only French is spoken.
+
+**Conjugation** (`"type": "conjugation"`), her choice «1» of three: a header
+(the tense in French and Persian, the verb in large italic, its Persian),
+then a table that fills in one row at a time as the voice reads it: the
+current row gets a red dot, an italic form and the highlighter; at the end
+the whole table stands with «ذخیره‌اش کن». The Persian is spoken style
+(«هستین، هستن»), as she approved. `"inline": true` writes the pronoun
+straight against the form, for «j’ai» and the passé composé: a pronoun
+column would split «j’» from «ai». Rows with `t` / `t_fa` carry a tense
+label (parler in four tenses). The voice reads «Il est, elle est.» for the
+«il, elle» row.
+
+**Sentence** (`"type": "sentence"`), her words: «the text should be at the
+center, and some arrows point up and down». The sentence sits in the middle
+on two lines (`lines`, each a list of `[french, persian]` parts; a part with
+no Persian is punctuation). Each part in turn: highlighter, italic, a red
+bracket and an arrow to its Persian, up from the first line and down from
+the second; parts still to come are dimmed. Then the full Persian sentence
+and «ذخیره‌اش کن». The voice reads the whole sentence, each part, then the
+whole sentence again, so `voice` has parts + 2 lines. **The hook carries the
+whole French sentence, small, under the Persian hook** («so their mind can
+know it's French»).
+
+**Accuracy is the point of this format.** Her first-draft verdict was that
+the word-by-word notes «aren't right». A gloss gives only the meaning of its
+own words and uses the words of the full Persian sentence; no grammar notes.
+A sentence whose Persian does not split word by word honestly («Tu aurais
+dû me le dire avant !» → «باید زودتر بهم می‌گفتی!») is replaced, not forced.
+
+```
+S=$SCRATCH
+python3 tools/video/phrase-reel/split.py tools/video/lesson-reels/reels/NEW.json VOICE.mp3 $S/voice --spans 0-1.9,3.2-3.8,...
+node    tools/video/lesson-reels/render.js tools/video/lesson-reels/reels/NEW.json $S/voice $S/w stills 2.5,9,20
+tools/video/lesson-reels/make.sh tools/video/lesson-reels/reels/NEW.json $S/voice $S/w $S/NEW.mp4
+```
+
+`check.py` runs first: the phrase reel's Persian rules, U+202F before
+French ! ? ; :, one voice line per row, parts + 2 for a sentence. The
+checks before sending are §10's.

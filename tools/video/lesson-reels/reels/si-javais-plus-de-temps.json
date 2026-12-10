@@ -1,0 +1,52 @@
+{
+  "slug": "si-javais-plus-de-temps",
+  "type": "sentence",
+  "level": "B1",
+  "hook": [
+    "این جمله‌ی [فرانسوی] رو",
+    "کلمه به کلمه یاد بگیر"
+  ],
+  "fa": "اگه وقت بیشتری داشتم، بیشتر سفر می‌کردم.",
+  "lines": [
+    [
+      [
+        "Si",
+        "اگه"
+      ],
+      [
+        "j’avais",
+        "داشتم"
+      ],
+      [
+        "plus de temps",
+        "وقت بیشتری"
+      ],
+      [
+        ","
+      ]
+    ],
+    [
+      [
+        "je voyagerais",
+        "سفر می‌کردم"
+      ],
+      [
+        "plus souvent",
+        "بیشتر"
+      ],
+      [
+        "."
+      ]
+    ]
+  ],
+  "voice": [
+    "Si j’avais plus de temps, je voyagerais plus souvent.",
+    "Si",
+    "j’avais",
+    "plus de temps",
+    "je voyagerais",
+    "plus souvent",
+    "Si j’avais plus de temps, je voyagerais plus souvent."
+  ],
+  "handle": "@zandiacademy"
+}

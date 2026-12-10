@@ -1,0 +1,44 @@
+{
+  "slug": "il-faut-que-tu-viennes",
+  "type": "sentence",
+  "level": "B1",
+  "hook": [
+    "این جمله‌ی [فرانسوی] رو",
+    "کلمه به کلمه یاد بگیر"
+  ],
+  "fa": "باید شنبه شب بیای!",
+  "lines": [
+    [
+      [
+        "Il faut",
+        "باید"
+      ],
+      [
+        "que",
+        "که"
+      ]
+    ],
+    [
+      [
+        "tu viennes",
+        "بیای"
+      ],
+      [
+        "samedi soir",
+        "شنبه شب"
+      ],
+      [
+        " !"
+      ]
+    ]
+  ],
+  "voice": [
+    "Il faut que tu viennes samedi soir !",
+    "Il faut",
+    "que",
+    "tu viennes",
+    "samedi soir",
+    "Il faut que tu viennes samedi soir !"
+  ],
+  "handle": "@zandiacademy"
+}

@@ -1,0 +1,57 @@
+{
+  "slug": "au-cafe",
+  "title_fr": "Au café",
+  "title_fa": "توی کافه",
+  "hook": [
+    "۷ جمله [فرانسوی]",
+    "برای سفارش توی کافه"
+  ],
+  "hook_len": 4.2,
+  "mascot": {
+    "kind": "croissant",
+    "bubbles": [
+      "Un café !",
+      "Merci !"
+    ]
+  },
+  "handle": "@zandiacademy",
+  "phrases": [
+    {
+      "fr": "Un *café*, s’il vous plaît.",
+      "fa": "یه قهوه لطفاً."
+    },
+    {
+      "fr": "Je *voudrais* un croissant.",
+      "fa": "یه کروسان می‌خواستم."
+    },
+    {
+      "fr": "*Sur place* ou *à emporter* ?",
+      "fa": "اینجا می‌خورین یا می‌برین؟"
+    },
+    {
+      "fr": "Je peux avoir\n*un verre d’eau* ?",
+      "fa": "می‌شه یه لیوان آب بدین؟"
+    },
+    {
+      "fr": "C’est *combien* ?",
+      "fa": "چقدر می‌شه؟"
+    },
+    {
+      "fr": "Je peux *payer par carte* ?",
+      "fa": "می‌تونم با کارت حساب کنم؟"
+    },
+    {
+      "fr": "*L’addition*, s’il vous plaît.",
+      "fa": "صورت‌حساب لطفاً."
+    }
+  ],
+  "voice": [
+    "Un café, s’il vous plaît.",
+    "Je voudrais un croissant.",
+    "Sur place ou à emporter ?",
+    "Je peux avoir un verre d’eau ?",
+    "C’est combien ?",
+    "Je peux payer par carte ?",
+    "L’addition, s’il vous plaît."
+  ]
+}

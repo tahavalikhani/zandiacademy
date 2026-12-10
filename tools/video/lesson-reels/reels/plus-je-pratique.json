@@ -1,0 +1,47 @@
+{
+  "slug": "plus-je-pratique",
+  "type": "sentence",
+  "level": "B1",
+  "hook": [
+    "این جمله‌ی [فرانسوی] رو",
+    "کلمه به کلمه یاد بگیر"
+  ],
+  "fa": "هرچی بیشتر تمرین می‌کنم، بیشتر پیشرفت می‌کنم.",
+  "lines": [
+    [
+      [
+        "Plus",
+        "هرچی بیشتر"
+      ],
+      [
+        "je pratique",
+        "تمرین می‌کنم"
+      ],
+      [
+        ","
+      ]
+    ],
+    [
+      [
+        "plus",
+        "بیشتر"
+      ],
+      [
+        "je progresse",
+        "پیشرفت می‌کنم"
+      ],
+      [
+        "."
+      ]
+    ]
+  ],
+  "voice": [
+    "Plus je pratique, plus je progresse.",
+    "Plus",
+    "je pratique",
+    "plus",
+    "je progresse",
+    "Plus je pratique, plus je progresse."
+  ],
+  "handle": "@zandiacademy"
+}

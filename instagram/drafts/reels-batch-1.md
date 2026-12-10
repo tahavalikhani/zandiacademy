@@ -1,6 +1,6 @@
 # Reels batch 1: the texts, for Shima's approval
 
-Drafted 10 December 2026. Nothing here is approved yet.
+Drafted and approved 10 December 2026 («Okay, it's good. Just build all 15»). The specs that build them are the source of truth: tools/video/phrase-reel/reels/ (A) and tools/video/lesson-reels/reels/ (B and C).
 
 ## A. Five phrase reels (the approved style)
 
@@ -73,57 +73,121 @@ Hook: «۷ جمله فرانسوی» / «برای دلگرمی دادن به ی�
 
 The voice reads the feminine forms (perdue, désolée, trompée, fière), because it is a woman's voice.
 
-## B. Five conjugation reels (new style, layout to approve)
+## B. Five conjugation reels (layout «1», the table, approved 10 Dec 2026)
 
-| Verb | What it shows |
+Spoken Persian, as in the mockup («Yes it should be in persian as it is»). Hook: «صرف فعل فرانسوی» / the verb and tense in Persian, with the French verb small under it. Only the French is spoken.
+
+### être · بودن (Présent · زمان حال)
+Hook: «صرف فعل فرانسوی» / «بودن، توی زمان حال», then «être · Présent»
+
+| French | Persian |
 | --- | --- |
-| être · بودن | présent, all six persons |
-| avoir · داشتن | présent, all six persons |
-| aller · رفتن | présent, all six persons |
-| faire · انجام دادن | passé composé, all six persons |
-| parler · صحبت کردن | one person, four tenses: présent, passé composé, imparfait, futur simple |
+| je suis | هستم |
+| tu es | هستی |
+| il, elle est | هست |
+| nous sommes | هستیم |
+| vous êtes | هستین |
+| ils, elles sont | هستن |
 
-Example, être: je suis · هستم / tu es · هستی / il, elle est · هست / nous sommes · هستیم / vous êtes · هستین / ils, elles sont · هستن
+Spoken: Je suis. / Tu es. / Il est, elle est. / Nous sommes. / Vous êtes. / Ils sont, elles sont.
 
-Example, parler: je parle · صحبت می‌کنم / j’ai parlé · صحبت کردم / je parlais · صحبت می‌کردم / je parlerai · صحبت خواهم کرد
+### avoir · داشتن (Présent · زمان حال)
+Hook: «صرف فعل فرانسوی» / «داشتن، توی زمان حال», then «avoir · Présent»
 
-## C. Five sentence breakdowns (new style, the most important)
+| French | Persian |
+| --- | --- |
+| j’ai | دارم |
+| tu as | داری |
+| il, elle a | داره |
+| nous avons | داریم |
+| vous avez | دارین |
+| ils, elles ont | دارن |
 
-Each one: the whole sentence first, then its parts one by one with their meaning and a short note, then the whole sentence again with its meaning.
+Spoken: J’ai. / Tu as. / Il a, elle a. / Nous avons. / Vous avez. / Ils ont, elles ont.
+
+### aller · رفتن (Présent · زمان حال)
+Hook: «صرف فعل فرانسوی» / «رفتن، توی زمان حال», then «aller · Présent»
+
+| French | Persian |
+| --- | --- |
+| je vais | می‌رم |
+| tu vas | می‌ری |
+| il, elle va | می‌ره |
+| nous allons | می‌ریم |
+| vous allez | می‌رین |
+| ils, elles vont | می‌رن |
+
+Spoken: Je vais. / Tu vas. / Il va, elle va. / Nous allons. / Vous allez. / Ils vont, elles vont.
+
+### faire · انجام دادن (Passé composé · گذشته)
+Hook: «صرف فعل فرانسوی» / «انجام دادن، توی گذشته», then «faire · Passé composé»
+
+| French | Persian |
+| --- | --- |
+| j’ai fait | انجام دادم |
+| tu as fait | انجام دادی |
+| il, elle a fait | انجام داد |
+| nous avons fait | انجام دادیم |
+| vous avez fait | انجام دادین |
+| ils, elles ont fait | انجام دادن |
+
+Spoken: J’ai fait. / Tu as fait. / Il a fait, elle a fait. / Nous avons fait. / Vous avez fait. / Ils ont fait, elles ont fait.
+
+### parler · صحبت کردن (4 temps · ۴ زمان)
+Hook: «صرف فعل فرانسوی» / «صحبت کردن، توی ۴ زمان», then «parler · 4 temps»
+
+| French | Persian |
+| --- | --- |
+| Présent: je parle | صحبت می‌کنم |
+| Passé composé: j’ai parlé | صحبت کردم |
+| Imparfait: je parlais | صحبت می‌کردم |
+| Futur simple: je parlerai | صحبت خواهم کرد |
+
+Spoken: Je parle. / J’ai parlé. / Je parlais. / Je parlerai.
+
+## C. Five sentence breakdowns (layout «arrows», approved 10 Dec 2026)
+
+The sentence sits in the middle. From each part an arrow goes up (first line) or down (second line) to its Persian. Each gloss is only the meaning of its own words, matching the words of the full Persian sentence. No grammar notes. Hook: «این جمله‌ی فرانسوی رو» / «کلمه به کلمه یاد بگیر», with the whole French sentence small under it (her request, 10 Dec 2026: «so their mind can know it's French»). Spoken: the whole sentence, each part, the whole sentence again. Sentence 5 replaced «Tu aurais dû me le dire avant !», whose Persian cannot be split word by word honestly.
 
 ### 1. A2 · Ça fait deux ans que j’apprends le français.
 دو ساله که دارم فرانسه یاد می‌گیرم.
-- Ça fait deux ans → دو ساله
+
+- Ça fait → می‌شه
+- deux ans → دو سال
 - que → که
-- j’apprends → دارم یاد می‌گیرم (je → j’ before a vowel)
+- j’apprends → یاد می‌گیرم
 - le français → فرانسه
-- Note: after «ça fait … que», French keeps the PRESENT, because you are still learning. Same as Persian «دارم یاد می‌گیرم».
 
 ### 2. A2 · Je n’ai pas eu le temps de t’appeler hier soir.
-دیشب وقت نکردم بهت زنگ بزنم.
-- Je n’ai pas eu → نداشتم (ne … pas goes around «ai», not around «eu»)
-- le temps de → وقتِ (اینکه)
-- t’appeler → بهت زنگ بزنم (te → t’, and it comes BEFORE the verb)
+دیشب وقت نداشتم بهت زنگ بزنم.
+
+- Je → من
+- n’ai pas eu → نداشتم
+- le temps → وقت
+- de t’appeler → بهت زنگ بزنم
 - hier soir → دیشب
 
 ### 3. B1 · Plus je pratique, plus je progresse.
 هرچی بیشتر تمرین می‌کنم، بیشتر پیشرفت می‌کنم.
-- Plus … → هرچی بیشتر …
+
+- Plus → هرچی بیشتر
 - je pratique → تمرین می‌کنم
-- plus … → … بیشتر
+- plus → بیشتر
 - je progresse → پیشرفت می‌کنم
-- Note: just «plus» at the start of each half. No «que», no «de».
 
-### 4. B1 · Il faut que tu viennes samedi soir !
+### 4. B1 · Il faut que tu viennes samedi soir !
 باید شنبه شب بیای!
-- Il faut que → باید
-- tu viennes → بیای (subjonctif of venir, not «tu viens»)
-- samedi soir → شنبه شب
-- Note: Persian does the same: «باید بیای», not «باید میای». That «بیای» is the subjonctif.
 
-### 5. B1 · Tu aurais dû me le dire avant !
-باید زودتر بهم می‌گفتی!
-- Tu aurais dû → باید … می‌گفتی (a reproach about the past)
-- me le → اینو به من (two pronouns: «me» comes before «le»)
-- dire → گفتن
-- avant → زودتر
+- Il faut → باید
+- que → که
+- tu viennes → بیای
+- samedi soir → شنبه شب
+
+### 5. B1 · Si j’avais plus de temps, je voyagerais plus souvent.
+اگه وقت بیشتری داشتم، بیشتر سفر می‌کردم.
+
+- Si → اگه
+- j’avais → داشتم
+- plus de temps → وقت بیشتری
+- je voyagerais → سفر می‌کردم
+- plus souvent → بیشتر

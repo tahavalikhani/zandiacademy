@@ -1,0 +1,49 @@
+{
+  "slug": "demander-son-chemin",
+  "title_fr": "Demander son chemin",
+  "title_fa": "آدرس پرسیدن",
+  "hook": [
+    "۷ جمله [فرانسوی]",
+    "برای وقتی که گم شدی"
+  ],
+  "handle": "@zandiacademy",
+  "phrases": [
+    {
+      "fr": "Excusez-moi,\n*je suis perdu(e)*.",
+      "fa": "ببخشید، گم شدم."
+    },
+    {
+      "fr": "Je *cherche* la gare.",
+      "fa": "دنبال ایستگاه قطار می‌گردم."
+    },
+    {
+      "fr": "C’est *loin d’ici* ?",
+      "fa": "از اینجا دوره؟"
+    },
+    {
+      "fr": "On peut y aller *à pied* ?",
+      "fa": "می‌شه پیاده رفت؟"
+    },
+    {
+      "fr": "C’est *tout droit*.",
+      "fa": "مستقیم برین."
+    },
+    {
+      "fr": "*Tournez à gauche*,\npuis à droite.",
+      "fa": "بپیچین چپ، بعد راست."
+    },
+    {
+      "fr": "Vous pouvez me\n*montrer sur la carte* ?",
+      "fa": "می‌شه روی نقشه نشونم بدین؟"
+    }
+  ],
+  "voice": [
+    "Excusez-moi, je suis perdue.",
+    "Je cherche la gare.",
+    "C’est loin d’ici ?",
+    "On peut y aller à pied ?",
+    "C’est tout droit.",
+    "Tournez à gauche, puis à droite.",
+    "Vous pouvez me montrer sur la carte ?"
+  ]
+}

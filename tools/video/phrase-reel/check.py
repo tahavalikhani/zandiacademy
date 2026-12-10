@@ -17,6 +17,8 @@ import sys
 from pathlib import Path
 
 ZWNJ = "‌"
+# Spoken «آمدن» is written joined: «میاد», «نمیاد», «میام»… (not «می‌آد»).
+JOINED = re.compile(r"(^|\s)ن?میا(د|م|ی|ین|ن)(?=[\s.،؟!]|$)")
 
 
 def persian(t, where, errors):
@@ -24,7 +26,7 @@ def persian(t, where, errors):
         errors.append(f"{where}: Arabic ي/ك in «{t}»")
     if re.search(r"[0-9]", re.sub(r"[A-Za-z][A-Za-z0-9.]*", "", t)):
         errors.append(f"{where}: Latin digit in «{t}»")
-    if re.search(r"(^|\s)(ن?می)(\s|[؀-ۿ])", t.replace(ZWNJ, "\u0000")):
+    if re.search(r"(^|\s)(ن?می)(\s|[؀-ۿ])", JOINED.sub(" ", t).replace(ZWNJ, "\u0000")):
         errors.append(f"{where}: «می» without ZWNJ in «{t}»")
     if t.count("[") != t.count("]"):
         errors.append(f"{where}: unbalanced [ ] in «{t}»")

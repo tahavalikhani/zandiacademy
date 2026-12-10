@@ -1,0 +1,49 @@
+{
+  "slug": "ca-fait-deux-ans",
+  "type": "sentence",
+  "level": "A2",
+  "hook": [
+    "این جمله‌ی [فرانسوی] رو",
+    "کلمه به کلمه یاد بگیر"
+  ],
+  "fa": "دو ساله که دارم فرانسه یاد می‌گیرم.",
+  "lines": [
+    [
+      [
+        "Ça fait",
+        "می‌شه"
+      ],
+      [
+        "deux ans",
+        "دو سال"
+      ],
+      [
+        "que",
+        "که"
+      ]
+    ],
+    [
+      [
+        "j’apprends",
+        "یاد می‌گیرم"
+      ],
+      [
+        "le français",
+        "فرانسه"
+      ],
+      [
+        "."
+      ]
+    ]
+  ],
+  "voice": [
+    "Ça fait deux ans que j’apprends le français.",
+    "Ça fait",
+    "deux ans",
+    "que",
+    "j’apprends",
+    "le français",
+    "Ça fait deux ans que j’apprends le français."
+  ],
+  "handle": "@zandiacademy"
+}

@@ -1,0 +1,49 @@
+{
+  "slug": "au-telephone",
+  "title_fr": "Au téléphone",
+  "title_fa": "پشت تلفن",
+  "hook": [
+    "۷ جمله [فرانسوی]",
+    "برای حرف زدن پشت تلفن"
+  ],
+  "handle": "@zandiacademy",
+  "phrases": [
+    {
+      "fr": "*Allô* ?",
+      "fa": "الو؟"
+    },
+    {
+      "fr": "C’est *de la part de qui* ?",
+      "fa": "از طرف کی؟"
+    },
+    {
+      "fr": "*Ne quittez pas*.",
+      "fa": "گوشی دستتون باشه."
+    },
+    {
+      "fr": "Je vous *entends mal*.",
+      "fa": "صداتون خوب نمیاد."
+    },
+    {
+      "fr": "*Ça coupe* !",
+      "fa": "صدا قطع و وصل می‌شه!"
+    },
+    {
+      "fr": "Je vous *rappelle* plus tard.",
+      "fa": "بعداً بهتون زنگ می‌زنم."
+    },
+    {
+      "fr": "Désolé(e), je me suis\n*trompé(e) de numéro*.",
+      "fa": "ببخشید، اشتباه گرفتم."
+    }
+  ],
+  "voice": [
+    "Allô ?",
+    "C’est de la part de qui ?",
+    "Ne quittez pas.",
+    "Je vous entends mal.",
+    "Ça coupe !",
+    "Je vous rappelle plus tard.",
+    "Désolée, je me suis trompée de numéro."
+  ]
+}

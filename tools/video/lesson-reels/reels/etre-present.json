@@ -1,0 +1,55 @@
+{
+  "slug": "etre-present",
+  "type": "conjugation",
+  "verb": "être",
+  "verb_fa": "بودن",
+  "tense": "Présent",
+  "tense_fa": "زمان حال",
+  "hook": [
+    "صرف فعل [فرانسوی]",
+    "بودن، توی زمان حال"
+  ],
+  "hook_fr": "être · Présent",
+  "inline": false,
+  "rows": [
+    {
+      "p": "je",
+      "f": "suis",
+      "fa": "هستم"
+    },
+    {
+      "p": "tu",
+      "f": "es",
+      "fa": "هستی"
+    },
+    {
+      "p": "il, elle",
+      "f": "est",
+      "fa": "هست"
+    },
+    {
+      "p": "nous",
+      "f": "sommes",
+      "fa": "هستیم"
+    },
+    {
+      "p": "vous",
+      "f": "êtes",
+      "fa": "هستین"
+    },
+    {
+      "p": "ils, elles",
+      "f": "sont",
+      "fa": "هستن"
+    }
+  ],
+  "voice": [
+    "Je suis.",
+    "Tu es.",
+    "Il est, elle est.",
+    "Nous sommes.",
+    "Vous êtes.",
+    "Ils sont, elles sont."
+  ],
+  "handle": "@zandiacademy"
+}

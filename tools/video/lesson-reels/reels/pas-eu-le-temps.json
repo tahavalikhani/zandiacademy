@@ -1,0 +1,49 @@
+{
+  "slug": "pas-eu-le-temps",
+  "type": "sentence",
+  "level": "A2",
+  "hook": [
+    "این جمله‌ی [فرانسوی] رو",
+    "کلمه به کلمه یاد بگیر"
+  ],
+  "fa": "دیشب وقت نداشتم بهت زنگ بزنم.",
+  "lines": [
+    [
+      [
+        "Je",
+        "من"
+      ],
+      [
+        "n’ai pas eu",
+        "نداشتم"
+      ],
+      [
+        "le temps",
+        "وقت"
+      ]
+    ],
+    [
+      [
+        "de t’appeler",
+        "بهت زنگ بزنم"
+      ],
+      [
+        "hier soir",
+        "دیشب"
+      ],
+      [
+        "."
+      ]
+    ]
+  ],
+  "voice": [
+    "Je n’ai pas eu le temps de t’appeler hier soir.",
+    "Je",
+    "n’ai pas eu",
+    "le temps",
+    "de t’appeler",
+    "hier soir",
+    "Je n’ai pas eu le temps de t’appeler hier soir."
+  ],
+  "handle": "@zandiacademy"
+}

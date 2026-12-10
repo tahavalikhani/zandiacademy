@@ -45,6 +45,7 @@ Read this before designing anything. It comes from real rounds of feedback betwe
 - Voice: made in her ElevenLabs account with the voice "Victoria - Content Creator" (named "Victoire" in the library, voice_id O31r762Gb3WFygrEOGh0), always French with a Parisian accent. Since 9 December 2026 she sends the text only, and Claude makes the voice in her ElevenLabs account, then edits. Generating costs her credits: once per approved text, never retried blindly.
 - Timing rule: motion stays fixed. Each audio sentence is cut out and placed when its text appears. Never retime the motion to the audio.
 - She asked for the voice to be clearly louder than music and effects.
+- 10 December 2026, again and firmer: «Do not make the music and sound effect too [loud] … our priority is for the voice to be heard.» The reel tools now put music and effects 10 dB under the October levels, with the music dipping 8 dB under the voice. Do not turn them back up.
 
 ## Other formats she has defined
 - Shadowing videos: sage-green background, a «Shadowing» title with «Écoute et répète avec moi.», a paragraph counter (1 / 4), each word highlighted in peach as it is read, synced to the voice, slow reading pace.

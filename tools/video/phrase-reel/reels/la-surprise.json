@@ -1,0 +1,57 @@
+{
+  "slug": "la-surprise",
+  "title_fr": "La surprise",
+  "title_fa": "وقتی تعجب کردی",
+  "hook": [
+    "۷ جمله [فرانسوی]",
+    "برای وقتی که شوکه شدی"
+  ],
+  "hook_len": 4.2,
+  "mascot": {
+    "kind": "croissant",
+    "bubbles": [
+      "Sérieux ?",
+      "Non !"
+    ]
+  },
+  "handle": "@zandiacademy",
+  "phrases": [
+    {
+      "fr": "*Sérieux* ?",
+      "fa": "جدی؟"
+    },
+    {
+      "fr": "*Sans blague* !",
+      "fa": "شوخی نکن!"
+    },
+    {
+      "fr": "*Tu rigoles* ?",
+      "fa": "شوخیت گرفته؟"
+    },
+    {
+      "fr": "C’est *pas vrai* !",
+      "fa": "نه بابا!"
+    },
+    {
+      "fr": "*J’y crois pas* !",
+      "fa": "باورم نمی‌شه!"
+    },
+    {
+      "fr": "*Ça alors* !",
+      "fa": "عجب!"
+    },
+    {
+      "fr": "*Oh là là* !",
+      "fa": "وای!"
+    }
+  ],
+  "voice": [
+    "Sérieux ?",
+    "Sans blague !",
+    "Tu rigoles ?",
+    "C’est pas vrai !",
+    "J’y crois pas !",
+    "Ça alors !",
+    "Oh là là !"
+  ]
+}

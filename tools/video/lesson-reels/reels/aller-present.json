@@ -1,0 +1,55 @@
+{
+  "slug": "aller-present",
+  "type": "conjugation",
+  "verb": "aller",
+  "verb_fa": "رفتن",
+  "tense": "Présent",
+  "tense_fa": "زمان حال",
+  "hook": [
+    "صرف فعل [فرانسوی]",
+    "رفتن، توی زمان حال"
+  ],
+  "hook_fr": "aller · Présent",
+  "inline": false,
+  "rows": [
+    {
+      "p": "je",
+      "f": "vais",
+      "fa": "می‌رم"
+    },
+    {
+      "p": "tu",
+      "f": "vas",
+      "fa": "می‌ری"
+    },
+    {
+      "p": "il, elle",
+      "f": "va",
+      "fa": "می‌ره"
+    },
+    {
+      "p": "nous",
+      "f": "allons",
+      "fa": "می‌ریم"
+    },
+    {
+      "p": "vous",
+      "f": "allez",
+      "fa": "می‌رین"
+    },
+    {
+      "p": "ils, elles",
+      "f": "vont",
+      "fa": "می‌رن"
+    }
+  ],
+  "voice": [
+    "Je vais.",
+    "Tu vas.",
+    "Il va, elle va.",
+    "Nous allons.",
+    "Vous allez.",
+    "Ils vont, elles vont."
+  ],
+  "handle": "@zandiacademy"
+}

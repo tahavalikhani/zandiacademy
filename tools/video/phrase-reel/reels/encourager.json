@@ -1,0 +1,49 @@
+{
+  "slug": "encourager",
+  "title_fr": "Encourager quelqu’un",
+  "title_fa": "دلگرمی دادن",
+  "hook": [
+    "۷ جمله [فرانسوی]",
+    "برای دلگرمی دادن به یه نفر"
+  ],
+  "handle": "@zandiacademy",
+  "phrases": [
+    {
+      "fr": "*Courage* !",
+      "fa": "قوی باش!"
+    },
+    {
+      "fr": "Tu vas *y arriver* !",
+      "fa": "از پسش برمیای!"
+    },
+    {
+      "fr": "*Ne lâche rien* !",
+      "fa": "کم نیار!"
+    },
+    {
+      "fr": "*Ça va aller*.",
+      "fa": "درست می‌شه."
+    },
+    {
+      "fr": "Je *crois en toi*.",
+      "fa": "بهت ایمان دارم."
+    },
+    {
+      "fr": "*Bravo*, tu as réussi !",
+      "fa": "آفرین، تونستی!"
+    },
+    {
+      "fr": "Je suis *fier / fière*\nde toi.",
+      "fa": "بهت افتخار می‌کنم."
+    }
+  ],
+  "voice": [
+    "Courage !",
+    "Tu vas y arriver !",
+    "Ne lâche rien !",
+    "Ça va aller.",
+    "Je crois en toi.",
+    "Bravo, tu as réussi !",
+    "Je suis fière de toi."
+  ]
+}

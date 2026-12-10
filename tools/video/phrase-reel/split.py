@@ -4,6 +4,10 @@ Cut the owner's recording into one voice clip per phrase.
 
     python3 tools/video/phrase-reel/split.py REEL.json RECORDING OUT_DIR [--cuts 3.1,7.9,...]
 
+With --spans (the start-end of every phrase, in seconds, as ElevenLabs'
+word timings give them) nothing is guessed: each clip is that span plus
+the same air either side.
+
 RECORDING is either one audio/video file with every phrase read in order,
 pauses between, or a folder holding one file per phrase (sorted by name).
 For one file, the pauses are found with ffmpeg's silencedetect; the
@@ -82,13 +86,18 @@ def cut(src, a, b, out):
 
 def main():
     args = sys.argv[1:]
-    cuts = None
+    cuts = spans = None
+    if "--spans" in args:   # exact speech spans, e.g. from ElevenLabs' word timings: 0-1.16,2.40-3.52,...
+        i = args.index("--spans")
+        spans = [tuple(float(x) for x in s.split("-")) for s in args[i + 1].split(",")]
+        del args[i:i + 2]
     if "--cuts" in args:
         i = args.index("--cuts")
         cuts = [float(x) for x in args[i + 1].split(",")]
         del args[i:i + 2]
     reel, rec, out = Path(args[0]), Path(args[1]), Path(args[2])
-    n = len(json.loads(reel.read_text(encoding="utf-8"))["phrases"])
+    spec = json.loads(reel.read_text(encoding="utf-8"))
+    n = len(spec.get("voice") or spec["phrases"])   # «voice»: the lines as spoken (lesson reels, feminine forms)
     out.mkdir(parents=True, exist_ok=True)
     clips = []
 
@@ -109,7 +118,11 @@ def main():
         norm = out / "_norm.wav"
         normalise(rec, norm)
         total = duration(norm)
-        if cuts:
+        if spans:
+            if len(spans) != n:
+                sys.exit(f"--spans has {len(spans)} spans for {n} phrases")
+            segs = spans
+        elif cuts:
             if len(cuts) != n:
                 sys.exit(f"--cuts has {len(cuts)} starts for {n} phrases")
             bounds = cuts + [total]

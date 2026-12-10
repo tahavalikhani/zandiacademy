@@ -12,9 +12,10 @@ Matched to the two approved reels (docs/video-style/phrase-reel/), measured
 off their MP4s: the bed is about 80 BPM near -25 LUFS on its own, her
 voice about -10 LUFS, so the bed is felt rather than heard and only dips
 4 dB under her. Since 27 November 2026 her voice is about 3 dB louder (split.py, -9 LUFS)
-and the bed and the effects sit UNDER = 4 dB below what was measured, with
-the bed dipping 6 dB under her: the owner asked for the voice louder. The
-effects are still loud, deliberately: in the approved reels
+and the bed and the effects sit UNDER dB below what was measured, with
+the bed dipping DUCK dB under her: the owner asked for the voice louder, and
+on 10 December 2026 for the music and effects quieter again (-10 and -8,
+from -4 and -6). The effects started loud, deliberately: in the approved reels
 the blips peak near -2 dBFS and the recap and website chords sit near the
 voice's level, unlike the quiet effects of the course videos (§6). The
 peaks below (dBFS) are those measurements. Each card is a soft rising blip pair as the French
@@ -147,8 +148,11 @@ def chord():
 
 
 # Everything that is not her voice sits this many dB below the levels measured
-# off the first two reels: the owner asked for her voice louder (27 Nov 2026).
-UNDER = -4
+# off the first two reels: the owner asked for her voice louder (27 Nov 2026,
+# -4), then for the music and the effects quieter still, «our priority is for
+# the voice to be heard» (10 Dec 2026, -10). The bed also dips further under her.
+UNDER = -10
+DUCK = -8
 
 ARP = [72, 74, 76, 79, 81, 84, 86, 88, 91, 93]  # C major pentatonic, rising
 
@@ -244,7 +248,7 @@ def main(plan_path, voice_dir, out):
 
     bed = music(total + 1)[:n]
     bed *= 10 ** ((-28.4 + UNDER) / 20) / (np.sqrt(np.mean(bed ** 2)) + 1e-9)   # ≈ -25 LUFS on its own, as measured
-    bed *= ramp(n, [(s, s + len(x) / SR) for s, x in clips], 10 ** (-6 / 20))
+    bed *= ramp(n, [(s, s + len(x) / SR) for s, x in clips], 10 ** (DUCK / 20))
     bed *= np.clip(np.arange(n) / SR / .3, 0, 1) * np.clip((total - np.arange(n) / SR) / 1.2, 0, 1)
     mix = np.stack([bed, bed], 1)
 

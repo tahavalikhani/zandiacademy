@@ -1,0 +1,55 @@
+{
+  "slug": "faire-passe-compose",
+  "type": "conjugation",
+  "verb": "faire",
+  "verb_fa": "انجام دادن",
+  "tense": "Passé composé",
+  "tense_fa": "گذشته",
+  "hook": [
+    "صرف فعل [فرانسوی]",
+    "انجام دادن، توی گذشته"
+  ],
+  "hook_fr": "faire · Passé composé",
+  "inline": true,
+  "rows": [
+    {
+      "p": "j’",
+      "f": "ai fait",
+      "fa": "انجام دادم"
+    },
+    {
+      "p": "tu",
+      "f": "as fait",
+      "fa": "انجام دادی"
+    },
+    {
+      "p": "il, elle",
+      "f": "a fait",
+      "fa": "انجام داد"
+    },
+    {
+      "p": "nous",
+      "f": "avons fait",
+      "fa": "انجام دادیم"
+    },
+    {
+      "p": "vous",
+      "f": "avez fait",
+      "fa": "انجام دادین"
+    },
+    {
+      "p": "ils, elles",
+      "f": "ont fait",
+      "fa": "انجام دادن"
+    }
+  ],
+  "voice": [
+    "J’ai fait.",
+    "Tu as fait.",
+    "Il a fait, elle a fait.",
+    "Nous avons fait.",
+    "Vous avez fait.",
+    "Ils ont fait, elles ont fait."
+  ],
+  "handle": "@zandiacademy"
+}

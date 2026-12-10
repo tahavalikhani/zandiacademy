@@ -1,0 +1,55 @@
+{
+  "slug": "avoir-present",
+  "type": "conjugation",
+  "verb": "avoir",
+  "verb_fa": "داشتن",
+  "tense": "Présent",
+  "tense_fa": "زمان حال",
+  "hook": [
+    "صرف فعل [فرانسوی]",
+    "داشتن، توی زمان حال"
+  ],
+  "hook_fr": "avoir · Présent",
+  "inline": true,
+  "rows": [
+    {
+      "p": "j’",
+      "f": "ai",
+      "fa": "دارم"
+    },
+    {
+      "p": "tu",
+      "f": "as",
+      "fa": "داری"
+    },
+    {
+      "p": "il, elle",
+      "f": "a",
+      "fa": "داره"
+    },
+    {
+      "p": "nous",
+      "f": "avons",
+      "fa": "داریم"
+    },
+    {
+      "p": "vous",
+      "f": "avez",
+      "fa": "دارین"
+    },
+    {
+      "p": "ils, elles",
+      "f": "ont",
+      "fa": "دارن"
+    }
+  ],
+  "voice": [
+    "J’ai.",
+    "Tu as.",
+    "Il a, elle a.",
+    "Nous avons.",
+    "Vous avez.",
+    "Ils ont, elles ont."
+  ],
+  "handle": "@zandiacademy"
+}

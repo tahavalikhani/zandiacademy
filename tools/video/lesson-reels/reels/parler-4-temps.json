@@ -1,0 +1,51 @@
+{
+  "slug": "parler-4-temps",
+  "type": "conjugation",
+  "verb": "parler",
+  "verb_fa": "صحبت کردن",
+  "tense": "4 temps",
+  "tense_fa": "۴ زمان",
+  "hook": [
+    "صرف فعل [فرانسوی]",
+    "صحبت کردن، توی ۴ زمان"
+  ],
+  "hook_fr": "parler · 4 temps",
+  "inline": true,
+  "rows": [
+    {
+      "t": "Présent",
+      "t_fa": "زمان حال",
+      "p": "je",
+      "f": "parle",
+      "fa": "صحبت می‌کنم"
+    },
+    {
+      "t": "Passé composé",
+      "t_fa": "گذشته",
+      "p": "j’",
+      "f": "ai parlé",
+      "fa": "صحبت کردم"
+    },
+    {
+      "t": "Imparfait",
+      "t_fa": "گذشته‌ی استمراری",
+      "p": "je",
+      "f": "parlais",
+      "fa": "صحبت می‌کردم"
+    },
+    {
+      "t": "Futur simple",
+      "t_fa": "آینده",
+      "p": "je",
+      "f": "parlerai",
+      "fa": "صحبت خواهم کرد"
+    }
+  ],
+  "voice": [
+    "Je parle.",
+    "J’ai parlé.",
+    "Je parlais.",
+    "Je parlerai."
+  ],
+  "handle": "@zandiacademy"
+}

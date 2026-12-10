@@ -1,0 +1,330 @@
+<!doctype html>
+<!--
+  Lesson reels (1080×1920): two styles the owner approved on 10 December 2026,
+  in the phrase reel's family (pale ground, logo-pack navy and red, Playfair
+  for French, Peyda for Persian, the pink highlighter, the same website card).
+
+  «conjugation»  one verb: a header (tense, the verb, its Persian), then a
+                 table that fills in one row at a time as the voice reads it.
+                 Her choice «1» of three; spoken Persian («هستین، هستن»).
+  «sentence»     one A2/B1 sentence in the middle of the screen. Each part
+                 lights up in turn and an arrow goes from it to its Persian:
+                 up from the first line, down from the second. Her words:
+                 «the text should be at the center, and some arrows point up
+                 and down». The hook carries the French sentence, small, under
+                 the Persian («so their mind can know it's French»).
+
+  Only French is spoken. render.js opens this page, calls build(), then
+  seek(t) once per frame. Every frame is a pure function of t.
+  docs/video-editing.md §11.
+-->
+<html lang="fa">
+<head>
+<meta charset="utf-8">
+<style>
+@font-face { font-family: Peyda; font-weight: 400; src: url(../../../assets/fonts/peyda/PeydaWeb-Regular.woff2) format('woff2'); }
+@font-face { font-family: Peyda; font-weight: 600; src: url(../../../assets/fonts/peyda/PeydaWeb-SemiBold.woff2) format('woff2'); }
+@font-face { font-family: Peyda; font-weight: 700; src: url(../../../assets/fonts/peyda/PeydaWeb-Bold.woff2) format('woff2'); }
+@font-face { font-family: Peyda; font-weight: 900; src: url(../../../assets/fonts/peyda/PeydaWeb-Black.woff2) format('woff2'); }
+@font-face { font-family: Playfair; font-style: normal; font-weight: 400 900; src: url(../../../assets/fonts/PlayfairDisplay-Variable.woff2) format('woff2'); }
+@font-face { font-family: Playfair; font-style: italic; font-weight: 400 900; src: url(../phrase-reel/fonts/PlayfairDisplay-Italic-Variable.woff2) format('woff2'); }
+
+:root {
+  --bg: #F2F3F6; --navy: #1C2D5A; --red: #DB3325; --ink2: #3B4972; --muted: #4C5678;
+  --grey: #68718A; --foot: #747C98; --pink: #F8DBE0; --line: #D9DAE2; --ring: #CDD1DC; --soft: #A9B0C4;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { width: 1080px; height: 1920px; overflow: hidden; background: var(--bg); }
+body { position: relative; font-family: Peyda, sans-serif; color: var(--navy); }
+.abs { position: absolute; }
+.center { left: 0; width: 1080px; display: flex; flex-direction: column; align-items: center; }
+.fa { direction: rtl; font-family: Peyda, sans-serif; }
+.fr { direction: ltr; font-family: Playfair, serif; }
+.red { color: var(--red); }
+#hook > *, #head > *, .tr, .gl, .br, .ar, #full, #save .pill, #cta > *, #badge, .sline, .ch .it, .ch .up { will-change: transform, opacity; }
+
+#foot { top: 1418px; font: 700 30px/1.4 Playfair, serif; color: var(--foot); }
+
+/* Hook: two Persian lines, then the French, small */
+#hook .l1 { font-weight: 700; font-size: 74px; line-height: 1.5; color: var(--navy); white-space: nowrap; }
+#hook .l2 { font-weight: 600; font-size: 64px; line-height: 1.5; margin-top: 20px; color: var(--ink2); white-space: nowrap; }
+#hook .hf { font: italic 600 46px/1.35 Playfair, serif; color: var(--muted); margin-top: 46px; text-align: center; white-space: nowrap; direction: ltr; }
+
+/* Conjugation */
+#head { top: 238px; }
+.vchip { font: 700 26px/1 Playfair, serif; letter-spacing: .16em; text-transform: uppercase; color: var(--muted); padding-left: .16em; white-space: nowrap; direction: ltr; }
+.vchip b { color: var(--red); font-weight: 700; }
+.vchip span { font: 400 28px/1 Peyda, sans-serif; letter-spacing: 0; text-transform: none; color: var(--grey); direction: rtl; unicode-bidi: isolate; }
+.verb { font: italic 700 150px/1.05 Playfair, serif; color: var(--navy); margin-top: 26px; white-space: nowrap; }
+.vfa { font: 600 46px/1.3 Peyda, sans-serif; color: var(--ink2); margin-top: 6px; white-space: nowrap; }
+#tbl { left: 96px; width: 888px; top: 640px; }
+.tr { position: absolute; left: 0; width: 888px; height: 106px; border-bottom: 2px solid var(--line); }
+.tr .rw { position: absolute; left: 0; right: 0; bottom: 0; height: 104px; display: flex; align-items: center; }
+.tr .fr { display: flex; align-items: baseline; white-space: pre; }
+.tr .p { font: 400 44px/1 Playfair, serif; color: var(--grey); }
+.tr.cols .p { width: 250px; }
+.tr .f { position: relative; display: inline-block; isolation: isolate; font: 700 62px/1 Playfair, serif; color: var(--navy); }
+.tr .f .it { position: absolute; left: 0; top: 0; font-style: italic; }
+.tr .f i.bar { position: absolute; left: -.06em; right: -.06em; top: .52em; bottom: -.04em; border-radius: .09em; background: var(--pink); transform-origin: left; z-index: -1; }
+.tr .m { position: absolute; right: 0; font: 400 42px/1 Peyda, sans-serif; color: var(--ink2); direction: rtl; white-space: nowrap; }
+.tr .dot { position: absolute; left: -34px; top: 50%; width: 14px; height: 14px; margin-top: -7px; border-radius: 50%; background: var(--red); box-shadow: 0 0 0 8px rgba(219,51,37,.16); }
+.tr.tense { height: 150px; }
+.tr.tense .rw { height: 92px; }
+.tr .tl { position: absolute; left: 0; right: 0; top: 26px; display: flex; justify-content: space-between; align-items: baseline; }
+.tr .tl b { font: 700 22px/1 Playfair, serif; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
+.tr .tl span { font: 400 27px/1 Peyda, sans-serif; color: var(--grey); direction: rtl; }
+.tr.tense .p { font-size: 40px; }
+.tr.tense .f { font-size: 58px; }
+
+/* Sentence */
+#badge { top: 330px; left: 0; width: 1080px; display: flex; justify-content: center; }
+.badge { display: inline-flex; align-items: center; gap: 14px; height: 56px; padding: 0 28px; border-radius: 999px; background: #fff; box-shadow: 0 0 0 2px var(--line) inset; font: 700 27px/1 Peyda, sans-serif; color: var(--ink2); direction: rtl; }
+.badge b { font: 700 29px/1 Playfair, serif; color: var(--red); direction: ltr; }
+.sline { left: 0; width: 1080px; text-align: center; white-space: pre; font: 700 80px/1.2 Playfair, serif; color: var(--navy); direction: ltr; }
+.in { display: inline-block; }
+.ch { position: relative; display: inline-block; isolation: isolate; }
+.ch .it { position: absolute; left: 50%; top: 0; font-style: italic; white-space: pre; }
+.ch i.bar { position: absolute; left: -.06em; right: -.06em; top: .52em; bottom: .04em; border-radius: .09em; background: var(--pink); transform-origin: left; z-index: -1; }
+.br { position: absolute; height: 14px; border: 3px solid var(--c, var(--soft)); }
+.br.up { border-bottom: 0; border-radius: 6px 6px 0 0; } .br.dn { border-top: 0; border-radius: 0 0 6px 6px; }
+.ar { position: absolute; width: 3px; background: var(--c, var(--soft)); }
+.ar::after { content: ''; position: absolute; left: -7.5px; border: 9px solid transparent; }
+.ar.up::after { top: -12px; border-bottom: 13px solid var(--c, var(--soft)); border-top: 0; }
+.ar.dn::after { bottom: -12px; border-top: 13px solid var(--c, var(--soft)); border-bottom: 0; }
+.gl { position: absolute; font: 600 46px/1.25 Peyda, sans-serif; color: var(--ink2); direction: rtl; white-space: nowrap; text-align: center; }
+#full { left: 0; width: 1080px; text-align: center; direction: rtl; white-space: nowrap; font: 600 48px/1.5 Peyda, sans-serif; color: var(--navy); }
+
+/* Shared: «save it» and the website card (the phrase reel's, unchanged) */
+.pill { display: inline-flex; align-items: center; border-radius: 999px; background: var(--pink); white-space: nowrap; }
+#save .pill { height: 72px; padding: 0 47px; gap: 20px; direction: rtl; font: 700 38px/1 Peyda, sans-serif; color: var(--navy); }
+#save svg { width: 32px; height: 38px; }
+#cta .c1 { font-weight: 600; font-size: 58px; line-height: 1.3; color: var(--ink2); white-space: nowrap; }
+#cta .c2 { font-weight: 700; font-size: 86px; line-height: 1.3; color: var(--navy); white-space: nowrap; margin-top: 20px; }
+#cta .pill { margin-top: 44px; height: 122px; padding: 0 58px; gap: 22px; direction: ltr; font: 700 58px/1 Playfair, serif; color: var(--navy); }
+#cta .pill svg { width: 48px; height: 48px; }
+#cta .bio { margin-top: 55px; font-weight: 400; font-size: 42px; line-height: 1.3; color: #5A6382; }
+</style>
+</head>
+<body>
+<div id="foot" class="abs center"><span>@zandiacademy</span></div>
+<script>
+const W = 1080, FPS = 60;
+const CTA_HOLD = 5.267;
+const DEF = { handle: '@zandiacademy', save: 'ذخیره‌اش کن', cta: ['برای دیدن دوره‌ها،', 'وارد [وبسایت] شو'], url: 'zandiacademy.com', bio: 'لینک داخل بایو' };
+
+const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+const lin = (t, a, d) => clamp((t - a) / d);
+const out3 = x => 1 - Math.pow(1 - x, 4);
+const smooth = x => x * x * x * (x * (6 * x - 15) + 10);
+const back = x => { const c = 1.6; return 1 + (c + 1) * Math.pow(x - 1, 3) + c * Math.pow(x - 1, 2); };
+const frame = x => Math.round(x * FPS) / FPS;
+const esc = s => s.replace(/[&<>]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c]));
+const faHTML = s => esc(s).replace(/\[([^\]]+)\]/g, '<span class="red">$1</span>');
+const el = (html, cls, parent = document.body) => { const d = document.createElement('div'); d.className = cls; d.innerHTML = html; parent.appendChild(d); return d; };
+const set = (e, o, y = 0, x = 0, s = 1) => { o = smooth(clamp(o)); e.style.opacity = o; e.style.transform = `translate(${x}px,${y}px) scale(${s})`; e.style.visibility = o > 0.001 ? 'visible' : 'hidden'; };
+const mix = (a, b, k) => `color-mix(in srgb, ${b} ${(clamp(k) * 100).toFixed(1)}%, ${a})`;   // a → b as k goes 0 → 1
+
+const BOOKMARK = `<svg viewBox="0 0 26 30" fill="currentColor"><path d="M3 0h20a3 3 0 0 1 3 3v27l-13-8-13 8V3a3 3 0 0 1 3-3z"/></svg>`;
+const GLOBE = `<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="24" cy="24" r="20"/><ellipse cx="24" cy="24" rx="9" ry="20"/><path d="M4 24h40M7 14h34M7 34h34"/></svg>`;
+
+let MODS = [], SFX = [], VOICE = [], DUR = 0;
+
+function fit(e, base, maxW) {
+  e.style.fontSize = base + 'px';
+  const w = e.scrollWidth;
+  if (w > maxW) e.style.fontSize = (base * maxW / w).toFixed(2) + 'px';
+}
+
+// The hook: two Persian lines (one red word), then the French, small.
+function hook(c, frText, len) {
+  const h = el(`<div class="l1 fa">${faHTML(c.hook[0])}</div><div class="l2 fa">${faHTML(c.hook[1])}</div>` +
+    (frText ? `<div class="hf">${frText}</div>` : ''), 'abs center');
+  h.id = 'hook';
+  const [h1, h2, hf] = h.children;
+  if (hf) fit(hf, 46, 940);
+  h.style.top = Math.round(880 - h.offsetHeight / 2) + 'px';
+  MODS.push(t => {
+    const o = 1 - lin(t, len - .43, .36);
+    set(h1, Math.min(lin(t, .1, .6), o), 26 * (1 - out3(lin(t, .1, .8))));
+    set(h2, Math.min(lin(t, .35, .6), o), 22 * (1 - out3(lin(t, .35, .8))));
+    if (hf) set(hf, Math.min(lin(t, .75, .6), o), 18 * (1 - out3(lin(t, .75, .8))));
+  });
+  SFX.push([.1, 'blip2'], [.85, 'chord'], [len - .43, 'whoosh']);
+}
+
+function savePill(c, at, until) {
+  const s = el(`<span class="pill">${BOOKMARK}<span>${esc(c.save)}</span></span>`, 'abs center'); s.id = 'save';
+  MODS.push(t => { const k = lin(t, at, .35); set(s.firstChild, Math.min(k, 1 - lin(t, until - .63, .43)), 0, 0, .85 + .15 * back(k)); });
+  SFX.push([at, 'chord']);
+  return s;
+}
+
+function websiteCard(c, C) {
+  const cta = el(`<div class="c1 fa">${faHTML(c.cta[0])}</div><div class="c2 fa">${faHTML(c.cta[1])}</div><span class="pill">${GLOBE}<span>${esc(c.url)}</span></span><div class="bio fa">${esc(c.bio)}</div>`, 'abs center');
+  cta.id = 'cta'; cta.style.top = '706px';
+  const [c1, c2, pill, bio] = cta.children;
+  MODS.push(t => {
+    set(c1, lin(t, C, .55), 22 * (1 - out3(lin(t, C, .8))));
+    set(c2, lin(t, C + .2, .55), 26 * (1 - out3(lin(t, C + .2, .8))));
+    const pp = lin(t, C + .55, .4); set(pill, pp, 0, 0, .85 + .15 * back(pp));
+    set(bio, lin(t, C + 1.3, .5));
+  });
+  SFX.push([C - .6, 'whoosh'], [C + .1, 'blip2'], [C + .6, 'chord']);
+  return frame(C + CTA_HOLD);
+}
+
+// ── Conjugation ─────────────────────────────────────────────────────────
+function conjugation(spec, voice, c) {
+  const H = spec.hook_len || 3.6;
+  hook(c, esc(spec.hook_fr || ''), H);
+  const tense = spec.rows.some(r => r.t);
+  const head = el(`<div class="vchip">${esc(spec.tense)} <b>·</b> <span>${esc(spec.tense_fa)}</span></div><div class="verb fr">${esc(spec.verb)}</div><div class="vfa fa">${esc(spec.verb_fa)}</div>`, 'abs center');
+  head.id = 'head';
+  const tbl = el('', 'abs'); tbl.id = 'tbl';
+  const pitch = tense ? 150 : 106;
+  // a row: the voice starts 0.35 s in; the row stays current until she has finished and a beat more
+  let t = frame(H + .6);
+  const rows = spec.rows.map((r, i) => {
+    const d = voice ? voice[i].dur : 1.0;
+    const len = frame(Math.max(2.0, .35 + d + .85));
+    const p = esc(r.p) + (c.inline && !/’$/.test(r.p) ? ' ' : '');
+    const html = (r.t ? `<div class="tl"><b>${esc(r.t)}</b><span>${esc(r.t_fa)}</span></div>` : '') +
+      `<div class="rw"><span class="fr"><span class="p">${p}</span><span class="f"><i class="bar"></i><span class="up">${esc(r.f)}</span><span class="it">${esc(r.f)}</span></span></span><span class="m">${esc(r.fa)}</span><span class="dot"></span></div>`;
+    const row = el(html, 'tr' + (c.inline ? '' : ' cols') + (r.t ? ' tense' : ''), tbl);
+    row.style.top = (pitch * i) + 'px';
+    const o = { row, start: t, len, voice: t + .35, i };
+    if (voice) VOICE.push({ i, start: frame(t + .35) });
+    t = frame(t + len);
+    return o;
+  });
+  const END = t, C = frame(END + 3.2);
+  MODS.push(tt => {
+    const out = 1 - lin(tt, C - .63, .43);
+    [...head.children].forEach((e, k) => set(e, Math.min(lin(tt, H + k * .12, .55), out), 22 * (1 - out3(lin(tt, H + k * .12, .8)))));
+    rows.forEach(({ row, start, len }, i) => {
+      const a = lin(tt, start, .5);
+      set(row, Math.min(a, out), 20 * (1 - out3(lin(tt, start, .8))));
+      const next = i < rows.length - 1 ? rows[i + 1].start : END;
+      const cur = smooth(lin(tt, start + .1, .3)) * (1 - smooth(lin(tt, next - .15, .3)));
+      const dot = row.querySelector('.dot'), bar = row.querySelector('.bar'), up = row.querySelector('.up'), it = row.querySelector('.it');
+      dot.style.opacity = cur; dot.style.transform = `scale(${.4 + .6 * back(lin(tt, start + .1, .35))})`;
+      bar.style.transform = `scaleX(${smooth(lin(tt, start + .3, .45))})`; bar.style.opacity = cur;
+      it.style.opacity = cur; up.style.opacity = 1 - cur;
+    });
+  });
+  rows.forEach(({ start, i }) => SFX.push([start + .05, 'arp' + i]));
+  savePill(c, END + .15, C).style.top = (640 + pitch * rows.length + (tense ? 40 : 42)) + 'px';
+  return websiteCard(c, C);
+}
+
+// ── Sentence breakdown ──────────────────────────────────────────────────
+// The sentence's text: parts joined by spaces, punctuation glued to its word.
+const lineText = ln => ln.map((ch, j) => (j && ch.length > 1 ? ' ' : '') + ch[0]).join('');
+
+function sentence(spec, voice, c) {
+  const H = spec.hook_len || 4.4;
+  hook(c, spec.lines.map(l => esc(lineText(l))).join('<br>'), H);
+  const badge = el(`<span class="badge"><b>${esc(spec.level)}</b><span>یه جمله، کلمه به کلمه</span></span>`, 'abs'); badge.id = 'badge';
+
+  // Lay the sentence out once, in its final form; the states only change colour and opacity.
+  const TOP = [676, 792];
+  const parts = [], lines = [];
+  spec.lines.forEach((ln, li) => {
+    const box = el('<span class="in"></span>', 'abs sline'); box.style.top = TOP[li] + 'px';
+    lines.push(box);
+    ln.forEach((ch, j) => {
+      if (j && ch.length > 1) box.firstChild.appendChild(document.createTextNode(' '));
+      const s = document.createElement('span'); s.className = 'ch';
+      s.innerHTML = `<i class="bar"></i><span class="up">${esc(ch[0])}</span>` + (ch.length > 1 ? `<span class="it">${esc(ch[0])}</span>` : '');
+      box.firstChild.appendChild(s);
+      if (ch.length > 1) parts.push({ el: s, fa: ch[1], side: li ? 'dn' : 'up' });
+      else s.querySelector('.bar').remove();
+    });
+  });
+  const widest = Math.max(...lines.map(r => r.firstChild.offsetWidth));
+  if (widest > 940) lines.forEach(r => r.style.fontSize = (80 * 940 / widest).toFixed(1) + 'px');
+
+  const placed = { up: [], dn: [] };
+  parts.forEach(p => {
+    const r = p.el.getBoundingClientRect(), cx = r.left + r.width / 2, up = p.side === 'up';
+    const yEdge = up ? r.top + 6 : r.bottom - 4;
+    p.br = el('', 'br ' + p.side); Object.assign(p.br.style, { left: (r.left + 4) + 'px', width: (r.width - 8) + 'px', top: (up ? yEdge - 16 : yEdge + 2) + 'px' });
+    p.gl = el(esc(p.fa), 'gl');
+    const gw = p.gl.offsetWidth, gh = p.gl.offsetHeight;
+    const x = Math.max(60, Math.min(1020 - gw, cx - gw / 2));
+    let tier = 0;   // a second tier if it would touch the gloss beside it
+    for (const q of placed[p.side]) if (x < q.x + q.w + 24 && q.x < x + gw + 24) tier = Math.max(tier, q.tier + 1);
+    placed[p.side].push({ x, w: gw, tier });
+    const len = 62 + tier * 74;
+    const gy = up ? yEdge - 16 - len - gh : yEdge + 16 + len;
+    Object.assign(p.gl.style, { left: x + 'px', top: gy + 'px' });
+    p.ar = el('', 'ar ' + p.side);
+    p.arTop = up ? gy + gh + 14 : yEdge + 16; p.arLen = len - 14; p.up = up;
+    Object.assign(p.ar.style, { left: (cx - 1.5) + 'px' });
+    p.it = p.el.querySelector('.it'); p.upx = p.el.querySelector('.up'); p.bar = p.el.querySelector('.bar');
+  });
+
+  // Timeline: whole sentence, each part, whole sentence again with its Persian.
+  const vd = i => voice ? voice[i].dur : 1.2;
+  const S0 = frame(H);
+  let t = frame(S0 + Math.max(3.0, .5 + vd(0) + 1.0));
+  VOICE.push({ i: 0, start: frame(S0 + .5) });
+  parts.forEach((p, k) => {
+    p.start = t; VOICE.push({ i: k + 1, start: frame(t + .45) });
+    t = frame(t + Math.max(2.1, .45 + vd(k + 1) + .95));
+  });
+  const F = t, last = parts.length + 1;
+  VOICE.push({ i: last, start: frame(F + .5) });
+  const saveAt = frame(F + .5 + vd(last) + .25);
+  const C = frame(F + Math.max(4.6, .5 + vd(last) + 2.8));
+
+  const full = el(`<span class="in">${esc(spec.fa)}</span>`, 'abs'); full.id = 'full'; full.style.top = '1120px';
+  const fw = full.firstChild.offsetWidth; if (fw > 940) full.style.fontSize = (48 * 940 / fw).toFixed(1) + 'px';
+  savePill(c, saveAt, C).style.top = (1120 + full.offsetHeight + 34) + 'px';
+
+  const P0 = parts[0].start;
+  MODS.push(tt => {
+    const out = 1 - lin(tt, C - .63, .43);
+    set(badge, Math.min(lin(tt, .1, .5), out));
+    lines.forEach((l, i) => set(l, Math.min(lin(tt, S0 + i * .12, .55), out), 26 * (1 - out3(lin(tt, S0 + i * .12, .8)))));
+    parts.forEach((p, k) => {
+      const next = k < parts.length - 1 ? parts[k + 1].start : F;
+      const on = lin(tt, p.start, .35);                         // its turn has come
+      const cur = smooth(on) * (1 - smooth(lin(tt, next - .1, .35)));
+      // parts still to come sit dimmed while the others are explained
+      const dim = smooth(lin(tt, P0 - .2, .35)) * (1 - smooth(on)) * (1 - smooth(lin(tt, F, .4)));
+      p.el.style.color = mix('var(--navy)', 'var(--soft)', dim);
+      p.it.style.opacity = cur; p.upx.style.opacity = 1 - cur;
+      p.it.style.transform = 'translateX(-50%)';
+      p.bar.style.transform = `scaleX(${smooth(lin(tt, p.start + .15, .45))})`; p.bar.style.opacity = cur;
+      const col = mix('var(--soft)', 'var(--red)', cur);
+      p.br.style.setProperty('--c', col); p.ar.style.setProperty('--c', col);
+      set(p.br, Math.min(on, out));
+      const g = smooth(lin(tt, p.start + .05, .35));
+      const h = p.arLen * g;
+      p.ar.style.top = (p.up ? p.arTop + p.arLen - h : p.arTop) + 'px'; p.ar.style.height = h + 'px';
+      p.ar.style.opacity = Math.min(g > .02 ? 1 : 0, smooth(out)); p.ar.style.visibility = g > .02 && out > .001 ? 'visible' : 'hidden';
+      set(p.gl, Math.min(lin(tt, p.start + .25, .4), out), (p.up ? 10 : -10) * (1 - out3(lin(tt, p.start + .25, .7))));
+      p.gl.style.color = mix('var(--ink2)', 'var(--navy)', cur);
+    });
+    set(full, Math.min(lin(tt, F + .15, .5), out), 16 * (1 - out3(lin(tt, F + .15, .8))));
+  });
+  SFX.push([S0 + .1, 'blip'], [S0 + .3, 'blip_hi']);
+  parts.forEach((p, k) => SFX.push([p.start + .05, 'arp' + k]));
+  SFX.push([F + .15, 'shimmer']);
+  return websiteCard(c, C);
+}
+
+function build(spec, voice) {
+  const c = Object.assign({}, DEF, spec);
+  document.querySelector('#foot span').textContent = c.handle;
+  if (voice && voice.length !== spec.voice.length) throw new Error(`${voice.length} voice clips for ${spec.voice.length} lines`);
+  DUR = spec.type === 'conjugation' ? conjugation(spec, voice, c) : sentence(spec, voice, c);
+  MODS.push(t => set(document.getElementById('foot'), lin(t, 0, .3)));
+  return { fps: FPS, duration: DUR, voice: VOICE, sfx: SFX.sort((a, b) => a[0] - b[0]) };
+}
+
+async function seek(t) { for (const m of MODS) m(t); }
+</script>
+</body>
+</html>
