@@ -179,6 +179,10 @@ Weigh these against the benefits above; they are real.
     **CVE-2025-4094 (CVSS 9.8)** in its 8.4.6.x line. It didn't rate-limit OTP
     checks, so every six-digit code could be brute-forced and any account taken over.
     Fixed in 8.4.6.1.
+    In 2026 it had two more: CVE-2026-13741 (any signed-in subscriber could
+    make themselves administrator, fixed in 9.1.0.6) and CVE-2026-28165 (an
+    outsider could gain elevated privileges, all versions to 9.2). A plugin in
+    the login path needs its version checked, not assumed.
   - **ZarinPal**'s official plugin, release 5.1.1 (July 2026), removed "a
     hardcoded nonce bypass in the checkout payment-method-switch AJAX handler",
     meaning it had a real checkout vulnerability until then.
@@ -1368,6 +1372,7 @@ A starting point for your own judgement. It isn't a verdict.
 | Persian WooCommerce | v10.0.4, 100k+ installs, maintained | 29 Jul 2026 |
 | WP-Parsidate | v6.2.1, 100k+ installs, maintained | 29 Jul 2026 |
 | Digits | CVE-2025-4094 (CVSS 9.8) in 8.4.6.x, fixed 8.4.6.1; the site ran 9.x | 30 Jul 2026 |
+| Digits | CVE-2026-13741 to 9.1.0.5 (fixed 9.1.0.6); CVE-2026-28165 to 9.2, fix unconfirmed | 12 Dec 2026 |
 | OTP Login With Phone Number | v1.8.71, ~900 installs | 30 Jul 2026 |
 | FluentSMTP | Free, 600k+ installs, generic SMTP | 30 Jul 2026 |
 | LiteSpeed Cache | Free, 7M+ installs; CCSS/UCSS run on QUIC.cloud | Aug 2026 |
