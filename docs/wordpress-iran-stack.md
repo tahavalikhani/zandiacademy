@@ -191,6 +191,13 @@ registered after asking for a full name.
 > This plugin sits directly in the authentication path: keep it updated, and if
 > the licence ever lapses so it stops receiving updates, treat that as a reason
 > to reconsider, not a minor inconvenience.
+>
+> **And again in 2026.** CVE-2026-13741 (all versions to 9.1.0.5, fixed in
+> 9.1.0.6): a signed-in subscriber can make themselves administrator through the
+> `digits_reg_userrole` parameter. CVE-2026-28165 (all versions to 9.2, NVD 9.8):
+> an unauthenticated attacker can gain elevated privileges; one source names 9.3
+> as the fix, which was not confirmed with the vendor on 12 December 2026.
+> «The site runs 9.x» stopped being reassurance — check the installed number.
 
 The theme does not hard-depend on it. It detects `df_digits_form()`, and without
 it falls back to its own phone + password form — see `inc/auth.php`.
