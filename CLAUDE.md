@@ -120,6 +120,8 @@ assets/css/free-podcast.css   The one page allowed a cream ground and the
 inc/vip.php                   VIP: one product, five courses on ONE SpotPlayer
                               licence, 180 podcast days, 5 private sessions —
                               and the copy, tile, ticket and route helpers
+inc/coupons.php               کد تخفیف: the checkout field, a start date, phone
+                              numbers, the FAQ entry — on WooCommerce's coupons
 template-vip.php              /vip/ — what VIP holds, short; links to each course
 template-parts/vip/           Hero, «VIP یعنی چی؟», the courses, the price, the
                               steps, the questions
@@ -1030,6 +1032,40 @@ Full detail in [`README.md`](README.md).
   `tests/test-conversation.php` replays it. Nothing purges LiteSpeed when a
   product is saved, so a corrected price needs «پاکسازی همه» to reach a cached
   course page.
+- **Discount codes are WooCommerce's coupons; the theme adds three things and
+  re-implements none** (owner, 17 December 2026: a field to type a code, an
+  FAQ question, and «full access» in wp-admin). `inc/coupons.php`.
+  - **The switch is WooCommerce's** — ووکامرس ← پیکربندی ← همگانی. The theme's
+    `woocommerce_coupons_enabled` filter forced it off until that day; it now
+    passes WooCommerce's value through, and `zandi_woo_coupons` can still
+    override it.
+  - **The field is a native `<details>` in the order summary**, between the
+    totals table and the payment block — the two parts WooCommerce replaces
+    when it recalculates, so the field survives a recalculation. WooCommerce's
+    own prompt stays removed: its form ships `display:none` and needs a script
+    to open. Forms do not nest, so the input and button carry `form=` pointing
+    at an empty `<form>` printed before the checkout form. That form posts the
+    two names WooCommerce's own handler reads (`apply_coupon`, `coupon_code`),
+    so every limit on the coupon is enforced by WooCommerce. Do not give the
+    input `.input-text` or put it in a `.form-row`: checkout.js validates those
+    as billing fields. `zandi_coupon_after_apply()` turns the post into a
+    redirect, and moves a refusal from the top of the page into the field.
+  - **Two limits WooCommerce does not have**, checked inside its own
+    `woocommerce_coupon_is_valid` (so again when the order is placed): a start
+    date, `_zandi_coupon_starts`, typed in Jalali or Gregorian; and «فقط برای
+    این شماره‌ها», `_zandi_coupon_phones`, because WooCommerce ties a code to
+    an EMAIL and students here have none. In wp-admin the ORDER's customer is
+    checked, not the administrator applying the code. The Jalali conversion is
+    arithmetic, not ext-intl; `tests/test-coupons.php` checks it against ICU
+    for every day of 1395–1415.
+  - **Never tick «به‌جز محصولات فروش ویژه» while «قیمت جدید به‌زودی» is on**:
+    that line IS a WooCommerce sale, so A1, A2 and B1 are sale items and the
+    code would apply to none of them. Saving such a coupon names the courses
+    it skips.
+  - **The FAQ question** («کد تخفیف دارم؛ کجا واردش کنم؟») is on the homepage
+    and `/contact/` list, every main course page and the conversation pages,
+    after the instalments question, and only while codes are on. It is built
+    from the field's own labels, so the two cannot drift.
 - **«قیمت جدید به‌زودی» is WooCommerce's own sale, read backwards.** On the
   product, «قیمت عادی» holds the NEW price and «قیمت فروش ویژه» today's;
   `zandi_course_price_next()` reads the regular price only while
@@ -1340,18 +1376,25 @@ Full detail in [`README.md`](README.md).
   sittings on a 360px screen scroll inside the card rather than making the page
   scroll sideways.
 - **The placement test is open to search engines and in the sitemap, and
-  nothing on the site links to it** (owner, 6 December 2026: «google should be
-  able to find everything»). `zandi_placement_noindex()` returns false, so the
+  one link on the site reaches it — the homepage hero's «قبلا زبان فرانسه
+  خوندم»** (owner, 17 December 2026; nothing linked to it before that). The
+  sitemap was her call of 6 December 2026: «google should be able to find
+  everything». `zandi_placement_noindex()` returns false, so the
   intro is indexable and `Zandi_Sitemap_Provider` lists it. A page of questions
   and every result and report stay `noindex` whatever that function says,
   because a result carries one person's score (`zandi_placement_head()`). A
   homepage hero button to it was built and taken off the same day, at her
-  request. A menu item, and whether `zandi_placement_requires_login()` should
+  request; on 17 December she asked for the EXISTING second button to go
+  there instead, which is a different thing — still two buttons. A menu item,
+  and whether `zandi_placement_requires_login()` should
   close it to students, are still her call. It is open to everyone for now,
   and that one line is all that has to change when it flips.
 - **The homepage hero has two buttons** (owner, 6 December 2026): «شروع زبان
   فرانسه (از صفر)», filled, to `/courses/a1/`, and «قبلا زبان فرانسه خوندم»,
-  outlined, to `/courses/`. They replaced «دوره‌ها رو ببین» and «روش تدریسم رو
+  outlined, to the placement test's intro (`zandi_placement_url()`, since
+  17 December 2026 — it went to `/courses/` before), so somebody who has
+  studied before is told their level rather than left to guess it. They
+  replaced «دوره‌ها رو ببین» and «روش تدریسم رو
   ببین». The markup and the layout are the old ones; only the words and the
   destinations changed. The same day she was shown a third button to the
   placement test, and «A2 - B1» under the second, laid out as two-line tiles,
@@ -1497,8 +1540,8 @@ data that described it (`zandi_schema_faq()` now takes the URL it is on, because
 a `FAQPage` node whose `@id` is a 301 is a structured-data error that costs the
 rich result site-wide).
 **The placement test is built and indexable since 6 December 2026** —
-`/placement/`, in the sitemap but linked from nowhere on the site. See the rule
-above before touching it.
+`/placement/`, in the sitemap, and since 17 December 2026 the homepage hero's
+second button. See the rule above before touching it.
 **`/free-podcast/` is built (27 September 2026)** — the signup gift, linked from
 the owner's own posts rather than the menu. It followed `/podcast/`'s `noindex`
 and so became indexable with it on 29 October 2026. See the rule above before
@@ -1540,6 +1583,7 @@ Answered by the owner on 29 July 2026. Do not re-ask these.
 | Login method | **Digits, two pages. Settled 30 July 2026.** `/login/` signs in, `/register/` creates the account, both rendered by Digits and cross-linked. A single combined form was tried first and reverted — Digits does not work that way. Its 8.4.6.x line carried CVE-2025-4094 (CVSS 9.8, OTP brute-force), fixed in 8.4.6.1. **«9.x» is not enough any more (12 December 2026):** CVE-2026-13741 lets any signed-in subscriber — every student — make themselves administrator through `digits_reg_userrole`, all versions to 9.1.0.5, fixed in 9.1.0.6; CVE-2026-28165 lets an outsider gain elevated privileges, all versions to 9.2 (NVD 9.8, listed as exploited by one tracker), with 9.3 named as the fix by one source only. The owner was told to update to the newest release and to check the administrator list. The live version is unknown from here: ask for it before assuming. Digits' own phone field for an existing account is on WooCommerce's «جزئیات حساب», which `zandi_woo_redirect_account()` sends to `/panel/`, so an admin's number is added in phpMyAdmin as `digits_phone` (+98…), `digits_phone_no` (no leading 0) and `digt_countrycode` (+98). |
 | Email at sign-in | **No, deferred (30 July 2026).** Digits turns the form tabbed as soon as email is on, and there is no SMTP account. Revisit only when transactional mail has been seen landing in a Gmail inbox. |
 | Installments (SnappPay) | **Not for now.** Revisit later. |
+| Discount codes | **On, 17 December 2026.** WooCommerce's own coupons (بازاریابی ← کدهای تخفیف), for students the owner gives a code to directly. A «کد تخفیف داری؟» field in the checkout summary, a start date and «فقط برای این شماره‌ها» added by the theme, and an FAQ question. See the rule above. |
 | SMS provider | **نجوا (najva.com).** Connected to Digits. Also sells transactional email over SMTP, so it covers the email OTP too — one vendor, one احراز هویت. |
 | Telegram | Three accounts, all in `zandi_contact()`. Support is **`https://t.me/tav_1089`** — questions, level checks, exercise corrections and interview scheduling. Shima's own is **`https://t.me/shima_zandi`**, shown in `/panel/` only. `https://t.me/zandiacademy_fr` is the public **channel**, not support (this row called it "the real support channel" until 2 September 2026, which is what sent students to a broadcast channel for help). Named only in `/contact/`, the footer and the panel — see the rule above. |
 | Instagram | `https://www.instagram.com/shima_zandi.fr` |

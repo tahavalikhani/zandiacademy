@@ -1007,6 +1007,8 @@ function zandi_conversation_course( $fields ) {
 					'q' => 'پرداخت اقساطی دارید؟',
 					'a' => 'فعلاً نه.',
 				),
+				// Null while discount codes are off; array_filter() drops it.
+				function_exists( 'zandi_coupon_faq' ) ? zandi_coupon_faq() : null,
 			)
 		) ) ),
 
@@ -1638,9 +1640,12 @@ function zandi_course_podcast_days( $slug ) {
  * @return array<int,array{q:string,a:string}>
  */
 function zandi_course_faq() {
+	// «کد تخفیف دارم؛ کجا واردش کنم؟», after the instalments question — see zandi_faqs().
+	$coupon = function_exists( 'zandi_coupon_faq' ) ? zandi_coupon_faq() : null;
+
 	return apply_filters(
 		'zandi_course_faq',
-		array(
+		array_values( array_filter( array(
 			array(
 				'q' => 'نمی‌دونم سطحم چیه، از کدوم دوره شروع کنم؟',
 				'a' => 'اگر تا حالا فرانسه نخوندی، A1. اگر خوندی و مطمئن نیستی، از صفحه تماس بهم پیام بده تا با هم مشخصش کنیم. ثبت‌نام توی سطح اشتباه فقط وقت خودت رو می‌گیره.',
@@ -1669,6 +1674,7 @@ function zandi_course_faq() {
 				'q' => 'پرداخت اقساطی دارید؟',
 				'a' => 'فعلاً نه. کل مبلغ یک‌جا پرداخت می‌شه.',
 			),
+			$coupon,
 			array(
 				'q' => 'تکالیف رو کی تصحیح می‌کنه؟',
 				'a' => 'ادمین‌های آکادمی. تکلیف رو می‌فرستی و تصحیح‌شده با توضیح برمی‌گرده.',
@@ -1677,7 +1683,7 @@ function zandi_course_faq() {
 				'q' => 'مصاحبه پایان دوره چطوریه؟',
 				'a' => 'یه جلسه ۱۵ دقیقه‌ای توی گوگل میت با خودم. با هم فرانسه حرف می‌زنیم، بهت بازخورد می‌دم و می‌گم قدم بعدیت چیه. هماهنگی‌ش از صفحه تماس انجام می‌شه.',
 			),
-		)
+		) ) )
 	);
 }
 

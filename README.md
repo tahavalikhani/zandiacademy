@@ -41,6 +41,7 @@ inc/
   placement.php           Placement test — route, scoring, copy, storage
   podcast.php             پادکست Bonjour Monjour — plans, access, the bot bridge
   free-podcast.php        /free-podcast/ — the signup gift and its on/off switch
+  coupons.php             کد تخفیف — the checkout field, a start date, phone numbers
   conjugation-route.php   /conjugation/ — the address and the loader; every request
   conjugation.php         /conjugation/ — the tool itself; loaded on its pages only
   data/conjugation/       5,244 verbs as small JSON files, built by tools/conjugation/

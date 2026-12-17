@@ -18,7 +18,7 @@ defined( 'ABSPATH' ) || exit;
  * updater) reads the header, not this constant, so a header that never moves is
  * a theme that never looks updated.
  */
-define( 'ZANDI_VERSION', '1.7.0' );
+define( 'ZANDI_VERSION', '1.7.1' );
 
 /*
  * Bumped whenever a rewrite rule changes, so zandi_maybe_flush_rewrites() knows
@@ -101,6 +101,9 @@ require_once get_theme_file_path( 'inc/woocommerce.php' );
 
 // VIP: every course in one purchase, one licence. After the bridge it extends.
 require_once get_theme_file_path( 'inc/vip.php' );
+
+// Discount codes: WooCommerce's coupons, a field at checkout, two more limits.
+require_once get_theme_file_path( 'inc/coupons.php' );
 
 /*
  * The owner's students screen — wp-admin only, and that guard is the feature.

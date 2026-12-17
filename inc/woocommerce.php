@@ -41,8 +41,9 @@
  *
  * WHAT IS DELIBERATELY SWITCHED OFF
  *
- * Reviews, shipping, coupons, weights, related products, sorting, result
- * counts, the sidebar and the product gallery zoom. A course is not a physical
+ * Reviews, shipping, weights, related products, sorting, result counts, the
+ * sidebar and the product gallery zoom. (Coupons were on this list until the
+ * owner asked for discount codes — inc/coupons.php.) A course is not a physical
  * good and every one of those controls invites the site to look like a shop.
  *
  * Everything here is behind `class_exists( 'WooCommerce' )` — the theme must
@@ -1745,7 +1746,9 @@ add_action( 'woocommerce_before_checkout_form', 'zandi_woo_checkout_gate', 5 );
  * Suppresses WooCommerce's own login and coupon prompts at checkout.
  *
  * Its login form is a third auth surface, on a different trust model to Digits.
- * The link added above replaces it.
+ * The link added above replaces it. Its coupon prompt is a link that opens a
+ * form hidden with an inline `display:none` — with scripts not yet run it does
+ * nothing — so inc/coupons.php puts a field in the order summary instead.
  *
  * @return void
  */
@@ -2014,25 +2017,23 @@ add_filter( 'woocommerce_cart_needs_shipping_address', '__return_false' );
 add_filter( 'woocommerce_product_needs_shipping', '__return_false' );
 
 /**
- * Switches coupons off.
+ * Discount codes follow WooCommerce's own switch.
  *
- * Requirement 14 says «unless already used». Nothing in this theme has ever
- * rendered a coupon field, so this starts off — and it is a filter, so turning
- * discounts on later is one line in a child theme or a snippet.
+ * They were forced off here until 17 December 2026, when the owner asked for
+ * them: nothing in the theme had ever rendered a field to type one into.
+ * inc/coupons.php renders it now, so the on/off switch is WooCommerce's —
+ * ووکامرس ← پیکربندی ← همگانی ← «فعال کردن کدهای تخفیف».
  *
+ * @param bool $enabled WooCommerce's setting.
  * @return bool
  */
-function zandi_woo_coupons_enabled() {
+function zandi_woo_coupons_enabled( $enabled = true ) {
 	/**
-	 * Filters whether coupons are available at checkout.
+	 * Filters whether discount codes are available at checkout.
 	 *
-	 * Off because nothing in this theme has ever rendered a coupon field. Return
-	 * true to turn discounts on; the checkout field styling is already in
-	 * assets/css/shop.css.
-	 *
-	 * @param bool $enabled Default false.
+	 * @param bool $enabled WooCommerce's own setting.
 	 */
-	return (bool) apply_filters( 'zandi_woo_coupons', false );
+	return (bool) apply_filters( 'zandi_woo_coupons', (bool) $enabled );
 }
 add_filter( 'woocommerce_coupons_enabled', 'zandi_woo_coupons_enabled' );
 

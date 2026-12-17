@@ -315,9 +315,15 @@ function zandi_hero() {
 			/*
 			 * TWO WAYS IN (owner, 6 December 2026). Someone starting from nothing
 			 * goes straight to A1; someone who has studied before goes to the
-			 * catalogue to choose. These replaced «دوره‌ها رو ببین» and «روش تدریسم
-			 * رو ببین». A third button to the placement test, and «A2 - B1» on the
-			 * second, were both tried the same day and taken back off by the owner.
+			 * free placement test (owner, 17 December 2026 — it went to the
+			 * catalogue until then), whose result names the course to take.
+			 * These replaced «دوره‌ها رو ببین» and «روش تدریسم رو ببین». A third
+			 * button to the placement test, and «A2 - B1» on the second, were both
+			 * tried on 6 December and taken back off by the owner: still two
+			 * buttons, still her words.
+			 *
+			 * The intro, not ?start=1: it is the instructions somebody reads
+			 * before the first question.
 			 */
 			'primary'     => array(
 				'label' => 'شروع زبان فرانسه (از صفر)',
@@ -325,7 +331,7 @@ function zandi_hero() {
 			),
 			'secondary'   => array(
 				'label' => 'قبلا زبان فرانسه خوندم',
-				'url'   => zandi_section_url( 'courses' ),
+				'url'   => function_exists( 'zandi_placement_url' ) ? zandi_placement_url() : zandi_section_url( 'courses' ),
 			),
 			/*
 			 * The three ticked lines under the buttons are gone. Everything they
@@ -1335,9 +1341,17 @@ function zandi_testimonials_copy() {
  * @return array<int,array{question:string,answer:string}>
  */
 function zandi_faqs() {
+	/*
+	 * «کد تخفیف دارم؛ کجا واردش کنم؟» — the owner, 17 December 2026: «they
+	 * will ask it». Only while codes are on, and placed after the instalments
+	 * question, where somebody reading about paying is. Its wording lives
+	 * beside the field it describes, in zandi_coupon_copy().
+	 */
+	$coupon = function_exists( 'zandi_coupon_faq' ) ? zandi_coupon_faq() : null;
+
 	return apply_filters(
 		'zandi_faqs',
-		array(
+		array_values( array_filter( array(
 			array(
 				'question' => 'نمی‌دونم سطحم چیه، از کدوم دوره شروع کنم؟',
 				'answer'   => 'اگر تا حالا فرانسه نخوندی، دوره پایه. اگر خوندی و مطمئن نیستی، از صفحه تماس بهم پیام بده تا با هم مشخصش کنیم. ثبت‌نام توی سطح اشتباه فقط وقت خودت رو می‌گیره.',
@@ -1366,11 +1380,15 @@ function zandi_faqs() {
 				'question' => 'پرداخت اقساطی دارید؟',
 				'answer'   => 'فعلاً نه. کل مبلغ یک‌جا پرداخت می‌شه.',
 			),
+			$coupon ? array(
+				'question' => $coupon['q'],
+				'answer'   => $coupon['a'],
+			) : null,
 			array(
 				'question' => 'مصاحبه پایان دوره چطوریه؟',
 				'answer'   => 'یه جلسه ۱۵ دقیقه‌ای توی گوگل میت با خودم. با هم فرانسه حرف می‌زنیم، بهت بازخورد می‌دم و می‌گم قدم بعدیت چیه. هماهنگی‌ش از صفحه تماس انجام می‌شه.',
 			),
-		)
+		) ) )
 	);
 }
 

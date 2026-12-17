@@ -645,6 +645,166 @@
 	color: var(--navy-700);
 }
 
+/* --- Discount code --------------------------------------------------------
+   inc/coupons.php. A native <details> under the totals, so it opens with
+   scripts off; closed by default, because somebody without a code should not
+   be sent off to look for one at the last step of paying. Its form is
+   outside the checkout form (forms do not nest) — `.zandi-coupon-form` is
+   that empty element, and takes no space.
+   ---------------------------------------------------------------------- */
+
+.shop-page .zandi-coupon-form {
+	display: none;
+}
+
+.shop-page .zandi-coupon {
+	margin-block-end: 1.25rem;
+	padding-block-end: 1.25rem;
+	border-block-end: 1px solid var(--hairline);
+}
+
+.shop-page .zandi-coupon__toggle {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.4rem;
+	font-size: 0.875rem;
+	font-weight: 600;
+	color: var(--navy-600);
+	cursor: pointer;
+	list-style: none;
+}
+
+.shop-page .zandi-coupon__toggle::-webkit-details-marker {
+	display: none;
+}
+
+/*
+ * A chevron drawn in CSS, pointing down when closed and up when open.
+ * PHYSICAL borders on purpose: up and down do not mirror, and the logical
+ * `border-inline-end` turned it into a sideways arrow in RTL (caught by
+ * screenshot).
+ */
+.shop-page .zandi-coupon__toggle::after {
+	content: '';
+	width: 0.45rem;
+	height: 0.45rem;
+	margin-block-start: -0.2rem;
+	border-right: 1.5px solid currentColor;
+	border-bottom: 1.5px solid currentColor;
+	transform: rotate(45deg);
+	transition: transform 0.2s var(--ease-premium);
+}
+
+.shop-page .zandi-coupon__details[open] .zandi-coupon__toggle::after {
+	margin-block-start: 0.2rem;
+	transform: rotate(-135deg);
+}
+
+.shop-page .zandi-coupon__toggle:hover {
+	color: var(--navy-800);
+}
+
+.shop-page .zandi-coupon__toggle:focus-visible {
+	outline: 2px solid var(--navy-400);
+	outline-offset: 3px;
+	border-radius: 4px;
+}
+
+.shop-page .zandi-coupon__body {
+	display: flex;
+	flex-direction: column;
+	gap: 0.5rem;
+	margin-block-start: 0.85rem;
+}
+
+.shop-page .zandi-coupon__label {
+	font-size: 0.8125rem;
+	font-weight: 600;
+	color: var(--navy-700);
+}
+
+.shop-page .zandi-coupon__row {
+	display: flex;
+	gap: 0.5rem;
+}
+
+.shop-page .zandi-coupon__input {
+	flex: 1 1 auto;
+	min-width: 0;
+	min-block-size: 2.75rem;
+	padding: 0.5rem 0.85rem;
+	border-radius: var(--radius-soft);
+	border: 1px solid var(--navy-100);
+	background: #fff;
+	font-family: inherit;
+
+	/* 16px: mobile Safari zooms the viewport on focus below that. */
+	font-size: 1rem;
+	letter-spacing: 0.04em;
+	color: var(--ink);
+	transition: border-color 0.2s var(--ease-premium), box-shadow 0.2s var(--ease-premium);
+}
+
+.shop-page .zandi-coupon__input:focus {
+	border-color: var(--navy-400);
+	outline: none;
+	box-shadow: 0 0 0 3px rgba(53, 87, 138, 0.25);
+}
+
+.shop-page .zandi-coupon__input[aria-invalid='true'] {
+	border-color: var(--rouge-500);
+}
+
+/* Secondary, like «به‌روزرسانی سبد»: the filled navy button on this card is «ثبت سفارش». */
+.shop-page button.zandi-coupon__apply {
+	flex: none;
+	height: 2.75rem;
+	padding-inline: 1.15rem;
+	background: var(--mist);
+	color: var(--navy-700);
+	box-shadow: inset 0 0 0 1px var(--hairline-strong);
+	font-size: 0.875rem;
+}
+
+.shop-page button.zandi-coupon__apply:hover {
+	background: #fff;
+	color: var(--navy-800);
+}
+
+.shop-page .zandi-coupon__error {
+	padding: 0.6rem 0.85rem;
+	border-radius: var(--radius-soft);
+	background: var(--rouge-50);
+	border: 1px solid var(--rouge-100);
+	font-size: 0.8125rem;
+	font-weight: 600;
+	line-height: 1.9;
+	color: var(--rouge-600);
+}
+
+.shop-page .zandi-coupon__error p {
+	margin: 0;
+}
+
+/* The applied code's row in the totals, and WooCommerce's «[حذف]» link in it. */
+.shop-page .woocommerce-checkout-review-order-table .cart-discount th,
+.shop-page .woocommerce-checkout-review-order-table .cart-discount td {
+	color: var(--navy-600);
+}
+
+.shop-page .woocommerce-remove-coupon {
+	margin-inline-start: 0.35rem;
+	font-size: 0.75rem;
+	font-weight: 600;
+	color: var(--navy-500);
+	text-decoration: underline;
+	text-underline-offset: 3px;
+}
+
+.shop-page .woocommerce-remove-coupon:hover {
+	color: var(--navy-800);
+}
+
 /* ==========================================================================
    6b. The signed-out gate
 
