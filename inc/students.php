@@ -1251,7 +1251,7 @@ function zandi_students_export() {
 				// short_name is the course's NAME — «دوره پایه A1». `title` is its
 				// marketing headline, which is a sentence with an emoji in it and
 				// has no business in a spreadsheet column.
-				$courses[] = ( $course && ! empty( $course['short_name'] ) ) ? $course['short_name'] : $slug;
+				$courses[] = function_exists( 'zandi_link_label' ) ? zandi_link_label( $slug ) : ( ( $course && ! empty( $course['short_name'] ) ) ? $course['short_name'] : $slug );
 			}
 
 			fputcsv(

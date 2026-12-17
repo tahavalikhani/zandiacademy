@@ -445,6 +445,31 @@ add_filter( 'zandi_courses_data', 'zandi_woo_live_prices', 20 );
  * ---------------------------------------------------------------------- */
 
 /**
+ * Everything a product can be linked to, as value => label.
+ *
+ * The courses, then whatever else sells through the same link — the VIP, from
+ * inc/vip.php. One list, read by the dropdown and by the save handler, so the
+ * two cannot disagree about what is allowed.
+ *
+ * @return array<string,string>
+ */
+function zandi_course_link_options() {
+	$options = array();
+
+	foreach ( zandi_courses_raw() as $slug => $course ) {
+		$label            = isset( $course['short_name'] ) ? $course['short_name'] : $slug;
+		$options[ $slug ] = $label . ' (' . $slug . ')';
+	}
+
+	/**
+	 * Filters what a product can be linked to.
+	 *
+	 * @param array<string,string> $options Value => label.
+	 */
+	return (array) apply_filters( 'zandi_course_link_options', $options );
+}
+
+/**
  * The course dropdown on the product editor's «عمومی» tab.
  *
  * Placed with the price fields rather than in a meta box of its own, because
@@ -454,12 +479,7 @@ add_filter( 'zandi_courses_data', 'zandi_woo_live_prices', 20 );
  * @return void
  */
 function zandi_woo_course_field() {
-	$options = array( '' => '— هیچ‌کدام (محصول معمولی) —' );
-
-	foreach ( zandi_courses_raw() as $slug => $course ) {
-		$label             = isset( $course['short_name'] ) ? $course['short_name'] : $slug;
-		$options[ $slug ] = $label . ' (' . $slug . ')';
-	}
+	$options = array( '' => '— هیچ‌کدام (محصول معمولی) —' ) + zandi_course_link_options();
 
 	woocommerce_wp_select(
 		array(
@@ -489,7 +509,7 @@ function zandi_woo_save_course_field( $product_id ) {
 	// phpcs:ignore WordPress.Security.NonceVerification.Missing
 	$slug = isset( $_POST[ $key ] ) ? sanitize_key( wp_unslash( $_POST[ $key ] ) ) : '';
 
-	if ( '' === $slug || ! isset( zandi_courses_raw()[ $slug ] ) ) {
+	if ( '' === $slug || ! isset( zandi_course_link_options()[ $slug ] ) ) {
 		delete_post_meta( $product_id, $key );
 	} else {
 		update_post_meta( $product_id, $key, $slug );
@@ -565,7 +585,7 @@ function zandi_woo_link_clash_notice() {
 		printf(
 			'<div class="notice notice-error"><p><strong>%s</strong> %s %s</p><p>%s</p></div>',
 			esc_html( 'آکادمی زندی:' ),
-			esc_html( sprintf( 'بیشتر از یک محصول به «%s» وصل شده:', isset( $courses[ $slug ]['short_name'] ) ? $courses[ $slug ]['short_name'] : $slug ) ),
+			esc_html( sprintf( 'بیشتر از یک محصول به «%s» وصل شده:', function_exists( 'zandi_link_label' ) ? zandi_link_label( $slug ) : ( isset( $courses[ $slug ]['short_name'] ) ? $courses[ $slug ]['short_name'] : $slug ) ) ),
 			implode( '، ', $links ), // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Each link escaped above.
 			esc_html( sprintf( 'صفحه‌ی دوره قیمت %s رو نشون می‌ده، و کسی که اون یکی رو خریده این دوره رو توی پنلش نمی‌بینه. محصولی که مال این دوره نیست رو باز کن و «دوره‌ی مرتبط»ش رو درست کن.', '«' . get_the_title( $product_ids[0] ) . '»' ) )
 		);
@@ -971,6 +991,17 @@ function zandi_woo_handle_enrol() {
 	$slug  = isset( $_POST['course'] ) ? sanitize_key( wp_unslash( $_POST['course'] ) ) : '';
 	$back  = zandi_get_course( $slug ) ? zandi_course_url( $slug ) : home_url( '/' );
 
+	/**
+	 * Filters where a bounced enrol attempt returns to.
+	 *
+	 * A course returns to its own page. Something sold through the same handler
+	 * that is not a course — the VIP — says where its page is here.
+	 *
+	 * @param string $back URL.
+	 * @param string $slug What was being bought.
+	 */
+	$back = (string) apply_filters( 'zandi_enrol_back_url', $back, $slug );
+
 	if ( ! wp_verify_nonce( $nonce, 'zandi_enrol' ) ) {
 		/*
 		 * Usually a page cache serving a nonce minted for someone else, or one
@@ -1178,7 +1209,18 @@ function zandi_student_product_ids( $user_id ) {
 function zandi_student_owns_course( $user_id, $slug ) {
 	$product_id = zandi_course_product_id( $slug );
 
-	return $product_id && in_array( $product_id, zandi_student_product_ids( $user_id ), true );
+	if ( $product_id && in_array( $product_id, zandi_student_product_ids( $user_id ), true ) ) {
+		return true;
+	}
+
+	/*
+	 * Or the VIP gives it to them — inc/vip.php. Asked second, so a course
+	 * bought on its own stays owned if the VIP is refunded, and asked HERE so
+	 * every door that checks ownership opens without a second code path: the
+	 * enrol button says «رفتن به دوره», the shop will not sell it again, the
+	 * panel lists it.
+	 */
+	return function_exists( 'zandi_vip_grants_course' ) && zandi_vip_grants_course( $user_id, $slug );
 }
 
 /**
@@ -1219,6 +1261,14 @@ function zandi_sync_owned_courses( $user_id ) {
 			if ( is_string( $slug ) && '' !== $slug ) {
 				$slugs[] = $slug;
 			}
+		}
+
+		/*
+		 * A VIP owns every course in it. `vip` itself stays in the list too, so
+		 * the students screen can show and filter who bought the VIP.
+		 */
+		if ( function_exists( 'zandi_vip_slug' ) && in_array( zandi_vip_slug(), $slugs, true ) ) {
+			$slugs = array_merge( $slugs, zandi_vip_courses() );
 		}
 	}
 
@@ -1313,11 +1363,43 @@ function zandi_woo_student_courses( $courses, $user_id ) {
 
 	$licences = $purchases['licences'];
 
+	/*
+	 * THE VIP. One product that owns five courses under one licence — see
+	 * inc/vip.php. A course it covers is listed like any other, with the VIP's
+	 * product as where its licence comes from, and without the course's own
+	 * thirty podcast days: the VIP's six months are the podcast it bought, and
+	 * a card promising thirty more would be untrue.
+	 */
+	$vip_product = function_exists( 'zandi_vip_product_id' ) ? zandi_vip_product_id() : 0;
+	$is_vip      = $vip_product && in_array( $vip_product, $owned, true );
+
 	foreach ( zandi_courses_raw() as $slug => $course ) {
 		$product_id = zandi_course_product_id( $slug );
+		$direct     = $product_id && in_array( $product_id, $owned, true );
+		$in_vip     = $is_vip && zandi_vip_includes( $slug );
 
-		if ( ! $product_id || ! in_array( $product_id, $owned, true ) ) {
+		if ( ! $direct && ! $in_vip ) {
 			continue;
+		}
+
+		// Where the licence can come from, best first.
+		$licence_from = array();
+
+		if ( $direct ) {
+			$licence_from[] = $product_id;
+		}
+
+		if ( $in_vip ) {
+			$licence_from[] = $vip_product;
+		}
+
+		$licence = '';
+
+		foreach ( $licence_from as $source ) {
+			if ( ! empty( $licences[ $source ] ) ) {
+				$licence = $licences[ $source ];
+				break;
+			}
 		}
 
 		$courses[] = array(
@@ -1341,9 +1423,16 @@ function zandi_woo_student_courses( $courses, $user_id ) {
 			 * is a number in the catalogue. Zero for a course that carries no
 			 * gift, and the panel draws nothing.
 			 */
-			'podcast_days' => function_exists( 'zandi_course_podcast_days' ) ? zandi_course_podcast_days( $slug ) : 0,
+			'podcast_days' => $direct && function_exists( 'zandi_course_podcast_days' ) ? zandi_course_podcast_days( $slug ) : 0,
 
-			'licence'      => isset( $licences[ $product_id ] ) ? $licences[ $product_id ] : '',
+			// Part of the student's VIP — for the panel's VIP badge.
+			'vip'          => $in_vip,
+
+			// Products whose licence opens this course, best first. Read by
+			// the SpotPlayer bridge in section 10.
+			'licence_from' => $licence_from,
+
+			'licence'      => $licence,
 			/**
 			 * Filters the player/download URL shown beside a course in the panel.
 			 *
@@ -2306,7 +2395,9 @@ function zandi_woo_thankyou_licence_note( $order_id ) {
 	$has_course = false;
 
 	foreach ( $order->get_items() as $item ) {
-		if ( zandi_product_course_slug( $item->get_product_id() ) ) {
+		$product_id = $item->get_product_id();
+
+		if ( zandi_product_course_slug( $product_id ) || ( function_exists( 'zandi_product_is_vip' ) && zandi_product_is_vip( $product_id ) ) ) {
 			$has_course = true;
 			break;
 		}
@@ -2329,6 +2420,10 @@ function zandi_woo_thankyou_licence_note( $order_id ) {
 	 * that section 3 of inc/podcast.php will not actually have granted.
 	 */
 	$gift = function_exists( 'zandi_podcast_gift_receipt_line' ) ? zandi_podcast_gift_receipt_line( $order ) : '';
+
+	// The VIP says what it opened, in the same paragraph — inc/vip.php.
+	$vip  = function_exists( 'zandi_vip_receipt_line' ) ? zandi_vip_receipt_line( $order ) : '';
+	$gift = trim( $vip . ' ' . $gift );
 
 	printf(
 		'<p class="woocommerce-info zandi-licence-note">%s%s <a href="%s">%s</a></p>',
@@ -2416,13 +2511,24 @@ function zandi_spotplayer_fill_licences( $courses, $user_id ) {
 			continue;
 		}
 
-		$product_id = zandi_course_product_id( $course['slug'] );
+		/*
+		 * `licence_from` lists the products whose licence opens this course,
+		 * best first — the course's own, then the VIP's. A course in a VIP has
+		 * no licence of its own; the one VIP licence opens all five.
+		 */
+		$sources = ! empty( $course['licence_from'] ) ? (array) $course['licence_from'] : array( zandi_course_product_id( $course['slug'] ) );
+		$licence = null;
 
-		if ( ! $product_id || empty( $licences[ $product_id ] ) ) {
-			continue;
+		foreach ( $sources as $product_id ) {
+			if ( $product_id && ! empty( $licences[ (int) $product_id ] ) ) {
+				$licence = $licences[ (int) $product_id ];
+				break;
+			}
 		}
 
-		$licence = $licences[ $product_id ];
+		if ( ! $licence ) {
+			continue;
+		}
 
 		$courses[ $index ]['licence'] = $licence['code'];
 		$courses[ $index ]['player']  = $licence['download'];
@@ -2512,6 +2618,22 @@ function zandi_spotplayer_licences_by_product( $user_id ) {
  * ---------------------------------------------------------------------- */
 
 /**
+ * SpotPlayer course IDs from what a product's field holds.
+ *
+ * One ID for a course; several for the VIP. Separated by commas — the Persian
+ * «،» too, because a Persian keyboard types that one — semicolons or white
+ * space, and duplicates dropped, so a careless paste still makes a valid list.
+ *
+ * @param string $value The field's text.
+ * @return array<int,string>
+ */
+function zandi_spotplayer_course_ids( $value ) {
+	$parts = preg_split( '/[\s,;،]+/u', (string) $value, -1, PREG_SPLIT_NO_EMPTY );
+
+	return array_values( array_unique( array_map( 'trim', (array) $parts ) ) );
+}
+
+/**
  * Rewrites the outgoing payload into the shape SpotPlayer documents.
  *
  * @param array<string,mixed> $payload   Payload the plugin assembled.
@@ -2526,8 +2648,12 @@ function zandi_spotplayer_shape_payload( $payload, $canonical, $customer = null 
 		return $payload;
 	}
 
-	// One licence per course here, but the field is a list either way.
-	$payload['course'] = array( $course_id );
+	/*
+	 * The field is a list, and the VIP is why it is not always a list of one:
+	 * its product's SpotPlayer field holds every course ID it opens, separated
+	 * by commas, and SpotPlayer makes ONE licence that plays them all.
+	 */
+	$payload['course'] = zandi_spotplayer_course_ids( $course_id );
 
 	/*
 	 * The watermark is what deters re-uploads, so it is the mobile number —

@@ -99,6 +99,9 @@ require_once get_theme_file_path( 'inc/seo.php' );
  */
 require_once get_theme_file_path( 'inc/woocommerce.php' );
 
+// VIP: every course in one purchase, one licence. After the bridge it extends.
+require_once get_theme_file_path( 'inc/vip.php' );
+
 /*
  * The owner's students screen — wp-admin only, and that guard is the feature.
  *

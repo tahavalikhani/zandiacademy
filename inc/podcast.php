@@ -241,6 +241,15 @@ function zandi_podcast_product_for_days( $days ) {
 			);
 
 			foreach ( (array) $products as $product ) {
+				/*
+				 * The VIP is never a plan, even if somebody typed days into
+				 * its field: its 180 would take the six-month plan's button
+				 * on this page. wp-admin warns about it — inc/vip.php.
+				 */
+				if ( function_exists( 'zandi_product_is_vip' ) && zandi_product_is_vip( $product ) ) {
+					continue;
+				}
+
 				$product_days = zandi_podcast_product_days( $product );
 
 				if ( $product_days ) {
@@ -559,6 +568,15 @@ function zandi_podcast_item_days( $product_id, $quantity = 1 ) {
 		if ( '' !== $slug ) {
 			$days += zandi_course_podcast_days( $slug );
 		}
+	}
+
+	/*
+	 * A THIRD WAY: the VIP, whose six months are part of the offer — attached
+	 * to the offer like a course's gift, so quantity does not multiply them.
+	 * See inc/vip.php.
+	 */
+	if ( function_exists( 'zandi_vip_product_days' ) ) {
+		$days += zandi_vip_product_days( $product_id );
 	}
 
 	return max( 0, (int) $days );

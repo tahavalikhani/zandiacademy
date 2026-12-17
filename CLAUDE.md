@@ -117,6 +117,10 @@ inc/free-podcast.php          Who receives the gift, the owner's on/off switch,
                               the page's states and copy
 assets/css/free-podcast.css   The one page allowed a cream ground and the
                               podcast's lime; no illustration under 640px
+inc/vip.php                   VIP: one product, five courses on ONE SpotPlayer
+                              licence, 180 podcast days, 5 private sessions.
+                              Backend only — its pages wait for the owner's pick
+                              of the designs
 template-dictionary.php       /dictionary/ — واژه‌نامه, every word and conjugation
 template-parts/dictionary/    Search band, a French word, a Persian word, the
                               conjugation, not-found, the aside, the credit
@@ -1153,6 +1157,52 @@ Full detail in [`README.md`](README.md).
   **The page never mentions a phone number** — the owner's instruction; told up
   front it reads as the price. Its illustration (cover, ticket, bubbles) is
   `display: none` under 640px, also her call: it crowded a phone.
+- **VIP is one WooCommerce product that unlocks five courses on ONE SpotPlayer
+  licence** (owner, 17 December 2026): A1, A2, B1, مکالمه A1 and مکالمه A2, plus
+  180 days of podcast and five private one-hour online sessions with Shima.
+  `inc/vip.php` holds all of it. The product is linked by choosing «VIP» in the
+  same «دوره‌ی مرتبط» dropdown the courses use (`_zandi_course = vip`), and from
+  then on `zandi_student_owns_course()` answers yes for all five, so the panel,
+  the enrol controls and the students screen need no VIP branch of their own.
+  - **One licence is one product carrying every course ID.** SpotPlayer's API
+    takes `course` as a list, so the VIP product's SpotPlayer course-ID field
+    holds the five IDs comma-separated and `zandi_spotplayer_shape_payload()`
+    sends them as an array. The product editor prints the exact line to paste,
+    and a red wp-admin notice names any ID that is missing or extra. A student
+    who owned A1 before buying VIP keeps A1's own key on the A1 card
+    (`licence_from`); every other card shows the VIP key.
+  - **Never set «روز دسترسی پادکست» on the VIP product.** The 180 days come from
+    `zandi_vip_offer()`. A VIP product carrying `_zandi_podcast_days = 180` would
+    also be found by `zandi_podcast_product_for_days()` as the six-month plan
+    and take over its buy button (that function skips VIP products, and the
+    notice flags the field anyway).
+  - **The sessions are part of what VIP buys. No copy calls them «رایگان»**
+    (owner, the same day: «not free, I mean it has 5 sessions»). Nothing on the
+    site books them. The receipt says they are owed and sends the student to
+    `/contact/` to arrange the times. That is a placeholder until the owner says
+    how she wants them booked. `tests/test-vip.php` fails on «رایگان» anywhere
+    in `zandi_vip_copy()`.
+  - **The price is the product's, never the code's.** The owner gave «99,900T»;
+    it was read as ۹۹٬۹۰۰٬۰۰۰ تومان («T» as هزار تومان). That is above the
+    five courses plus six months of podcast bought separately (۴۱٬۸۹۴٬۰۰۰ in
+    December 2026), so no page may print «اگه جداگونه بخری» next to it:
+    `zandi_vip_separate_total()` exists for the day it is lower, and must be
+    compared against the price before it is shown.
+  - **مکالمه B1 is not in it** while it is «به‌زودی». When it launches, adding it
+    is one slug in `zandi_vip_offer()` plus its ID on the VIP product, which the
+    editor will then ask for.
+  - **The pages are not built yet, on purpose.** The owner asked for designs
+    first and approval before anything reaches `main`. Four directions sit on a
+    design canvas outside the repo, each in three places: a small tile under the
+    enrol button on every course page, a band at the top of `/courses/`, and a
+    short `/vip/` page. Until `/vip/` exists, the VIP's «back» address is
+    `/courses/` (`zandi_vip_back_url`). The VIP badge in `/panel/` comes after
+    that. A `/vip/` route needs all three declarations, a URL helper and a
+    title filter, like any other.
+  - **Unverified:** the SpotPlayer plugin is not in this repo, so whether its
+    course-ID field keeps a comma-separated list as typed is untested. Buy VIP
+    once on the live site, open the licence in SpotPlayer, and check that all
+    five courses appear.
 - **«اتصال به تلگرام» goes through the site, not straight to the bot.**
   `zandi_podcast_connect_link()` points at `admin-post.php`; the handler pushes to
   the bot **blocking**, mints a fresh token and redirects to t.me. Two holes it
@@ -1451,6 +1501,7 @@ Answered by the owner on 29 July 2026. Do not re-ask these.
 | Telegram | Three accounts, all in `zandi_contact()`. Support is **`https://t.me/tav_1089`** — questions, level checks, exercise corrections and interview scheduling. Shima's own is **`https://t.me/shima_zandi`**, shown in `/panel/` only. `https://t.me/zandiacademy_fr` is the public **channel**, not support (this row called it "the real support channel" until 2 September 2026, which is what sent students to a broadcast channel for help). Named only in `/contact/`, the footer and the panel — see the rule above. |
 | Instagram | `https://www.instagram.com/shima_zandi.fr` |
 | Course + podcast bundle | **Thirty days, all three main courses, decided 12 September 2026.** The conversation courses carry no gift (owner, 29 October 2026: «only for main courses»). Buying A1, A2 or B1 grants one month of پادکست Bonjour Monjour — the same length as the ماهانه plan, so the gift is worth ۵۹۰٬۰۰۰ تومان rather than being a token. It stacks onto whatever the student already had. Told on the course page under every «ثبت‌نام» button, on the WooCommerce receipt, and in the panel under the licence — as a small bonus card with «۳۰ روز رایگان» as its largest type. Two earlier versions were rejected — one too loud, one invisible — and the rule above records what each cost, so do not redesign it without reading that first. See the rule above before changing the number: it is one entry per course in `inc/courses.php` and one filter. |
+| VIP | **One product, decided 17 December 2026: A1, A2, B1, مکالمه A1, مکالمه A2 on one SpotPlayer licence, six months (180 days) of podcast and five private one-hour online sessions with Shima.** Price ۹۹٬۹۰۰٬۰۰۰ تومان, set on the product («99,900T» in her message). Yellow-gold, elegant, not loud. Placement: a small tile under the enrol button on course pages, a band at the top of `/courses/`, a short page of its own. Design not chosen yet. See the rule above. |
 | Signup gift | **Seven days of پادکست Bonjour Monjour for signing up at `/free-podcast/`, decided 27 September 2026.** Only signups from that page; nowhere else on the site. Given at signup, no daily-visit condition — a three-day check-in was considered and dropped by the owner as too much to ask. No WooCommerce product: a free product anyone could add to the cart would be unlimited free days. On/off switch under تنظیمات ← همگانی. See the rule above. |
 | Course video hosting | **Self-hosted, decided 21 August 2026.** Aparat was the plan and was dropped: ads are its business model and there is no publisher-side way to disable them, so the owner cannot buy an ad-free embed at any price (the June 2025 pre-roll removal was reported as *موقتاً* and came back). The paid Iranian platforms — ابرآروان, نگاوید, کاویمو — are all real and ad-free, but they are priced for hosting a library and these are six short marketing clips; the course library itself is already on SpotPlayer. Files go in the Media Library, never in this repo — see the rule above. Revisit if a clip ever needs DRM or the traffic outgrows the host. |
 | Persian typeface | **Peyda — licensed and committed.** The owner bought Peyda 4 (SemiPro); the theme uses the `PeydaWeb-*` Font Family web build, and the five web weights are in `assets/fonts/peyda/`. fontiran confirmed that keeping them here is acceptable **on condition the repository stays private** — a public repo would be redistributing a paid font, so if it is ever opened up the files must be removed *and purged from history*. `zandi_peyda_files()` detects them and switches `--font-persian` over; delete them and the site falls back to Vazirmatn with nothing broken. See that folder's README. (This row said "NOT committed, blocked by `.gitignore`" until 10 August 2026. Neither was true.) |

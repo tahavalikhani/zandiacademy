@@ -263,6 +263,9 @@ class Zandi_Students_Table extends WP_List_Table {
 			<label class="screen-reader-text" for="zandi_course"><?php echo esc_html( $copy['col_courses'] ); ?></label>
 			<select name="zandi_course" id="zandi_course">
 				<option value=""><?php echo esc_html( $copy['filter_all_courses'] ); ?></option>
+				<?php if ( function_exists( 'zandi_vip_slug' ) ) : ?>
+					<option value="<?php echo esc_attr( zandi_vip_slug() ); ?>" <?php selected( $course, zandi_vip_slug() ); ?>>VIP</option>
+				<?php endif; ?>
 				<?php foreach ( zandi_courses_raw() as $slug => $data ) : ?>
 					<option value="<?php echo esc_attr( $slug ); ?>" <?php selected( $course, $slug ); ?>>
 						<?php echo esc_html( isset( $data['short_name'] ) ? $data['short_name'] : $data['title'] ); ?>
@@ -400,6 +403,12 @@ class Zandi_Students_Table extends WP_List_Table {
 		$names = array();
 
 		foreach ( $slugs as $slug ) {
+			// «VIP» first: it says more about the student than the five it covers.
+			if ( function_exists( 'zandi_vip_slug' ) && zandi_vip_slug() === $slug ) {
+				array_unshift( $names, 'VIP' );
+				continue;
+			}
+
 			$course  = zandi_get_course( $slug );
 			$names[] = $course && isset( $course['short_name'] ) ? $course['short_name'] : $slug;
 		}

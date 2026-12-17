@@ -1,6 +1,6 @@
 # tests
 
-Sixteen command-line scripts that run parts of the theme without a WordPress
+Seventeen command-line scripts that run parts of the theme without a WordPress
 install, so a change can be checked before it is deployed.
 
 ```
@@ -20,6 +20,7 @@ php tests/test-free-podcast.php  # who the signup gift reaches, from every way i
 php tests/test-hero.php          # the homepage's two buttons: their words, and where each goes
 php tests/test-conjugation.php   # /conjugation/: the rebuilt tables against Wiktionary's, every verb, every view
 php tests/test-seo.php           # what the site tells search engines about the academy and Shima
+php tests/test-vip.php           # VIP: five courses, one licence, the podcast days, the sessions
 ```
 
 `test-sections.php`, `test-conversation.php` and `test-seo.php` are the three

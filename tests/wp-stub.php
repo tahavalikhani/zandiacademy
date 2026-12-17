@@ -297,7 +297,17 @@ function get_users( $args ) {
 function wp_next_scheduled( $hook, $args = array() ) { return false; }
 function wp_schedule_event( $when, $recurrence, $hook, $args = array() ) { return true; }
 function wp_remote_retrieve_response_code( $response ) { return (int) ( $response['response']['code'] ?? 0 ); }
-function wc_get_orders( $args ) { return array(); }
+/*
+ * Empty unless a test hands it orders: $GLOBALS['stub_orders'][ $customer_id ]
+ * is a list of objects shaped like WC_Order. Added for the VIP, whose whole
+ * meaning is «a paid order holds this product». Statuses are not filtered —
+ * a test lists only the orders it means to be paid.
+ */
+function wc_get_orders( $args ) {
+	$customer = isset( $args['customer_id'] ) ? (int) $args['customer_id'] : 0;
+
+	return isset( $GLOBALS['stub_orders'][ $customer ] ) ? (array) $GLOBALS['stub_orders'][ $customer ] : array();
+}
 
 /*
  * Post meta, backed by a global the tests write directly. Added for the podcast
