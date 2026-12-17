@@ -698,6 +698,23 @@ add_action( 'admin_notices', 'zandi_woo_unlinked_notice' );
  * the database changes, the pages stay exactly as WooCommerce wrote them, and
  * turning the theme off restores the block. There is no state to migrate and
  * nothing to undo.
+ *
+ * WHY IT HANDS BACK THE SHORTCODE AND NOT THE FORM
+ *
+ * Until 17 December 2026 it returned `do_shortcode()`'s output, rendered here
+ * at priority 5. That ran the whole checkout through `wpautop()` at 10, which
+ * a classic page never does: core runs shortcodes at 11, AFTER wpautop, and
+ * `do_blocks()` at 9 only switches wpautop off when the content it is handed
+ * still holds blocks — and by then it held the checkout. wpautop wrapped every
+ * bit of inline output between WooCommerce's blocks in `<p>` and turned line
+ * breaks into `<br>`: WooCommerce's own order-attribution stamp, the place-order
+ * button, the nonce inputs, and whatever Digits and the other plugins print on
+ * the checkout hooks. On a phone that was bands of empty space between the
+ * billing card, the notes heading and the order summary (the owner's
+ * screenshots, 17 December 2026). Returning the tag puts the page back on core's
+ * own order: wpautop wraps `[woocommerce_checkout]` in a paragraph,
+ * `shortcode_unautop()` takes it off again, and the form is rendered at 11,
+ * exactly as on a page that held the shortcode all along.
  * ---------------------------------------------------------------------- */
 
 /**
@@ -718,11 +735,11 @@ function zandi_woo_classic_content( $content ) {
 	 * output — order-received is where a student lands back from the gateway.
 	 */
 	if ( is_checkout() && ! is_wc_endpoint_url() && has_block( 'woocommerce/checkout' ) ) {
-		return do_shortcode( '[woocommerce_checkout]' );
+		return '[woocommerce_checkout]';
 	}
 
 	if ( is_cart() && has_block( 'woocommerce/cart' ) ) {
-		return do_shortcode( '[woocommerce_cart]' );
+		return '[woocommerce_cart]';
 	}
 
 	return $content;
@@ -1816,7 +1833,8 @@ function zandi_woo_checkout_fields( $fields ) {
 	 * «توضیحات سفارش» is a free-text box for delivery instructions. There is
 	 * no delivery, and it was rendering as a second column beside four fields,
 	 * which is most of why checkout looked lopsided. Support happens in
-	 * Telegram, which the page already says.
+	 * Telegram, which the page already says. Removing the field is not enough
+	 * on its own: see zandi_woo_no_order_notes().
 	 */
 	unset( $fields['order']['order_comments'] );
 
@@ -1829,12 +1847,35 @@ function zandi_woo_checkout_fields( $fields ) {
 	if ( isset( $fields['billing']['billing_email'] ) ) {
 		$fields['billing']['billing_email']['required'] = false;
 		$fields['billing']['billing_email']['priority'] = 40;
-		$fields['billing']['billing_email']['label']    = 'ایمیل (اختیاری)';
+		/*
+		 * Just «ایمیل»: WooCommerce adds «(اختیاری)» itself to a field that is
+		 * not required, and with it written here too the label read «ایمیل
+		 * (اختیاری) (اختیاری)».
+		 */
+		$fields['billing']['billing_email']['label']    = 'ایمیل';
 	}
 
 	return zandi_woo_prefill_checkout( $fields );
 }
 add_filter( 'woocommerce_checkout_fields', 'zandi_woo_checkout_fields', 20 );
+
+/**
+ * Switches WooCommerce's order-notes block off, heading and frame included.
+ *
+ * zandi_woo_checkout_fields() removes the notes field, but the template that
+ * prints it decides separately whether to print its «توضیحات تکمیلی» heading
+ * and its wrapper. Up to WooCommerce 11.1 it asked this filter, not whether
+ * any field was left, so with the field gone the page still showed the heading
+ * over an empty card (the owner's screenshot, 17 December 2026). From 11.2 the
+ * template prints nothing once the field is gone; this covers the older ones,
+ * and shop.css hides the block if anything still prints it with no field in it.
+ *
+ * @return bool
+ */
+function zandi_woo_no_order_notes() {
+	return false;
+}
+add_filter( 'woocommerce_enable_order_notes_field', 'zandi_woo_no_order_notes', 20 );
 
 /**
  * Fills the remaining fields in from the signed-in student's account.

@@ -680,8 +680,14 @@ needed here.
   **ignore `woocommerce_checkout_fields` and every classic hook**. Field
   changes silently did nothing. The fix: swap the block for the classic
   shortcode **at render time** (a `the_content` filter), not by rewriting the
-  page in the database, which is guard logic that failed silently. Then dequeue
-  the ~200 KB of block-checkout JS nobody uses.
+  page in the database, which is guard logic that failed silently. **Return the
+  shortcode tag from that filter, not `do_shortcode()`'s output.** Rendered
+  early, the whole checkout went through `wpautop()`, which core never runs on
+  shortcode output. `do_blocks()` only switches wpautop off when the content
+  still holds blocks, and by then it held the form. Every hidden input, button
+  and plugin snippet between WooCommerce's blocks got its own `<p>` or `<br>`.
+  On a phone that was wide empty bands across the checkout, and nothing in the
+  PHP looked wrong. Then dequeue the ~200 KB of block-checkout JS nobody uses.
 - **One account system, not two.** WooCommerce ships its own `/my-account/`.
   Two login pages on one site is how a customer ends up with two accounts and
   the order under the wrong one. Redirect WooCommerce's account pages to your
@@ -690,7 +696,8 @@ needed here.
   `lost-password`. Redirecting either of the first two strands a customer
   mid-payment.
 - **Strip "shop furniture" for non-physical products**: reviews (off in two
-  places, the tab *and* `comments_open`), shipping, coupons, weights and
+  places, the tab *and* `comments_open`), shipping, coupons (until the client
+  hands out codes; the reference project turned them back on), weights and
   dimensions, related products, sorting, result counts, the "Sale!" flash, and
   gallery zoom (~40 KB of JS for a thumbnail).
 - **Dequeue WooCommerce CSS/JS on pages that aren't shop pages.** It loads on

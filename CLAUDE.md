@@ -1032,6 +1032,26 @@ Full detail in [`README.md`](README.md).
   `tests/test-conversation.php` replays it. Nothing purges LiteSpeed when a
   product is saved, so a corrected price needs «پاکسازی همه» to reach a cached
   course page.
+- **Checkout and cart reach core as the SHORTCODE, never as rendered HTML.**
+  WooCommerce makes both pages hold a block, and `zandi_woo_classic_content()`
+  swaps it on `the_content` at priority 5, before `do_blocks()` at 9. It returns
+  `[woocommerce_checkout]` / `[woocommerce_cart]` and core renders that at 11.
+  Until 17 December 2026 it returned `do_shortcode()`'s output instead. Then
+  `do_blocks()` found no blocks, left wpautop on, and wpautop (10) wrapped
+  everything printed between WooCommerce's blocks in `<p>` and `<br>`: the
+  order-attribution stamp, the nonce inputs, the place-order button, each
+  payment method's label (split from its radio by a blank line in the
+  template), and whatever Digits and the other plugins print on the checkout
+  hooks. On the owner's phone that was wide empty bands between the billing
+  card and the summary. Fixed the same day: the «توضیحات تکمیلی» heading over
+  an empty card (`zandi_woo_no_order_notes()`; WooCommerce up to 11.1 asks
+  that filter, not whether a field is left), «ایمیل (اختیاری) (اختیاری)» (the
+  label is «ایمیل»; WooCommerce adds the rest), and the summary table drawn as
+  a spreadsheet in two-thirds of its card. `.entry__content`'s table borders
+  reached it, and `display: block` on a table shrinks its rows to their
+  contents. `tests/test-checkout.php`. **Digits' «+98» above the mobile field
+  was left alone**: its markup is not in this repo, and the theme sets no
+  layout on a plugin's elements without seeing them.
 - **Discount codes are WooCommerce's coupons; the theme adds three things and
   re-implements none** (owner, 17 December 2026: a field to type a code, an
   FAQ question, and «full access» in wp-admin). `inc/coupons.php`.

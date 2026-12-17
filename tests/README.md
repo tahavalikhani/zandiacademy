@@ -1,6 +1,6 @@
 # tests
 
-Seventeen command-line scripts that run parts of the theme without a WordPress
+Twenty command-line scripts that run parts of the theme without a WordPress
 install, so a change can be checked before it is deployed.
 
 ```
@@ -23,10 +23,11 @@ php tests/test-seo.php           # what the site tells search engines about the 
 php tests/test-vip.php           # VIP: five courses, one licence, the podcast days, the sessions, its pages and panel
 php tests/test-prices.php        # «قیمت جدید به‌زودی»: the crossed coming price, from a WooCommerce sale, with no date
 php tests/test-coupons.php       # کد تخفیف: the checkout field without JS, the start date, the phone list, the FAQ
+php tests/test-checkout.php      # checkout's shape: the shortcode kept away from wpautop, one card of fields, a full-width summary
 ```
 
 `test-sections.php`, `test-conversation.php`, `test-seo.php`, `test-vip.php`,
-`test-prices.php` and `test-coupons.php` are the ones
+`test-prices.php`, `test-coupons.php` and `test-checkout.php` are the ones
 that load `functions.php` rather than only files from `inc/` — the section registry, the
 rewrite rules and the no-WooCommerce enrol handler live there. Four helpers are
 declared in both the stub and `functions.php`, so those files evaluate a copy
