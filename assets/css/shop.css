@@ -141,6 +141,31 @@
 	color: var(--navy-700);
 }
 
+/* A course whose price is about to rise — zandi_woo_course_sale_price_html(). */
+.course-card__price .c-price-next {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: baseline;
+	gap: 0.25rem 0.5rem;
+	margin-block-start: 0.25rem;
+	font-size: 0.8rem;
+	font-weight: 400;
+	color: var(--navy-500);
+}
+
+.course-card__price .c-price-next__value {
+	white-space: nowrap;
+}
+
+.course-card__price .c-price-next__amount {
+	display: inline-block;
+	padding-inline: 0.2em;
+	font-size: 0.95rem;
+	font-weight: 600;
+	color: var(--navy-600);
+	background: var(--cross);
+}
+
 .course-card__price del {
 	margin-inline-end: 0.5rem;
 	font-size: 0.875rem;

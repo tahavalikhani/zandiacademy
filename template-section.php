@@ -47,6 +47,15 @@ get_header();
 
 	<?php
 	/*
+	 * The VIP pass, at the top of /courses/ (owner, 17 December 2026). It
+	 * prints nothing while the VIP cannot be bought or this visitor has it,
+	 * and vip.css is loaded on the same condition — zandi_vip_assets().
+	 */
+	if ( 'courses' === $zandi_section['slug'] && function_exists( 'zandi_vip_pass' ) ) {
+		zandi_vip_pass();
+	}
+
+	/*
 	 * Each partial carries its own <section> heading. On a standalone page the
 	 * <h1> above already says the same thing, so the first partial repeating it
 	 * reads as a stutter — `suppress_heading` skips it. Later partials keep

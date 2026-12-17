@@ -105,11 +105,18 @@ $course = $args['course'];
 					 * Toman price from its product and no euro figure at all.
 					 */
 					if ( 'soon' !== $zandi_enrol && zandi_course_has_price( $course ) ) :
+						/*
+						 * While the price is about to rise, today's figure is
+						 * set heavier and the coming one sits under it, crossed
+						 * and labelled — zandi_course_next_price() says why.
+						 */
+						$zandi_next = zandi_course_next_price( $course );
 						?>
-						<p class="c-price">
+						<p class="c-price<?php echo $zandi_next ? ' c-price--now' : ''; ?>">
 							<?php echo esc_html( zandi_price_toman( $course['price_toman'] ) ); ?>
 							<span class="c-price__unit">تومان</span>
 						</p>
+						<?php echo zandi_price_next_markup( $zandi_next ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Escaped in zandi_price_next_markup(). ?>
 						<?php if ( zandi_course_has_price( $course, 'euro' ) ) : ?>
 							<p class="c-price__alt">
 								یا <span dir="ltr" class="latin"><?php echo esc_html( zandi_fa_digits( $course['price_euro'] ) ); ?>&nbsp;€</span>
@@ -139,8 +146,20 @@ $course = $args['course'];
 							'label' => 'ثبت‌نام در دوره',
 							'block' => true,
 							'id'    => '' === $zandi_notice ? 'enrol' : '',
+							'perk'  => false,
 						)
 					);
+
+					/*
+					 * The VIP, under the first button only — and in place of
+					 * the podcast gift, which moved to the lower buttons
+					 * (owner, 17 December 2026). Prints nothing unless the VIP
+					 * holds this course, can be bought, and this visitor does
+					 * not have it. inc/vip.php.
+					 */
+					if ( function_exists( 'zandi_vip_tile' ) ) {
+						zandi_vip_tile( $course );
+					}
 					?>
 
 					<?php

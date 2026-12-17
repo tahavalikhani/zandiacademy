@@ -1,0 +1,852 @@
+/**
+ * VIP — /vip/, and the pass at the top of /courses/.
+ *
+ * The owner's choices of 17 December 2026: navy with gold for the hero and the
+ * price card, white for everything she has to read, an ivory ticket on
+ * /courses/. The tile under a course page's button is in courses.css, and the
+ * VIP panel in panel.css — each with the page it sits on.
+ *
+ * GOLD HAS TWO VALUES AND THEY ARE NOT INTERCHANGEABLE. #E8C766 is for navy
+ * grounds (9.3:1 on #1B365D); on white it is 1.6:1 and unreadable. On white and
+ * ivory the gold is ink, #6E4F08 (7.6:1). Red stays the logo's dot.
+ *
+ * No `.reveal` on this page — see template-vip.php.
+ *
+ * @package Zandi
+ */
+
+/*
+ * Playfair Display for the «VIP» wordmark, the same file and range courses.css
+ * declares. Declared again because this page does not load courses.css; the
+ * browser fetches the file once for both.
+ */
+@font-face {
+	font-family: 'Playfair Display';
+	src: url('../fonts/PlayfairDisplay-Variable.woff2') format('woff2-variations');
+	font-weight: 400 700;
+	font-style: normal;
+	font-display: swap;
+	unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6,
+		U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191,
+		U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+.vip-page,
+.vip-pass-band {
+	--vip-gold: #e8c766;
+	--vip-gold-line: #8c7a3e;
+	--vip-gold-soft: rgba(232, 199, 102, 0.35);
+	--vip-ink: #6e4f08;
+	--vip-hair: #e2cd8e;
+	--vip-ivory: #fff9e8;
+	--vip-on-navy: var(--navy-200);
+	--vip-serif: 'Playfair Display', 'Iowan Old Style', Georgia, serif;
+}
+
+/* ==========================================================================
+   The page
+   ========================================================================== */
+
+.vip-rosette {
+	position: absolute;
+	pointer-events: none;
+	color: var(--vip-gold);
+}
+
+/* The hero ------------------------------------------------------------------ */
+
+.vip-hero {
+	position: relative;
+	overflow: hidden;
+	padding-block: calc(var(--header-height) + 1.75rem) 2.5rem;
+	background: var(--navy-700);
+	color: #fff;
+}
+
+.vip-hero__rosette {
+	inset-block-start: -11rem;
+	inset-inline-end: -11rem;
+	width: 24rem;
+	height: 24rem;
+	opacity: 0.16;
+}
+
+.vip-hero__inner {
+	position: relative;
+	display: flex;
+	flex-direction: column;
+	gap: 1.1rem;
+	/* The same width as the sections below, so the hero's start edge lines up
+	   with theirs; its own lines are capped narrower, one rule down. */
+	max-width: 52rem;
+}
+
+.vip-hero__inner > * {
+	max-width: 46rem;
+}
+
+/* The breadcrumb is navy-on-white everywhere else; here it sits on navy. */
+.vip-hero .breadcrumb {
+	margin-block-end: 0;
+	opacity: 1;
+}
+
+.vip-hero .breadcrumb__link {
+	color: var(--vip-on-navy);
+}
+
+.vip-hero .breadcrumb__link:hover {
+	color: #fff;
+}
+
+.vip-hero .breadcrumb__current {
+	color: #fff;
+}
+
+.vip-hero .breadcrumb__sep {
+	color: var(--navy-400);
+}
+
+.vip-mark {
+	display: flex;
+	align-items: center;
+	gap: 0.6rem;
+	margin: 0.5rem 0 0;
+	color: var(--vip-gold);
+}
+
+.vip-mark__star {
+	width: 0.95rem;
+	height: 0.95rem;
+	flex: none;
+}
+
+.vip-mark__word {
+	font-family: var(--vip-serif);
+	font-weight: 700;
+	font-size: clamp(2.6rem, 2.2rem + 2vw, 3.4rem);
+	line-height: 1;
+	letter-spacing: 0.06em;
+}
+
+.vip-hero__title {
+	margin: 0;
+	font-size: clamp(1.5rem, 1.2rem + 1.4vw, 2.1rem);
+	line-height: 1.5;
+	font-weight: 700;
+	color: #fff;
+	text-wrap: balance;
+}
+
+.vip-hero__lead {
+	margin: 0;
+	font-size: 0.95rem;
+	line-height: 1.95;
+	color: var(--vip-on-navy);
+	max-width: 40rem;
+}
+
+.vip-stats {
+	display: grid;
+	grid-auto-columns: minmax(0, 1fr);
+	grid-auto-flow: column;
+	margin: 0.25rem 0 0;
+	padding: 0;
+	list-style: none;
+	border: 1px solid rgba(232, 199, 102, 0.45);
+	border-radius: var(--radius-soft);
+	background: rgba(16, 31, 54, 0.35);
+}
+
+/* Centred, so .vip-stats is in style.css's restore list. */
+.vip-stats__item {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	gap: 0.1rem;
+	padding: 0.75rem 0.15rem;
+	text-align: center;
+}
+
+.vip-stats__item + .vip-stats__item {
+	border-inline-start: 1px solid rgba(232, 199, 102, 0.3);
+}
+
+.vip-stats__value {
+	font-size: 1.6rem;
+	line-height: 1.2;
+	font-weight: 700;
+	color: var(--vip-gold);
+}
+
+.vip-stats__label {
+	font-size: 0.72rem;
+	line-height: 1.5;
+	color: var(--vip-on-navy);
+}
+
+.vip-hero__buy {
+	display: flex;
+	flex-direction: column;
+	gap: 0.85rem;
+	margin-block-start: 0.35rem;
+	max-width: 28rem;
+}
+
+.vip-hero__price {
+	display: flex;
+	align-items: baseline;
+	justify-content: space-between;
+	gap: 0.75rem;
+	margin: 0;
+}
+
+.vip-hero__price-label {
+	font-size: 0.82rem;
+	color: var(--vip-on-navy);
+}
+
+.vip-hero__price-value {
+	font-size: 1.5rem;
+	font-weight: 700;
+	white-space: nowrap;
+}
+
+.vip-hero__unit,
+.vip-buy__unit {
+	font-size: 0.875rem;
+	font-weight: 600;
+	color: var(--vip-on-navy);
+}
+
+.vip-hero__owned {
+	margin: 0;
+	font-size: 0.9rem;
+	line-height: 1.85;
+	color: var(--vip-on-navy);
+}
+
+.vip-note {
+	margin: 0;
+	padding: 0.75rem 0.9rem;
+	border-radius: var(--radius-soft);
+	background: rgba(255, 255, 255, 0.08);
+	border: 1px solid var(--vip-gold-soft);
+	font-size: 0.82rem;
+	line-height: 1.9;
+	color: #fff;
+}
+
+/* The button: gold on navy, the one filled gold thing on the page. */
+.vip-form {
+	margin: 0;
+}
+
+.vip-btn {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	min-height: 3.1rem;
+	padding: 0 1.75rem;
+	border: 0;
+	border-radius: var(--radius-pill);
+	background: var(--vip-gold);
+	color: var(--navy-700);
+	font: inherit;
+	font-size: 0.95rem;
+	font-weight: 700;
+	text-decoration: none;
+	cursor: pointer;
+	transition: background-color 0.2s var(--ease-premium);
+}
+
+.vip-btn:hover {
+	background: #f0d684;
+	color: var(--navy-800);
+}
+
+.vip-btn:focus-visible {
+	outline: 2px solid #fff;
+	outline-offset: 3px;
+}
+
+.vip-btn--block {
+	width: 100%;
+}
+
+/* The sections ---------------------------------------------------------------- */
+
+.vip-section {
+	padding-block: 2.75rem 0.5rem;
+}
+
+.vip-section__inner {
+	max-width: 52rem;
+}
+
+.vip-heading {
+	display: flex;
+	flex-direction: column;
+	gap: 0.5rem;
+	margin-block-end: 1.5rem;
+}
+
+.vip-eyebrow {
+	display: flex;
+	align-items: center;
+	gap: 0.6rem;
+	margin: 0;
+	font-size: 0.78rem;
+	font-weight: 700;
+	letter-spacing: 0.02em;
+	color: var(--vip-ink);
+}
+
+.vip-eyebrow::before {
+	content: '';
+	width: 1.4rem;
+	height: 1px;
+	background: currentColor;
+}
+
+.vip-heading__title {
+	margin: 0;
+	font-size: clamp(1.25rem, 1.1rem + 0.7vw, 1.55rem);
+	line-height: 1.6;
+	font-weight: 700;
+	color: var(--navy-700);
+}
+
+/* «VIP یعنی چی؟» */
+.vip-explain {
+	display: grid;
+	gap: 1.4rem;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+@media (min-width: 56rem) {
+	.vip-explain {
+		grid-template-columns: repeat(3, minmax(0, 1fr));
+		gap: 2rem;
+	}
+
+	/* Three columns are too narrow to share with the icon: it goes on top. */
+	.vip-explain__item {
+		flex-direction: column;
+		gap: 0.75rem;
+	}
+}
+
+.vip-explain__item {
+	display: flex;
+	align-items: flex-start;
+	gap: 0.9rem;
+}
+
+.vip-explain__icon {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	flex: none;
+	width: 2.9rem;
+	height: 2.9rem;
+	border-radius: 50%;
+	background: var(--vip-ivory);
+	border: 1px solid var(--vip-hair);
+	color: var(--vip-ink);
+}
+
+.vip-explain__icon svg {
+	width: 1.25rem;
+	height: 1.25rem;
+}
+
+.vip-explain__text {
+	display: flex;
+	flex-direction: column;
+	gap: 0.25rem;
+	min-width: 0;
+}
+
+.vip-explain__title {
+	margin: 0;
+	font-size: 1rem;
+	line-height: 1.6;
+	font-weight: 700;
+	color: var(--navy-700);
+}
+
+.vip-explain__body {
+	margin: 0;
+	font-size: 0.875rem;
+	line-height: 1.9;
+	color: var(--navy-500);
+}
+
+/* The courses — quiet: hairline cards, a link rather than a button. */
+.vip-family + .vip-family {
+	margin-block-start: 1.75rem;
+}
+
+.vip-family__head {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: baseline;
+	justify-content: space-between;
+	gap: 0.25rem 0.75rem;
+	margin-block-end: 0.75rem;
+}
+
+.vip-family__title {
+	margin: 0;
+	font-size: 0.95rem;
+	font-weight: 700;
+	color: var(--navy-700);
+}
+
+.vip-family__note {
+	margin: 0;
+	font-size: 0.75rem;
+	font-weight: 600;
+	color: var(--navy-500);
+}
+
+.vip-family--main .vip-family__note {
+	color: var(--vip-ink);
+}
+
+.vip-courses {
+	display: grid;
+	gap: 0.65rem;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+@media (min-width: 48rem) {
+	.vip-courses {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+	}
+
+	.vip-family--main .vip-courses {
+		grid-template-columns: repeat(3, minmax(0, 1fr));
+	}
+}
+
+.vip-course {
+	display: flex;
+	gap: 0.85rem;
+	min-width: 0;
+	padding: 1rem;
+	border-radius: var(--radius-soft);
+	background: #fff;
+	border: 1px solid var(--navy-100);
+	box-shadow: 0 1px 2px rgba(16, 31, 54, 0.03);
+}
+
+.vip-course__code {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	flex: none;
+	width: 2.75rem;
+	height: 2.75rem;
+	border-radius: 12px;
+	border: 1.5px solid var(--navy-700);
+	background: var(--navy-700);
+	color: var(--vip-gold);
+	font-size: 0.875rem;
+	font-weight: 700;
+}
+
+/* A conversation course's code is outlined: the same level, the other family. */
+.vip-family--conversation .vip-course__code {
+	background: #fff;
+	color: var(--navy-700);
+}
+
+.vip-course__text {
+	display: flex;
+	flex-direction: column;
+	gap: 0.25rem;
+	min-width: 0;
+}
+
+.vip-course__name {
+	margin: 0;
+	font-size: 0.97rem;
+	line-height: 1.6;
+	font-weight: 700;
+	color: var(--navy-700);
+}
+
+.vip-course__line {
+	margin: 0;
+	font-size: 0.85rem;
+	line-height: 1.8;
+	color: var(--navy-700);
+}
+
+.vip-course__meta {
+	margin: 0;
+	font-size: 0.78rem;
+	line-height: 1.7;
+	color: var(--navy-500);
+}
+
+.vip-course__more,
+.vip-all__link {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.2rem;
+	align-self: flex-start;
+	min-height: 2.25rem;
+	font-size: 0.82rem;
+	font-weight: 700;
+	color: var(--navy-700);
+	text-decoration: none;
+	border-block-end: 1px solid var(--vip-hair);
+}
+
+.vip-course__more:hover,
+.vip-all__link:hover {
+	border-block-end-color: var(--vip-ink);
+}
+
+.vip-course__chev,
+.vip-all__chev {
+	display: inline-block;
+	flex: none;
+	width: 1rem;
+	height: 1rem;
+}
+
+/* The price card ---------------------------------------------------------------- */
+
+.vip-buy {
+	position: relative;
+	overflow: hidden;
+	display: flex;
+	flex-direction: column;
+	gap: 0.9rem;
+	max-width: 32rem;
+	margin-inline: auto;
+	padding: 1.5rem 1.25rem;
+	border-radius: var(--radius-card);
+	background: var(--navy-700);
+	border: 1px solid var(--vip-gold-line);
+	color: #fff;
+}
+
+.vip-buy > :not(.vip-rosette) {
+	position: relative;
+}
+
+.vip-buy__rosette {
+	inset-block-end: -10rem;
+	inset-inline-start: -10rem;
+	width: 20rem;
+	height: 20rem;
+	opacity: 0.12;
+}
+
+.vip-buy__eyebrow {
+	display: flex;
+	align-items: center;
+	gap: 0.5rem;
+	margin: 0;
+	font-size: 0.82rem;
+	font-weight: 700;
+	color: var(--vip-gold);
+}
+
+.vip-buy__star {
+	width: 0.875rem;
+	height: 0.875rem;
+	flex: none;
+}
+
+.vip-buy__price {
+	margin: 0;
+	font-size: 1.85rem;
+	line-height: 1.3;
+	font-weight: 700;
+	white-space: nowrap;
+}
+
+.vip-buy__list {
+	display: flex;
+	flex-direction: column;
+	gap: 0.4rem;
+	margin: 0;
+	padding: 0.9rem 0;
+	list-style: none;
+	border-block: 1px solid rgba(232, 199, 102, 0.3);
+}
+
+.vip-buy__list li {
+	display: flex;
+	align-items: flex-start;
+	gap: 0.6rem;
+	font-size: 0.875rem;
+	line-height: 1.8;
+}
+
+.vip-buy__tick {
+	flex: none;
+	width: 1rem;
+	height: 1rem;
+	margin-block-start: 0.3rem;
+	color: var(--vip-gold);
+}
+
+.vip-buy__pay {
+	margin: 0;
+	font-size: 0.78rem;
+	line-height: 1.8;
+	color: var(--vip-on-navy);
+}
+
+/* After buying ----------------------------------------------------------------- */
+
+.vip-steps {
+	display: flex;
+	flex-direction: column;
+	gap: 0.9rem;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+	counter-reset: vip-step;
+}
+
+.vip-steps__item {
+	position: relative;
+	padding-inline-start: 2.75rem;
+	min-height: 1.9rem;
+	font-size: 0.92rem;
+	line-height: 1.85;
+	color: var(--navy-700);
+	counter-increment: vip-step;
+}
+
+/*
+ * The number is a counter the browser draws, so it is told to draw it in
+ * Persian — zandi_fa_digits() cannot reach it.
+ */
+.vip-steps__item::before {
+	content: counter(vip-step, persian);
+	position: absolute;
+	inset-inline-start: 0;
+	inset-block-start: 0;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	width: 1.9rem;
+	height: 1.9rem;
+	border-radius: 50%;
+	background: var(--navy-700);
+	color: var(--vip-gold);
+	font-size: 0.84rem;
+	font-weight: 700;
+}
+
+.vip-steps__item a {
+	font-weight: 700;
+	color: var(--navy-700);
+}
+
+/* Questions -------------------------------------------------------------------- */
+
+.vip-faq__item {
+	padding-block: 1rem;
+	border-block-end: 1px solid var(--navy-100);
+}
+
+.vip-faq__item:first-child {
+	padding-block-start: 0;
+}
+
+.vip-faq__q {
+	margin: 0 0 0.35rem;
+	font-size: 0.95rem;
+	line-height: 1.7;
+	font-weight: 700;
+	color: var(--navy-700);
+}
+
+.vip-faq__a {
+	margin: 0;
+	font-size: 0.875rem;
+	line-height: 1.9;
+	color: var(--navy-500);
+}
+
+/* Centred, so .vip-all is in style.css's restore list. */
+.vip-all {
+	margin: 0;
+	padding-block: 1.5rem 3rem;
+	text-align: center;
+}
+
+.vip-all__link {
+	align-self: auto;
+	font-size: 0.875rem;
+	min-height: 2.75rem;
+}
+
+/* ==========================================================================
+   The pass at the top of /courses/
+   ========================================================================== */
+
+.vip-pass-band {
+	padding-block: 2rem 0;
+}
+
+.vip-pass-band .container {
+	display: flex;
+	flex-direction: column;
+	gap: 0.85rem;
+}
+
+.vip-pass {
+	--notch: 1.15rem;
+
+	position: relative;
+	display: flex;
+	align-items: stretch;
+	max-width: 44rem;
+	min-height: 9.4rem;
+	border-radius: 14px;
+	background: var(--vip-ivory);
+	border: 1px solid #d9b653;
+	color: var(--navy-700);
+	text-decoration: none;
+	transition: border-color 0.2s var(--ease-premium), box-shadow 0.2s var(--ease-premium);
+}
+
+.vip-pass:hover {
+	border-color: #c49a2e;
+	box-shadow: 0 14px 32px -24px rgba(110, 79, 8, 0.45);
+}
+
+.vip-pass:focus-visible {
+	outline: 2px solid var(--navy-700);
+	outline-offset: 3px;
+}
+
+.vip-pass__stub {
+	position: relative;
+	overflow: hidden;
+	flex: none;
+	width: 6rem;
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	justify-content: center;
+	gap: 0.15rem;
+	border-start-start-radius: 13px;
+	border-end-start-radius: 13px;
+	border-inline-end: 1.5px dashed #cfa437;
+	color: #e3c779;
+}
+
+/* The punched notches either end of the tear line. */
+.vip-pass::before,
+.vip-pass::after {
+	content: '';
+	position: absolute;
+	inset-inline-start: calc(6rem - var(--notch) / 2);
+	width: var(--notch);
+	height: var(--notch);
+	border-radius: 50%;
+	background: #fff;
+	border: 1px solid #d9b653;
+}
+
+.vip-pass::before {
+	inset-block-start: calc(var(--notch) / -2);
+	clip-path: inset(50% 0 0 0);
+}
+
+.vip-pass::after {
+	inset-block-end: calc(var(--notch) / -2);
+	clip-path: inset(0 0 50% 0);
+}
+
+.vip-pass__lines {
+	position: absolute;
+	inset: 0;
+	width: 100%;
+	height: 100%;
+}
+
+.vip-pass__mark,
+.vip-pass__word {
+	position: relative;
+	background: var(--vip-ivory);
+	color: var(--vip-ink);
+}
+
+.vip-pass__mark {
+	padding: 0.1rem 0.4rem;
+	border-radius: 6px;
+	font-family: var(--vip-serif);
+	font-weight: 700;
+	font-size: 1.6rem;
+	line-height: 1.2;
+	letter-spacing: 0.08em;
+}
+
+.vip-pass__word {
+	padding: 0 0.25rem;
+	font-size: 0.7rem;
+	font-weight: 700;
+	letter-spacing: 0.2em;
+}
+
+.vip-pass__body {
+	flex: 1;
+	min-width: 0;
+	display: flex;
+	flex-direction: column;
+	justify-content: center;
+	gap: 0.35rem;
+	padding: 1rem 1.1rem;
+	text-align: start;
+}
+
+.vip-pass__title {
+	font-size: 1rem;
+	line-height: 1.6;
+	font-weight: 700;
+}
+
+.vip-pass__note {
+	font-size: 0.82rem;
+	line-height: 1.75;
+	color: #4a4026;
+}
+
+.vip-pass__more {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.2rem;
+	font-size: 0.82rem;
+	font-weight: 700;
+}
+
+.vip-pass__chev {
+	display: inline-block;
+	flex: none;
+	width: 1rem;
+	height: 1rem;
+}
+
+.vip-pass-band__list {
+	margin: 0;
+	font-size: 0.82rem;
+	line-height: 1.8;
+	color: var(--navy-500);
+}

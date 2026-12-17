@@ -118,9 +118,13 @@ inc/free-podcast.php          Who receives the gift, the owner's on/off switch,
 assets/css/free-podcast.css   The one page allowed a cream ground and the
                               podcast's lime; no illustration under 640px
 inc/vip.php                   VIP: one product, five courses on ONE SpotPlayer
-                              licence, 180 podcast days, 5 private sessions.
-                              Backend only — its pages wait for the owner's pick
-                              of the designs
+                              licence, 180 podcast days, 5 private sessions —
+                              and the copy, tile, ticket and route helpers
+template-vip.php              /vip/ — what VIP holds, short; links to each course
+template-parts/vip/           Hero, «VIP یعنی چی؟», the courses, the price, the
+                              steps, the questions
+assets/css/vip.css            /vip/ and the /courses/ ticket. Gold on navy and
+                              ivory; the course-page tile is in courses.css
 template-dictionary.php       /dictionary/ — واژه‌نامه, every word and conjugation
 template-parts/dictionary/    Search band, a French word, a Persian word, the
                               conjugation, not-found, the aside, the credit
@@ -1026,6 +1030,23 @@ Full detail in [`README.md`](README.md).
   `tests/test-conversation.php` replays it. Nothing purges LiteSpeed when a
   product is saved, so a corrected price needs «پاکسازی همه» to reach a cached
   course page.
+- **«قیمت جدید به‌زودی» is WooCommerce's own sale, read backwards.** On the
+  product, «قیمت عادی» holds the NEW price and «قیمت فروش ویژه» today's;
+  `zandi_course_price_next()` reads the regular price only while
+  `is_on_sale()`, and `zandi_course_next_price()` shows it only when it is
+  higher than today's. So the price rise is one edit — delete the sale price,
+  or schedule its end — and the cross disappears, the page and the checkout
+  charge the new price, and nothing in the repo changes. With no sale set,
+  nothing is crossed. The label says the crossed number is the COMING price:
+  never write it as a «was» price, because nobody has ever paid it. **No date
+  and no countdown** (owner, 17 December 2026). The cross is a diagonal
+  gradient (`--cross` in `style.css`) on a span, not `<del>`: a straight
+  strike runs through the middle of Persian digits, where ۰ is a dot, and the
+  number became a bar — the owner circled it «more readable». Today's price is
+  Peyda Black (900), added to `zandi_peyda_weights()` for this.
+  WooCommerce's «حراج!» badge was already off (`zandi_woo_no_sale_flash()`).
+  `tests/test-prices.php` holds it, including that the copy carries no digit
+  or month name.
 - **Conversation courses are the same template with different parts.**
   `zandi_course_sections( $course )` decides what sits between the intro video
   and the support callout; a conversation course has no syllabus and carries
@@ -1191,14 +1212,34 @@ Full detail in [`README.md`](README.md).
   - **مکالمه B1 is not in it** while it is «به‌زودی». When it launches, adding it
     is one slug in `zandi_vip_offer()` plus its ID on the VIP product, which the
     editor will then ask for.
-  - **The pages are not built yet, on purpose.** The owner asked for designs
-    first and approval before anything reaches `main`. Four directions sit on a
-    design canvas outside the repo, each in three places: a small tile under the
-    enrol button on every course page, a band at the top of `/courses/`, and a
-    short `/vip/` page. Until `/vip/` exists, the VIP's «back» address is
-    `/courses/` (`zandi_vip_back_url`). The VIP badge in `/panel/` comes after
-    that. A `/vip/` route needs all three declarations, a URL helper and a
-    title filter, like any other.
+  - **The pages are the owner's picks of 17 December 2026**, from four
+    directions shown on a design canvas outside the repo. Every one of them
+    shows only while the VIP is on sale (`zandi_vip_offer_visible()`): with no
+    product linked the site looks exactly as it did before.
+    - **Course pages:** a navy tile with a gold «VIP» stub, `zandi_vip_tile()`,
+      under the FIRST enrol button only (the hero card). It links to `/vip/`
+      and is the reason the podcast bonus card is no longer under that button
+      — see the perk rule below. Not on a conversation course's or a VIP
+      student's page.
+    - **`/courses/`:** the ivory «VIP PASS» ticket, `zandi_vip_pass()`, above
+      the course grid.
+    - **`/vip/`:** short, on purpose — the owner: «it shouldn't be like the
+      courses, too long». Four numbers, the price and the button at the top;
+      then three explainers, the five courses in two quiet groups with a
+      «جزئیات دوره» link each (never a second buy button), the price card, four
+      steps, four questions. The FAQ answer that the main courses keep their
+      24-hour support and interview for a VIP student was flagged to her and
+      approved. **`noindex` and out of the sitemap until the product is on
+      sale** (`zandi_vip_noindex()`), and `zandi_vip_back_url` now points here.
+    - **`/panel/`, option «B»**: quiet, white with gold hairlines — a «عضو VIP»
+      badge, the VIP key printed ONCE in its own card (`vip-key.php`), the five
+      courses as small tiles without a key each, and a «جلسه‌های خصوصی» card
+      (`vip-sessions.php`) that also gets a tab. `zandi_vip_licence()` reads the
+      SpotPlayer plugin's own record first, order meta second — the panel's
+      course cards learned the same lesson.
+    - **Never separate VIP figures with «·».** Beside a Persian digit a middle
+      dot reads as a zero: «۵ جلسه · ۶ ماه» rendered as «۶۰ ماه» in the first
+      screenshot. The panel's summary is a list with hairlines; prose uses «،».
   - **Unverified:** the SpotPlayer plugin is not in this repo, so whether its
     course-ID field keeps a comma-separated list as typed is untested. Buy VIP
     once on the live site, open the licence in SpotPlayer, and check that all
@@ -1214,8 +1255,10 @@ Full detail in [`README.md`](README.md).
   page both use it.
 - **The bonus card under the enrol button took three goes, and both failures
   were in the same direction.** `zandi_podcast_perk()` prints it from inside
-  `zandi_enrol_control()`, so all four controls on a course page carry it and
-  none can drift.
+  `zandi_enrol_control()`, so every control on a course page carries it and
+  none can drift — **except the hero's, since 17 December 2026**: the owner
+  moved it off the first button to make room for the VIP tile, and kept it
+  under the lower ones. The hero passes `'perk' => false`; nothing else may.
   A filled lavender pill with a 🎁 read as a discount coupon and was rejected
   the day it shipped. A hairline row with one muted sentence in it read as
   another course detail and was skipped entirely — «too much like secondary
@@ -1501,7 +1544,8 @@ Answered by the owner on 29 July 2026. Do not re-ask these.
 | Telegram | Three accounts, all in `zandi_contact()`. Support is **`https://t.me/tav_1089`** — questions, level checks, exercise corrections and interview scheduling. Shima's own is **`https://t.me/shima_zandi`**, shown in `/panel/` only. `https://t.me/zandiacademy_fr` is the public **channel**, not support (this row called it "the real support channel" until 2 September 2026, which is what sent students to a broadcast channel for help). Named only in `/contact/`, the footer and the panel — see the rule above. |
 | Instagram | `https://www.instagram.com/shima_zandi.fr` |
 | Course + podcast bundle | **Thirty days, all three main courses, decided 12 September 2026.** The conversation courses carry no gift (owner, 29 October 2026: «only for main courses»). Buying A1, A2 or B1 grants one month of پادکست Bonjour Monjour — the same length as the ماهانه plan, so the gift is worth ۵۹۰٬۰۰۰ تومان rather than being a token. It stacks onto whatever the student already had. Told on the course page under every «ثبت‌نام» button, on the WooCommerce receipt, and in the panel under the licence — as a small bonus card with «۳۰ روز رایگان» as its largest type. Two earlier versions were rejected — one too loud, one invisible — and the rule above records what each cost, so do not redesign it without reading that first. See the rule above before changing the number: it is one entry per course in `inc/courses.php` and one filter. |
-| VIP | **One product, decided 17 December 2026: A1, A2, B1, مکالمه A1, مکالمه A2 on one SpotPlayer licence, six months (180 days) of podcast and five private one-hour online sessions with Shima.** Price ۹۹٬۹۰۰٬۰۰۰ تومان, set on the product («99,900T» in her message). Yellow-gold, elegant, not loud. Placement: a small tile under the enrol button on course pages, a band at the top of `/courses/`, a short page of its own. Design not chosen yet. See the rule above. |
+| VIP | **One product, decided 17 December 2026: A1, A2, B1, مکالمه A1, مکالمه A2 on one SpotPlayer licence, six months (180 days) of podcast and five private one-hour online sessions with Shima.** Price ۹۹٬۹۰۰٬۰۰۰ تومان, set on the product («99,900T» in her message). Yellow-gold, elegant, not loud. **Designs chosen the same day and built:** the navy tile under the first enrol button, the «VIP PASS» ticket on `/courses/`, a short `/vip/` page, and panel option «B». See the rule above. |
+| Price rise | **Announced 17 December 2026, no date given:** A1 ۱۳٬۹۹۰٬۰۰۰، A2 ۱۵٬۹۹۰٬۰۰۰، B1 ۱۷٬۹۹۰٬۰۰۰ تومان. Until then the course pages show «قیمت جدید به‌زودی:» with the new price crossed and today's price larger. No date and no countdown — both were drawn and the owner struck them. Euro unchanged. The conversation courses and VIP are not part of it. See the price-rise rule above. |
 | Signup gift | **Seven days of پادکست Bonjour Monjour for signing up at `/free-podcast/`, decided 27 September 2026.** Only signups from that page; nowhere else on the site. Given at signup, no daily-visit condition — a three-day check-in was considered and dropped by the owner as too much to ask. No WooCommerce product: a free product anyone could add to the cart would be unlimited free days. On/off switch under تنظیمات ← همگانی. See the rule above. |
 | Course video hosting | **Self-hosted, decided 21 August 2026.** Aparat was the plan and was dropped: ads are its business model and there is no publisher-side way to disable them, so the owner cannot buy an ad-free embed at any price (the June 2025 pre-roll removal was reported as *موقتاً* and came back). The paid Iranian platforms — ابرآروان, نگاوید, کاویمو — are all real and ad-free, but they are priced for hosting a library and these are six short marketing clips; the course library itself is already on SpotPlayer. Files go in the Media Library, never in this repo — see the rule above. Revisit if a clip ever needs DRM or the traffic outgrows the host. |
 | Persian typeface | **Peyda — licensed and committed.** The owner bought Peyda 4 (SemiPro); the theme uses the `PeydaWeb-*` Font Family web build, and the five web weights are in `assets/fonts/peyda/`. fontiran confirmed that keeping them here is acceptable **on condition the repository stays private** — a public repo would be redistributing a paid font, so if it is ever opened up the files must be removed *and purged from history*. `zandi_peyda_files()` detects them and switches `--font-persian` over; delete them and the site falls back to Vazirmatn with nothing broken. See that folder's README. (This row said "NOT committed, blocked by `.gitignore`" until 10 August 2026. Neither was true.) |

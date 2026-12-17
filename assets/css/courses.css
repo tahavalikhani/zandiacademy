@@ -759,6 +759,67 @@
 	color: var(--muted);
 }
 
+/*
+ * Today's price while a rise is announced. Peyda Black (900), declared in
+ * zandi_peyda_weights() for this one number: the owner asked for today's price
+ * to be the boldest thing on the card, and it is the one figure checkout
+ * charges. Without a coming price the card stays at 700, as before.
+ */
+.c-price--now {
+	font-size: 1.85rem;
+	font-weight: 900;
+}
+
+/*
+ * «قیمت جدید به‌زودی: ۱۳٬۹۹۰٬۰۰۰ تومان», the number crossed by --cross from
+ * style.css. The number is set larger and darker than the words around it so
+ * it reads through the line — the first draft, small and pale under a
+ * horizontal strike, was the one the owner circled as unreadable.
+ */
+.c-price-next {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: baseline;
+	gap: 0.25rem 0.5rem;
+	margin-block-start: 0.3rem;
+	font-size: 0.9rem;
+	color: var(--muted);
+}
+
+.c-price-next__value {
+	white-space: nowrap;
+}
+
+.c-price-next__amount {
+	display: inline-block;
+	padding-inline: 0.2em;
+	font-size: 1.125rem;
+	font-weight: 600;
+	color: var(--navy-600);
+	background: var(--cross);
+}
+
+.c-price-next__unit {
+	font-size: 0.85rem;
+	font-weight: 600;
+}
+
+/* Above the closing button, centred with the block it sits in. */
+.c-price-next--center {
+	justify-content: center;
+	margin-block: 0 1rem;
+}
+
+/* Under a price in the other-courses row. */
+.c-price-next--sm {
+	margin-block-start: -0.45rem;
+	font-size: 0.8rem;
+}
+
+.c-price-next--sm .c-price-next__amount {
+	font-size: 0.95rem;
+}
+
 .c-price__alt {
 	margin-block-start: 0.35rem;
 	font-size: 0.925rem;
@@ -777,6 +838,115 @@
 	font-size: 0.8rem;
 	color: var(--muted);
 	line-height: 1.8;
+}
+
+/* --------------------------------------------------------------------------
+   The VIP tile — under the hero's button only. inc/vip.php, zandi_vip_tile().
+
+   The owner's choice of four (17 December 2026): navy, a gold edge, and a stub
+   holding a star and a serif «VIP». Gold is the VIP's colour and appears only
+   as ink and hairline on navy — never as the ground — so the tile reads as
+   elegant rather than as a coupon, and stays quieter than the filled button
+   above it: no shadow, a hairline, a smaller radius than the card.
+
+   Here rather than in vip.css: one link on every course page is not worth a
+   stylesheet request on every course page.
+   -------------------------------------------------------------------------- */
+
+.c-vip-tile {
+	--vip-gold: #e8c766;
+	--vip-gold-line: #8c7a3e;
+
+	display: flex;
+	align-items: stretch;
+	margin-block-start: 0.85rem;
+	border-radius: var(--radius-soft);
+	border: 1px solid var(--vip-gold-line);
+	background: var(--navy-700);
+	color: #fff;
+	text-decoration: none;
+	overflow: hidden;
+	transition: border-color 0.2s var(--ease), transform 0.2s var(--ease);
+}
+
+.c-vip-tile:hover {
+	border-color: var(--vip-gold);
+}
+
+.c-vip-tile:focus-visible {
+	outline: 2px solid var(--navy-700);
+	outline-offset: 3px;
+}
+
+.c-vip-tile__stub {
+	flex: none;
+	width: 5.75rem;
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	justify-content: center;
+	gap: 0.35rem;
+	background: var(--navy-800);
+	border-inline-end: 1px solid rgba(232, 199, 102, 0.35);
+	color: var(--vip-gold);
+}
+
+.c-vip-tile__star {
+	width: 0.875rem;
+	height: 0.875rem;
+}
+
+.c-vip-tile__mark {
+	font-family: var(--font-latin);
+	font-weight: 700;
+	font-size: 1.5rem;
+	line-height: 1;
+	letter-spacing: 0.06em;
+}
+
+.c-vip-tile__body {
+	flex: 1;
+	min-width: 0;
+	padding: 0.85rem 1rem;
+	display: flex;
+	flex-direction: column;
+	gap: 0.2rem;
+	text-align: start;
+}
+
+.c-vip-tile__eyebrow {
+	font-size: 0.75rem;
+	font-weight: 600;
+	color: var(--vip-gold);
+}
+
+.c-vip-tile__title {
+	font-size: 0.95rem;
+	font-weight: 700;
+	line-height: 1.6;
+}
+
+.c-vip-tile__note {
+	font-size: 0.8rem;
+	line-height: 1.7;
+	color: var(--navy-200);
+}
+
+.c-vip-tile__more {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.25rem;
+	margin-block-start: 0.25rem;
+	font-size: 0.8125rem;
+	font-weight: 700;
+	color: var(--vip-gold);
+}
+
+.c-vip-tile__chev {
+	width: 1rem;
+	height: 1rem;
+	display: inline-block;
+	flex: none;
 }
 
 /* ==========================================================================
@@ -1731,6 +1901,12 @@
 .c-other__price {
 	font-size: 0.95rem;
 	color: var(--muted);
+}
+
+.c-other__price--now {
+	font-size: 1.05rem;
+	font-weight: 900;
+	color: var(--navy-700);
 }
 
 .c-other__link {

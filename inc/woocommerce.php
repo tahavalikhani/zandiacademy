@@ -396,6 +396,37 @@ function zandi_course_price( $course ) {
 }
 
 /**
+ * The price a linked course goes up to, in Toman, or 0.
+ *
+ * The product's «قیمت عادی» while a «قیمت فروش ویژه» below it is running —
+ * WooCommerce's own sale. zandi_course_next_price() in inc/courses.php says
+ * why the owner's price rise is kept this way and not as a figure in code.
+ *
+ * is_on_sale() is WooCommerce's test, so a sale given an end date in the
+ * product editor («زمان‌بندی») stops showing the cross on that date by itself.
+ *
+ * @param array<string,mixed> $course Course array from zandi_courses_data().
+ * @return int
+ */
+function zandi_course_price_next( $course ) {
+	if ( empty( $course['slug'] ) ) {
+		return 0;
+	}
+
+	$product_id = zandi_course_product_id( $course['slug'] );
+	$product    = $product_id ? wc_get_product( $product_id ) : false;
+
+	if ( ! $product instanceof WC_Product || ! $product->is_on_sale() ) {
+		return 0;
+	}
+
+	$regular = (int) $product->get_regular_price();
+	$now     = (int) $product->get_price();
+
+	return $regular > $now ? $regular : 0;
+}
+
+/**
  * Makes WooCommerce the single source of price across the whole site.
  *
  * Four templates render a price — course/hero.php, course/closing.php,
@@ -431,7 +462,8 @@ function zandi_woo_live_prices( $courses ) {
 			continue;
 		}
 
-		$courses[ $slug ]['price_toman'] = zandi_course_price( $course );
+		$courses[ $slug ]['price_toman']      = zandi_course_price( $course );
+		$courses[ $slug ]['price_next_toman'] = zandi_course_price_next( $course );
 	}
 
 	$running = false;
@@ -820,7 +852,8 @@ function zandi_enrol_notice() {
  * three places.
  *
  * @param array $course The course array from inc/courses.php.
- * @param array $args   label, class, id, and `block` for a full-width control.
+ * @param array $args   label, class, id, `block` for a full-width control, and
+ *                      `perk` — false leaves the podcast gift card out.
  * @return void
  */
 function zandi_enrol_control( $course, $args = array() ) {
@@ -831,6 +864,7 @@ function zandi_enrol_control( $course, $args = array() ) {
 			'class' => '',
 			'id'    => '',
 			'block' => false,
+			'perk'  => true,
 		)
 	);
 
@@ -855,7 +889,14 @@ function zandi_enrol_control( $course, $args = array() ) {
 	 */
 	$perk = '';
 
-	if ( 'owned' !== $state && function_exists( 'zandi_podcast_perk' ) ) {
+	/*
+	 * NOT UNDER THE HERO'S BUTTON (owner, 17 December 2026). The VIP tile sits
+	 * there now, and the gift moved down to the three buttons further down the
+	 * page — the syllabus, the support callout and the closing block — where
+	 * somebody who read that far is deciding. `perk => false` is how the hero
+	 * says so; the other three still carry it.
+	 */
+	if ( $args['perk'] && 'owned' !== $state && function_exists( 'zandi_podcast_perk' ) ) {
 		ob_start();
 		zandi_podcast_perk( $course['slug'] );
 		$perk = (string) ob_get_clean();
@@ -2315,6 +2356,41 @@ function zandi_woo_persian_price( $formatted ) {
 	return implode( '', $parts );
 }
 add_filter( 'wc_price', 'zandi_woo_persian_price', 20, 1 );
+
+/**
+ * A course on sale shows the coming price the way the course page does.
+ *
+ * WooCommerce's own sale markup is `<del>old</del> <ins>new</ins>` — a «was»
+ * price. For the owner's price rise the struck number is the price that is
+ * coming, not one anybody paid, so on the shop card and the product page it
+ * gets the same «قیمت جدید به‌زودی:» line as the course page. Products that are
+ * not linked to a course keep WooCommerce's markup.
+ *
+ * @param string     $html    Price HTML.
+ * @param WC_Product $product The product.
+ * @return string
+ */
+function zandi_woo_course_sale_price_html( $html, $product ) {
+	if ( ( is_admin() && ! wp_doing_ajax() ) || ! $product instanceof WC_Product || ! $product->is_on_sale() ) {
+		return $html;
+	}
+
+	$slug = (string) $product->get_meta( '_zandi_course' );
+
+	if ( '' === $slug || ! zandi_get_course( $slug ) ) {
+		return $html;
+	}
+
+	$regular = (int) $product->get_regular_price();
+	$now     = (int) $product->get_price();
+
+	if ( $regular <= $now ) {
+		return $html;
+	}
+
+	return '<span class="course-card__price-now">' . wc_price( $now ) . '</span>' . zandi_price_next_markup( $regular, 'c-price-next--shop', 'span' );
+}
+add_filter( 'woocommerce_get_price_html', 'zandi_woo_course_sale_price_html', 20, 2 );
 
 /* =========================================================================
  * 9. Seams for what comes next

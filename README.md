@@ -52,6 +52,8 @@ template-placement.php    /placement/ — the free placement test
 template-parts/placement/ Intro, one question, the form, the result
 template-free-podcast.php /free-podcast/ — free podcast days for signing up here
 template-parts/free-podcast/ Hero, cards, closing band
+template-vip.php          /vip/ — the VIP: five courses on one licence, the sessions, the podcast
+template-parts/vip/       Hero, what it is, the courses, the price, the steps, the questions
 template-conjugation.php  /conjugation/ — صرف فعل, every tense of a French verb
 template-parts/conjugation/ Search band, a verb, the front page, a miss, the credit
 assets/

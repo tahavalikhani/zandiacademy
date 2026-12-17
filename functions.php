@@ -18,14 +18,14 @@ defined( 'ABSPATH' ) || exit;
  * updater) reads the header, not this constant, so a header that never moves is
  * a theme that never looks updated.
  */
-define( 'ZANDI_VERSION', '1.6.9' );
+define( 'ZANDI_VERSION', '1.7.0' );
 
 /*
  * Bumped whenever a rewrite rule changes, so zandi_maybe_flush_rewrites() knows
  * to re-register the routes. Without this, updating the theme over git leaves
  * stale rules in the database and every custom URL 404s.
  */
-define( 'ZANDI_ROUTES_VERSION', '10' );
+define( 'ZANDI_ROUTES_VERSION', '11' );
 
 /**
  * A cache-busting version string for one asset, from its own timestamp.
@@ -283,10 +283,13 @@ function zandi_is_rtl() {
  *
  * Only the weights the stylesheets actually ask for are declared. style.css and
  * courses.css use 400, 500, 600 and 700, and CSS weight matching resolves 500
- * down to 400 — so ExtraLight (200) and Black (900) were never fetched by any
- * browser. Declaring them cost two dead @font-face blocks in the inline CSS on
- * every page. Add a line back here if the design starts using that weight; the
- * files are already in assets/fonts/peyda/.
+ * down to 400 — so ExtraLight (200) was never fetched by any browser, and
+ * declaring it cost a dead @font-face block in the inline CSS on every page.
+ * Black (900) is back since 17 December 2026, for today's price while a rise is
+ * announced (`.c-price--now`) and the VIP marks. A face is only downloaded by a
+ * page that sets text in it, so declaring it costs other pages one line of CSS.
+ * Add a line here if the design starts using another weight; the files are
+ * already in assets/fonts/peyda/.
  *
  * @return array<int,array<int,string>>
  */
@@ -295,6 +298,7 @@ function zandi_peyda_weights() {
 		400 => array( 'PeydaWeb-Regular', 'Peyda-Regular' ),
 		600 => array( 'PeydaWeb-SemiBold', 'Peyda-SemiBold' ),
 		700 => array( 'PeydaWeb-Bold', 'Peyda-Bold' ),
+		900 => array( 'PeydaWeb-Black', 'Peyda-Black' ),
 	);
 }
 
@@ -595,7 +599,8 @@ function zandi_primary_nav( $context = 'desktop' ) {
  * @return string Untrailingslashed URL, or '' when nothing should be marked.
  */
 function zandi_current_nav_url() {
-	if ( zandi_current_course() ) {
+	// The VIP is five courses, so it sits under «دوره‌ها» with them.
+	if ( zandi_current_course() || ( function_exists( 'zandi_is_vip_page' ) && zandi_is_vip_page() ) ) {
 		return untrailingslashit( zandi_section_url( 'courses' ) );
 	}
 
@@ -746,6 +751,7 @@ function zandi_register_routes() {
 	add_rewrite_rule( zandi_placement_slug() . '/?$', 'index.php?zandi_placement=1', 'top' );
 	add_rewrite_rule( zandi_podcast_slug() . '/?$', 'index.php?zandi_podcast=1', 'top' );
 	add_rewrite_rule( zandi_free_podcast_slug() . '/?$', 'index.php?zandi_free_podcast=1', 'top' );
+	add_rewrite_rule( zandi_vip_page_slug() . '/?$', 'index.php?zandi_vip=1', 'top' );
 
 	// The dictionary: most specific last, so it is tested first (see above).
 	$dict = zandi_dictionary_slug();
@@ -779,6 +785,7 @@ function zandi_query_vars( $vars ) {
 	$vars[] = 'zandi_placement';
 	$vars[] = 'zandi_podcast';
 	$vars[] = 'zandi_free_podcast';
+	$vars[] = 'zandi_vip';
 	$vars[] = 'zandi_dictionary';
 	$vars[] = 'zandi_dict_word';
 	$vars[] = 'zandi_dict_conj';
@@ -811,6 +818,7 @@ function zandi_parse_request( $wp ) {
 		|| isset( $wp->query_vars['zandi_placement'] )
 		|| isset( $wp->query_vars['zandi_podcast'] )
 		|| isset( $wp->query_vars['zandi_free_podcast'] )
+		|| isset( $wp->query_vars['zandi_vip'] )
 		|| isset( $wp->query_vars['zandi_dictionary'] )
 		|| isset( $wp->query_vars['zandi_conjugation'] ) ) {
 		return; // A rewrite rule already matched.
@@ -919,6 +927,16 @@ function zandi_parse_request( $wp ) {
 		return;
 	}
 
+	/*
+	 * The VIP page, for the same reason: a sales page with a checkout behind
+	 * it, and the address every VIP tile and the /courses/ pass link to.
+	 */
+	if ( zandi_vip_page_slug() === $slug ) {
+		$wp->query_vars['zandi_vip'] = '1';
+
+		return;
+	}
+
 	$sections = zandi_sections();
 
 	if ( ! isset( $sections[ $slug ] ) ) {
@@ -954,7 +972,7 @@ add_action( 'parse_request', 'zandi_parse_request' );
  * @return void
  */
 function zandi_prepare_virtual_page() {
-	if ( ! zandi_current_course() && ! zandi_current_section() && ! zandi_account_route() && ! zandi_is_placement() && ! zandi_is_podcast() && ! zandi_is_free_podcast() && ! zandi_is_dictionary() && ! zandi_is_conjugation() ) {
+	if ( ! zandi_current_course() && ! zandi_current_section() && ! zandi_account_route() && ! zandi_is_placement() && ! zandi_is_podcast() && ! zandi_is_free_podcast() && ! zandi_is_vip_page() && ! zandi_is_dictionary() && ! zandi_is_conjugation() ) {
 		return;
 	}
 
@@ -978,7 +996,7 @@ add_action( 'wp', 'zandi_prepare_virtual_page' );
  * @return string|false
  */
 function zandi_block_canonical_redirect( $redirect_url, $requested_url = '' ) {
-	if ( zandi_current_course() || zandi_current_section() || zandi_account_route() || zandi_is_placement() || zandi_is_free_podcast() || zandi_is_dictionary() || zandi_is_conjugation() ) {
+	if ( zandi_current_course() || zandi_current_section() || zandi_account_route() || zandi_is_placement() || zandi_is_free_podcast() || zandi_is_vip_page() || zandi_is_dictionary() || zandi_is_conjugation() ) {
 		return false;
 	}
 
@@ -1884,6 +1902,98 @@ function zandi_free_podcast_title( $parts ) {
 	return $parts;
 }
 add_filter( 'document_title_parts', 'zandi_free_podcast_title' );
+
+/* =========================================================================
+ * VIP — /vip/
+ *
+ * The same pieces every route needs. Everything the page knows about itself
+ * lives in inc/vip.php.
+ * ====================================================================== */
+
+/**
+ * Routes /vip/ to its template.
+ *
+ * @param string $template Template path chosen by WordPress.
+ * @return string
+ */
+function zandi_vip_template( $template ) {
+	if ( ! zandi_is_vip_page() ) {
+		return $template;
+	}
+
+	return get_theme_file_path( 'template-vip.php' );
+}
+add_filter( 'template_include', 'zandi_vip_template' );
+
+/**
+ * Loads vip.css on /vip/, and on /courses/ while the pass is there to style.
+ *
+ * The tile under a course page's button is styled in courses.css instead: a
+ * second stylesheet on every course page for one link would be a request
+ * spent on every visit. The pass on /courses/ is the same trade the other way
+ * round — the section pages load nothing of their own, so it rides with the
+ * page it advertises, and only while zandi_vip_offer_visible() says it prints.
+ *
+ * @return void
+ */
+function zandi_vip_assets() {
+	$section = zandi_current_section();
+	$pass    = $section && 'courses' === $section['slug'] && zandi_vip_offer_visible();
+
+	if ( ! zandi_is_vip_page() && ! $pass ) {
+		return;
+	}
+
+	wp_enqueue_style(
+		'zandi-vip',
+		get_theme_file_uri( 'assets/css/vip.css' ),
+		array( 'zandi-style', 'zandi-rtl' ),
+		zandi_asset_version( 'assets/css/vip.css' )
+	);
+}
+add_action( 'wp_enqueue_scripts', 'zandi_vip_assets', 20 );
+
+/**
+ * Head tags for /vip/.
+ *
+ * The robots tag is printed while the VIP cannot be bought, whatever SEO
+ * plugin is installed — the page is there for the owner to read, not to rank.
+ *
+ * @return void
+ */
+function zandi_vip_head() {
+	if ( ! zandi_is_vip_page() ) {
+		return;
+	}
+
+	if ( zandi_vip_noindex() ) {
+		echo '<meta name="robots" content="noindex, follow">' . "\n";
+	}
+
+	if ( function_exists( 'zandi_seo_plugin_active' ) && zandi_seo_plugin_active() ) {
+		return;
+	}
+
+	printf( '<meta name="description" content="%s">' . "\n", esc_attr( zandi_vip_meta_description() ) );
+	printf( '<link rel="canonical" href="%s">' . "\n", esc_url( zandi_vip_url() ) );
+}
+add_action( 'wp_head', 'zandi_vip_head', 3 );
+
+/**
+ * Sets the browser title on /vip/.
+ *
+ * @param array $parts Title parts.
+ * @return array
+ */
+function zandi_vip_title( $parts ) {
+	if ( zandi_is_vip_page() ) {
+		$copy           = zandi_vip_page_copy();
+		$parts['title'] = $copy['title'];
+	}
+
+	return $parts;
+}
+add_filter( 'document_title_parts', 'zandi_vip_title' );
 
 /**
  * Stops a result page being cached and served to the next visitor.

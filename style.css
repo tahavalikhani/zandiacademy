@@ -74,6 +74,13 @@ Tags: rtl-language-support, education, custom-menu, translation-ready, one-colum
 	--hairline: rgba(227, 234, 244, 0.8);
 	--hairline-strong: #c3d2e6;
 
+	/*
+	 * The cross over a coming price — zandi_price_next_markup(). A diagonal,
+	 * not line-through: a horizontal line sits exactly on the Persian zero,
+	 * a dot at mid-height, and the number read as a bar.
+	 */
+	--cross: linear-gradient(to bottom right, transparent calc(50% - 1px), rgba(27, 54, 93, 0.8) calc(50% - 1px), rgba(27, 54, 93, 0.8) calc(50% + 0.75px), transparent calc(50% + 0.75px));
+
 	/* Shadows are tinted navy, never neutral grey. */
 	--shadow-soft: 0 1px 2px rgba(16, 31, 54, 0.04), 0 8px 24px -12px rgba(16, 31, 54, 0.1);
 	--shadow-card: 0 1px 2px rgba(16, 31, 54, 0.04), 0 16px 40px -20px rgba(16, 31, 54, 0.18);
@@ -283,9 +290,11 @@ body :is(p, li, dd, dt, blockquote, td, th, label, legend, summary, figcaption, 
 	.pt-start,
 	.pt-result__head,
 	.pt-share,
-	.fp-band
+	.fp-band,
+	.vip-stats
 ) :is(p, li, dd, dt, label, legend, summary, figcaption, h1, h2, h3, h4, span),
 .entry__content figcaption,
+.vip-all,
 .course-page .c-syllabus__note,
 .course-page .c-path__title,
 .course-page .c-compare__bridge-label,

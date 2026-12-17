@@ -397,7 +397,7 @@ check_true( '…and it returns only from 640px up', 1 === preg_match( '/@media \
 check_true( 'every animation stops under reduced motion', false !== strpos( $css, 'prefers-reduced-motion: reduce' ) );
 
 $style = file_get_contents( ZANDI_THEME . '/style.css' );
-check_true( 'the centred band is in style.css\'s text-align restore list', 1 === preg_match( '/\.pt-share,\n\t\.fp-band\n\) :is\(/', $style ) );
+check_true( 'the centred band is in style.css\'s text-align restore list', 1 === preg_match( '/\n\t\.fp-band,?\n(\t[^\n]*\n)*\) :is\(/', $style ) );
 
 echo "\n$pass passed, $fail failed\n";
 exit( $fail ? 1 : 0 );

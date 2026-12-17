@@ -77,6 +77,11 @@ class Zandi_Sitemap_Provider extends WP_Sitemaps_Provider {
 			$urls[] = zandi_placement_url();
 		}
 
+		// The VIP page, once the product can be bought — inc/vip.php.
+		if ( function_exists( 'zandi_vip_noindex' ) && ! zandi_vip_noindex() ) {
+			$urls[] = zandi_vip_url();
+		}
+
 		/**
 		 * Filters the virtual URLs listed in the sitemap.
 		 *

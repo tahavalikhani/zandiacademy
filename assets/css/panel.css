@@ -2241,3 +2241,282 @@
 .panel-podcast__renew {
 	margin-block-start: 0.5rem;
 }
+
+/* ==========================================================================
+   VIP — option B, the quiet one (owner, 17 December 2026)
+
+   White cards with gold only in hairlines, in the pill and in the course
+   codes. The panel is a column of navy-on-white cards, and this file already
+   records that one coloured card among them reads as a rendering fault, so
+   the VIP is told apart by a gold edge, not a gold ground. Gold ink on white
+   is #6E4F08 — 7.6:1 on white, 7.2:1 on the ivory — never the bright #E8C766,
+   which is for navy grounds and fails on white.
+
+   Every rule here is for a student who has the VIP; nobody else's panel
+   carries any of these classes. inc/vip.php, template-parts/panel/vip-*.php.
+   ========================================================================== */
+
+.panel-welcome--vip,
+.panel-vip-key,
+.panel-vip-courses,
+.panel-vip-sessions {
+	--vip-ink: #6e4f08;
+	--vip-hair: #e2cd8e;
+	--vip-hair-soft: #f1e7c9;
+	--vip-ivory: #fff9e8;
+	--vip-ivory-2: #fbf5e4;
+}
+
+.panel-vip-badge {
+	align-self: flex-start;
+	display: inline-flex;
+	align-items: center;
+	gap: 0.4rem;
+	margin: 0;
+	padding: 0.3rem 0.8rem;
+	border-radius: var(--radius-pill);
+	background: var(--vip-ivory);
+	border: 1px solid var(--vip-hair);
+	color: var(--vip-ink);
+	font-size: 0.75rem;
+	font-weight: 700;
+}
+
+.panel-vip-badge__star {
+	width: 0.85rem;
+	height: 0.85rem;
+	flex: none;
+}
+
+.panel-vip-summary {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	row-gap: 0.35rem;
+	margin: 0.9rem 0 0;
+	padding: 0.65rem 0;
+	list-style: none;
+	border-block: 1px solid var(--vip-hair-soft);
+	font-size: 0.82rem;
+	font-weight: 600;
+	color: var(--vip-ink);
+}
+
+/* A hairline between items, never «·» — beside a Persian digit a dot reads as ۰. */
+.panel-vip-summary li + li {
+	margin-inline-start: 0.75rem;
+	padding-inline-start: 0.75rem;
+	border-inline-start: 1px solid var(--vip-hair);
+}
+
+/* «کلید VIP»: the course card's licence block, in a gold-edged white card. */
+.panel-vip-key {
+	position: relative;
+	padding: 1.1rem;
+	border-radius: var(--radius-card);
+	background: #fff;
+	border: 1px solid var(--vip-hair);
+	box-shadow: 0 14px 32px -24px rgba(110, 79, 8, 0.45);
+}
+
+/* The thin gold light along the top edge. */
+.panel-vip-key::before {
+	content: '';
+	position: absolute;
+	inset-block-start: -1px;
+	inset-inline: 1.5rem;
+	height: 2px;
+	background: linear-gradient(90deg, rgba(226, 205, 142, 0), #d9b653, rgba(226, 205, 142, 0));
+}
+
+.panel-licence--vip {
+	padding: 0;
+	background: none;
+	border: 0;
+	gap: 0.75rem;
+}
+
+.panel-licence--vip .panel-licence__head {
+	flex-wrap: wrap;
+}
+
+.panel-licence--vip .panel-licence__label {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.5rem;
+	font-size: 0.8125rem;
+	font-weight: 700;
+	color: var(--vip-ink);
+}
+
+.panel-vip-key__icon {
+	width: 1.25rem;
+	height: 1.25rem;
+	flex: none;
+}
+
+.panel-licence--vip .panel-licence__key {
+	display: block;
+	padding: 0.75rem 0.9rem;
+	border-radius: 12px;
+	background: var(--vip-ivory-2);
+	color: var(--navy-700);
+	font-size: 0.8rem;
+	line-height: 1.7;
+	text-align: left;
+}
+
+.panel-vip-key__actions {
+	margin: 0;
+}
+
+.panel-licence--vip .panel-licence__help {
+	border-block-start-color: var(--vip-hair-soft);
+}
+
+/* «دوره‌های من» for a VIP: five tiles in two columns, and a note in the sixth. */
+.panel-vip-courses {
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	gap: 0.65rem;
+	margin: 0 0 1rem;
+	padding: 0;
+	list-style: none;
+}
+
+@media (min-width: 48rem) {
+	.panel-vip-courses {
+		grid-template-columns: repeat(3, minmax(0, 1fr));
+	}
+}
+
+.panel-vip-course {
+	display: flex;
+	flex-direction: column;
+	align-items: flex-start;
+	gap: 0.5rem;
+	min-width: 0;
+	padding: 0.9rem;
+	border-radius: var(--radius-soft);
+	background: #fff;
+	border: 1px solid var(--hairline-strong);
+}
+
+.panel-vip-course__code {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	width: 2.25rem;
+	height: 2.25rem;
+	border-radius: 10px;
+	background: var(--vip-ivory);
+	border: 1px solid var(--vip-hair);
+	color: var(--vip-ink);
+	font-size: 0.8125rem;
+	font-weight: 700;
+}
+
+.panel-vip-course__title {
+	margin: 0;
+	font-size: 0.9rem;
+	line-height: 1.6;
+	font-weight: 700;
+	color: var(--navy-700);
+}
+
+.panel-vip-course__links {
+	display: flex;
+	flex-direction: column;
+	gap: 0.15rem;
+	margin: 0;
+	font-size: 0.78rem;
+	line-height: 1.6;
+}
+
+.panel-vip-course__links a {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.15rem;
+	min-height: 1.75rem;
+	color: var(--navy-500);
+	text-decoration: none;
+}
+
+.panel-vip-course__links a:hover {
+	color: var(--navy-700);
+	text-decoration: underline;
+	text-underline-offset: 3px;
+}
+
+.panel-vip-course__chev {
+	width: 0.95rem;
+	height: 0.95rem;
+	display: inline-block;
+	flex: none;
+}
+
+.panel-vip-course--note {
+	justify-content: center;
+	background: var(--vip-ivory);
+	border: 1px dashed var(--vip-hair);
+	color: var(--vip-ink);
+	font-size: 0.78rem;
+	line-height: 1.8;
+	font-weight: 600;
+}
+
+.panel-vip-course--note svg {
+	width: 1.25rem;
+	height: 1.25rem;
+}
+
+/* The private sessions. */
+.panel-vip-sessions {
+	display: flex;
+	flex-direction: column;
+	align-items: flex-start;
+	gap: 0.6rem;
+	padding: 1.1rem;
+	border-radius: var(--radius-card);
+	background: #fff;
+	border: 1px solid var(--vip-hair);
+}
+
+.panel-vip-sessions__count {
+	display: flex;
+	align-items: center;
+	gap: 0.6rem;
+	margin: 0;
+	font-size: 0.95rem;
+	font-weight: 700;
+	color: var(--navy-700);
+}
+
+.panel-vip-sessions__icon {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	width: 2.25rem;
+	height: 2.25rem;
+	flex: none;
+	border-radius: 50%;
+	background: var(--vip-ivory);
+	border: 1px solid var(--vip-hair);
+	color: var(--vip-ink);
+}
+
+.panel-vip-sessions__icon svg {
+	width: 1.15rem;
+	height: 1.15rem;
+}
+
+.panel-vip-sessions__body {
+	margin: 0;
+	font-size: 0.86rem;
+	line-height: 1.85;
+	color: var(--navy-500);
+}
+
+.panel-vip-sessions__action {
+	margin: 0.25rem 0 0;
+}

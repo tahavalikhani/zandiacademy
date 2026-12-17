@@ -399,7 +399,12 @@ foreach ( array( 'a1', 'a2', 'b1' ) as $zandi_slug ) {
 	check_true( "$zandi_slug: still grants thirty", 30 === zandi_course_podcast_days( $zandi_slug ) );
 }
 
-check_true( 'and its page still says so under the button', false !== strpos( render_part( 'hero', zandi_get_course( 'a1' ) ), 'c-perk' ) );
+/*
+ * Under the lower buttons, no longer the hero's: the VIP tile took that place
+ * (owner, 17 December 2026) and the gift moved down to where a reader decides.
+ */
+check_true( 'and its page still says so under the lower buttons', false !== strpos( render_part( 'closing', zandi_get_course( 'a1' ) ), 'c-perk' ) );
+check_true( 'but not under the hero\'s button any more', false === strpos( render_part( 'hero', zandi_get_course( 'a1' ) ), 'c-perk' ) );
 
 echo "\n— مکالمه A2 and B1: public, like A1 —\n";
 

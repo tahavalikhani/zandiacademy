@@ -17,7 +17,16 @@ if ( ! $zandi_user->exists() ) {
 	return;
 }
 
-$args = array( 'user' => $zandi_user );
+/*
+ * Asked once for the whole page. A VIP student — inc/vip.php — sees the quiet
+ * gold version the owner chose (option B, 17 December 2026): a «عضو VIP» pill,
+ * ONE key for all five courses, the courses as tiles and a card for the
+ * private sessions. Everybody else sees the panel exactly as before.
+ */
+$args = array(
+	'user' => $zandi_user,
+	'vip'  => function_exists( 'zandi_student_is_vip' ) && zandi_student_is_vip( $zandi_user->ID ),
+);
 
 get_header();
 ?>
@@ -26,7 +35,17 @@ get_header();
 	<div class="container">
 		<?php
 		get_template_part( 'template-parts/panel/welcome', null, $args );
+
+		// The VIP's key and its private sessions: nothing for anybody else.
+		if ( $args['vip'] ) {
+			get_template_part( 'template-parts/panel/vip-key', null, $args );
+		}
+
 		get_template_part( 'template-parts/panel/courses', null, $args );
+
+		if ( $args['vip'] ) {
+			get_template_part( 'template-parts/panel/vip-sessions', null, $args );
+		}
 
 		// Renders nothing until the student has actually sat the placement test.
 		get_template_part( 'template-parts/panel/placement', null, $args );

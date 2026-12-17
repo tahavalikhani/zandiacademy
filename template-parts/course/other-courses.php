@@ -45,9 +45,11 @@ $others = array_filter(
 					<?php if ( $zandi_on_sale ) : ?>
 						<?php // On sale with no product linked yet: no figure, rather than «۰ تومان». ?>
 						<?php if ( zandi_course_has_price( $other ) ) : ?>
-							<p class="c-other__price">
+							<?php $zandi_next = zandi_course_next_price( $other ); ?>
+							<p class="c-other__price<?php echo $zandi_next ? ' c-other__price--now' : ''; ?>">
 								<?php echo esc_html( zandi_price_toman( $other['price_toman'] ) ); ?> تومان
 							</p>
+							<?php echo zandi_price_next_markup( $zandi_next, 'c-price-next--sm' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Escaped in zandi_price_next_markup(). ?>
 						<?php endif; ?>
 					<?php else : ?>
 						<span class="c-soon-badge">به‌زودی</span>

@@ -370,5 +370,177 @@ check( 'no VIP price is invented while the product has none', zandi_vip_price(),
 $GLOBALS['stub_prices'][200] = '30000000';
 check( 'the product\'s price is the VIP\'s price', zandi_vip_price(), 30000000 );
 
+/* ---------------------------------------------------------------------- */
+echo "\n— The pages: /vip/, the tile, the pass (owner's choice, 17 December 2026) —\n";
+
+function vip_render( $slug, $args = array() ) {
+	ob_start();
+	get_template_part( $slug, null, $args );
+	return (string) ob_get_clean();
+}
+
+function vip_page() {
+	$html = '';
+	foreach ( array( 'hero', 'what', 'courses', 'buy', 'steps', 'faq' ) as $part ) {
+		$html .= vip_render( 'template-parts/vip/' . $part );
+	}
+	return $html;
+}
+
+$GLOBALS['stub_prices'][200] = '99900000';
+$GLOBALS['stub_current_user'] = 0;
+$GLOBALS['stub_logged_in']    = false;
+
+$functions = file_get_contents( ZANDI_THEME . '/functions.php' );
+check_true( 'a rewrite rule for /vip/', false !== strpos( $functions, "add_rewrite_rule( zandi_vip_page_slug() . '/?$', 'index.php?zandi_vip=1', 'top' );" ) );
+check_true( 'a query var', false !== strpos( $functions, "\$vars[] = 'zandi_vip';" ) );
+check_true( 'a parse_request entry, so a plugin flushing the rules cannot kill it', false !== strpos( $functions, "\$wp->query_vars['zandi_vip'] = '1';" ) );
+check_true( 'a title filter — a virtual route without one has no <title>', false !== strpos( $functions, "add_filter( 'document_title_parts', 'zandi_vip_title' );" ) );
+check_true( 'the virtual-page and canonical guards know it', 2 === substr_count( $functions, 'zandi_is_vip_page() || zandi_is_dictionary()' ) + substr_count( $functions, '! zandi_is_vip_page() && ! zandi_is_dictionary()' ) );
+check_true( 'the stylesheet is enqueued by its mtime, never the bare constant', false !== strpos( $functions, "zandi_asset_version( 'assets/css/vip.css' )" ) );
+check_true( 'the sitemap lists it only while it is indexable', false !== strpos( file_get_contents( ZANDI_THEME . '/inc/class-zandi-sitemap-provider.php' ), '! zandi_vip_noindex()' ) );
+
+check( 'its address', zandi_vip_url(), 'https://example.test/vip/' );
+$GLOBALS['stub_options']['permalink_structure'] = '';
+check( 'and the «ساده» permalink fallback', zandi_vip_url(), 'https://example.test/?zandi_vip=1' );
+unset( $GLOBALS['stub_options']['permalink_structure'] );
+check( 'a bounced purchase comes back to /vip/', zandi_vip_enrol_back( 'x', 'vip' ), 'https://example.test/vip/' );
+check( 'and a course still to its own page', zandi_vip_enrol_back( 'x', 'a1' ), 'x' );
+
+check( 'the headline, as approved', zandi_vip_headline(), 'پنج دوره و پنج جلسه‌ی خصوصی با شیما، با یک خرید' );
+check( 'the lead, as approved', zandi_vip_lead(), 'پنج دوره با یک کلید لایسنس، پنج جلسه‌ی یک ساعته و یک به یک با خود شیما، و شش ماه پادکست Bonjour Monjour.' );
+check( 'four numbers', array_column( zandi_vip_stats(), 'value' ), array( '۵', '۵', '۶', '۱' ) );
+check( 'the courses by name', zandi_vip_course_names(), 'پایه A1، متوسط A2، پیشرفته B1، مکالمه A1 و مکالمه A2' );
+
+$zandi_page_copy = print_r( zandi_vip_page_copy(), true ) . vip_page();
+check_true( 'no page copy calls the sessions free', false === mb_strpos( $zandi_page_copy, 'رایگان' ) );
+check_true( 'no «اگه جداگونه بخری»: the VIP costs more than its parts', false === mb_strpos( $zandi_page_copy, 'جداگونه بخری' ) );
+
+$zandi_html = vip_page();
+check_true( 'the page prints the product\'s price', false !== strpos( $zandi_html, '۹۹,۹۰۰,۰۰۰' ) );
+check( 'twice — the hero and the price card', substr_count( $zandi_html, '۹۹,۹۰۰,۰۰۰' ), 2 );
+check( 'two buy buttons, both posting `vip` to the course handler', substr_count( $zandi_html, 'name="course" value="vip"' ), 2 );
+check( 'and only one carries #enrol', substr_count( $zandi_html, 'id="enrol"' ), 1 );
+foreach ( zandi_vip_courses() as $zandi_slug ) {
+	check_true( "links to $zandi_slug's own page", false !== strpos( $zandi_html, 'href="' . zandi_course_url( $zandi_slug ) . '"' ) );
+}
+check( 'five quiet «جزئیات دوره» links, not buttons', substr_count( $zandi_html, 'class="vip-course__more"' ), 5 );
+check_true( 'each course line is the catalogue\'s, without its flag', false !== strpos( $zandi_html, 'از صفر فرانسه یاد بگیر، بدون اینکه اول از همه بترسی</p>' ) );
+check_true( 'it asks about مکالمه B1 while it is «به‌زودی»', false !== mb_strpos( $zandi_html, 'هنوز منتشر نشده و جزو' ) );
+check_true( 'the sessions are booked through /contact/ for now', false !== strpos( $zandi_html, 'href="' . zandi_support_url() . '"' ) );
+check_true( 'no .reveal anywhere on it', false === strpos( $zandi_html, 'reveal' ) );
+check_true( 'it is indexable once the product is on sale', ! zandi_vip_noindex() );
+
+$zandi_off = function () { return false; };
+add_filter( 'zandi_vip_on_sale', $zandi_off );
+$zandi_html = vip_page();
+check_true( 'not on sale: noindex', zandi_vip_noindex() );
+check_true( 'and no buy form, the contact page instead', false === strpos( $zandi_html, 'value="vip"' ) && false !== strpos( $zandi_html, 'خرید با هماهنگی' ) );
+check( 'no tile under a course button', trim( vip_tile_html( 'a1' ) ), '' );
+check( 'no pass on /courses/', trim( vip_pass_html() ), '' );
+remove_filter( 'zandi_vip_on_sale', $zandi_off );
+
+function vip_tile_html( $slug ) {
+	ob_start();
+	zandi_vip_tile( zandi_get_course( $slug ) );
+	return (string) ob_get_clean();
+}
+
+function vip_pass_html() {
+	ob_start();
+	zandi_vip_pass();
+	return (string) ob_get_clean();
+}
+
+$zandi_tile = vip_tile_html( 'a1' );
+check_true( 'the tile, on sale, under A1\'s button', false !== strpos( $zandi_tile, 'class="c-vip-tile" href="https://example.test/vip/"' ) );
+check_true( 'it says what VIP is in digits', false !== strpos( $zandi_tile, '۵ دوره + ۵ جلسه‌ی خصوصی با شیما' ) );
+check_true( 'and the podcast in words', false !== strpos( $zandi_tile, 'و شش ماه پادکست، همه با یک خرید' ) );
+check( 'no tile on مکالمه B1, which the VIP does not hold', trim( vip_tile_html( 'conversation-b1' ) ), '' );
+
+$zandi_pass = vip_pass_html();
+check_true( 'the pass on /courses/ links to /vip/', false !== strpos( $zandi_pass, 'class="vip-pass" href="https://example.test/vip/"' ) );
+check_true( 'and names the five courses, the codes isolated', false !== strpos( $zandi_pass, 'vip-pass-band__list' ) && false !== strpos( $zandi_pass, 'dir="ltr"' ) );
+
+$hero = file_get_contents( ZANDI_THEME . '/template-parts/course/hero.php' );
+check_true( 'the hero\'s button no longer carries the podcast gift', false !== strpos( $hero, "'perk'  => false," ) );
+check_true( 'and the tile sits under it', false !== strpos( $hero, 'zandi_vip_tile( $course );' ) );
+check_true( 'the section page prints the pass on /courses/ only', false !== strpos( file_get_contents( ZANDI_THEME . '/template-section.php' ), "if ( 'courses' === \$zandi_section['slug'] && function_exists( 'zandi_vip_pass' ) )" ) );
+
+$style = file_get_contents( ZANDI_THEME . '/style.css' );
+check_true( 'the centred stats and closing link are in style.css\'s restore list', false !== strpos( $style, "\t.vip-stats\n) :is(" ) && false !== strpos( $style, "\n.vip-all,\n" ) );
+
+/* ---------------------------------------------------------------------- */
+echo "\n— A VIP student, on the pages and in the panel (option B) —\n";
+
+$zandi_vip_panel_user = 31;
+$GLOBALS['stub_orders'][ $zandi_vip_panel_user ] = array( new WC_Order( $zandi_vip_panel_user, array( 200 ), 1765000000 ) );
+$GLOBALS['stub_spot'][ $zandi_vip_panel_user ]   = array(
+	(object) array(
+		'product_id'   => 200,
+		'license_key'  => 'VIPKEY-0123456789abcdef',
+		'download_url' => '/5e07/91d0/',
+	),
+);
+$GLOBALS['stub_current_user'] = $zandi_vip_panel_user;
+$GLOBALS['stub_logged_in']    = true;
+
+check( 'the tile is not offered to somebody who has it', trim( vip_tile_html( 'a1' ) ), '' );
+check( 'nor the pass', trim( vip_pass_html() ), '' );
+$zandi_html = vip_render( 'template-parts/vip/hero' );
+check_true( '/vip/ sends them to their panel instead of selling it again', false !== strpos( $zandi_html, '#vip-key' ) && false === strpos( $zandi_html, 'value="vip"' ) );
+
+$zandi_user = (object) array(
+	'ID'           => $zandi_vip_panel_user,
+	'display_name' => 'سارا',
+	'first_name'   => 'سارا',
+);
+$zandi_args = array(
+	'user' => $zandi_user,
+	'vip'  => zandi_student_is_vip( $zandi_vip_panel_user ),
+);
+check_true( 'the dashboard asks once and passes it down', $zandi_args['vip'] && false !== strpos( file_get_contents( ZANDI_THEME . '/template-dashboard.php' ), "'vip'  => function_exists( 'zandi_student_is_vip' )" ) );
+
+$zandi_panel = vip_render( 'template-parts/panel/welcome', $zandi_args )
+	. vip_render( 'template-parts/panel/vip-key', $zandi_args )
+	. vip_render( 'template-parts/panel/courses', $zandi_args )
+	. vip_render( 'template-parts/panel/vip-sessions', $zandi_args );
+
+check_true( 'a «عضو VIP» pill in place of the red badge', false !== strpos( $zandi_panel, 'panel-vip-badge' ) && false === strpos( $zandi_panel, 'badge--rouge' ) );
+check_true( '«جلسه‌های خصوصی» joins the tabs, after «دوره‌های من»', false !== strpos( $zandi_panel, '#my-courses">دوره‌های من</a>' ) && strpos( $zandi_panel, '#vip-sessions">' ) > strpos( $zandi_panel, '#my-courses">' ) );
+check( 'the key is printed ONCE, not once per course', substr_count( $zandi_panel, 'VIPKEY-0123456789abcdef' ), 1 );
+check_true( 'in the licence block theme.js copies from', false !== strpos( $zandi_panel, '<code class="panel-licence__key" dir="ltr">VIPKEY-0123456789abcdef</code>' ) && false !== strpos( $zandi_panel, 'panel-licence__copy' ) );
+check_true( 'and the player\'s download link from the same licence', false !== strpos( $zandi_panel, 'دانلود پلیر' ) && false !== strpos( $zandi_panel, '/5e07/91d0/' ) );
+check( 'five course tiles', substr_count( $zandi_panel, 'class="panel-vip-course"' ), 5 );
+check( 'no full course cards beside them', substr_count( $zandi_panel, 'class="card panel-course"' ), 0 );
+check_true( 'the group label is the panel\'s own — the one string allowed to name the app', false !== strpos( $zandi_panel, zandi_panel_copy()['course_group'] ) );
+check_true( 'a card for the private sessions, to /contact/ for now', false !== strpos( $zandi_panel, 'id="vip-sessions"' ) && false !== strpos( $zandi_panel, '۵ جلسه‌ی یک ساعته' ) );
+check_true( 'never «رایگان»', false === mb_strpos( $zandi_panel, 'رایگان' ) );
+
+// A second VIP, paid a moment ago: SpotPlayer has not issued the key yet.
+$zandi_waiting = 33;
+$GLOBALS['stub_orders'][ $zandi_waiting ] = array( new WC_Order( $zandi_waiting, array( 200 ), 1765000000 ) );
+$GLOBALS['stub_current_user'] = $zandi_waiting;
+$zandi_wait = vip_render( 'template-parts/panel/vip-key', array( 'user' => (object) array( 'ID' => $zandi_waiting ), 'vip' => true ) );
+check_true( 'paid, key not issued yet: says so rather than drawing a blank card', false !== strpos( $zandi_wait, 'panel-licence--pending' ) );
+
+$zandi_plain_user = 32;
+$GLOBALS['stub_orders'][ $zandi_plain_user ] = array( new WC_Order( $zandi_plain_user, array( 101 ), 1765000000 ) );
+$GLOBALS['stub_current_user'] = $zandi_plain_user;
+$zandi_plain_args = array(
+	'user' => (object) array(
+		'ID'           => $zandi_plain_user,
+		'display_name' => 'علی',
+		'first_name'   => 'علی',
+	),
+	'vip'  => zandi_student_is_vip( $zandi_plain_user ),
+);
+$zandi_plain = vip_render( 'template-parts/panel/welcome', $zandi_plain_args ) . vip_render( 'template-parts/panel/courses', $zandi_plain_args );
+check_true( 'everybody else\'s panel carries none of it', false === strpos( $zandi_plain, 'panel-vip' ) && false === strpos( $zandi_plain, '#vip-sessions' ) );
+check_true( 'and keeps its course card', 1 === substr_count( $zandi_plain, 'class="card panel-course"' ) );
+
+$GLOBALS['stub_current_user'] = 0;
+$GLOBALS['stub_logged_in']    = false;
+
 echo "\n$pass passed, $fail failed\n";
 exit( $fail ? 1 : 0 );

@@ -20,10 +20,12 @@ php tests/test-free-podcast.php  # who the signup gift reaches, from every way i
 php tests/test-hero.php          # the homepage's two buttons: their words, and where each goes
 php tests/test-conjugation.php   # /conjugation/: the rebuilt tables against Wiktionary's, every verb, every view
 php tests/test-seo.php           # what the site tells search engines about the academy and Shima
-php tests/test-vip.php           # VIP: five courses, one licence, the podcast days, the sessions
+php tests/test-vip.php           # VIP: five courses, one licence, the podcast days, the sessions, its pages and panel
+php tests/test-prices.php        # «قیمت جدید به‌زودی»: the crossed coming price, from a WooCommerce sale, with no date
 ```
 
-`test-sections.php`, `test-conversation.php` and `test-seo.php` are the three
+`test-sections.php`, `test-conversation.php`, `test-seo.php`, `test-vip.php` and
+`test-prices.php` are the ones
 that load `functions.php` rather than only files from `inc/` — the section registry, the
 rewrite rules and the no-WooCommerce enrol handler live there. Four helpers are
 declared in both the stub and `functions.php`, so those files evaluate a copy

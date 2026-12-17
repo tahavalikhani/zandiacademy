@@ -41,7 +41,27 @@
  *
  * INERT UNTIL A PRODUCT IS LINKED. With no product carrying `vip`, every
  * function below answers «no» and the site behaves exactly as it did before
- * this file existed.
+ * this file existed: no tile under a course's button, no band on /courses/, no
+ * VIP panel. /vip/ itself still answers, so the owner can read it before
+ * linking the product, but it is noindex and out of the sitemap until then.
+ *
+ * THE PAGES (owner's choice of the designs, 17 December 2026)
+ *
+ *   /vip/         a short page: what VIP is, the five courses with a link to
+ *                 each, the price, four steps after buying, four questions.
+ *                 template-vip.php and template-parts/vip/, assets/css/vip.css.
+ *   the tile      navy with a gold edge, under the FIRST enrol button of a
+ *                 course page only — zandi_vip_tile(). In courses.css.
+ *   the pass      an ivory ticket at the top of /courses/ — zandi_vip_pass().
+ *                 In vip.css, which /courses/ loads only while it can show.
+ *   the panel     option B, the quiet one: a «عضو VIP» pill, ONE key card for
+ *                 all five courses instead of the same key five times, the
+ *                 courses as tiles, and a card for the private sessions.
+ *                 template-parts/panel/vip-*.php, in panel.css.
+ *
+ * Every count on them is read from zandi_vip_offer(), and every course line
+ * from the catalogue, so adding مکالمه B1 when it launches changes the pages by
+ * itself.
  *
  * NO PRICE IS WRITTEN HERE. The owner has not set one, and the product's price
  * is the price — the same rule the conversation courses launched under.
@@ -401,9 +421,8 @@ add_filter( 'woocommerce_is_purchasable', 'zandi_vip_block_repurchase', 10, 2 );
 /**
  * Where a bounced VIP purchase returns to.
  *
- * The enrol handler sends a course back to its own page. The VIP has no page
- * yet — that is the design still waiting for the owner's choice — so until it
- * does, /courses/ is the honest place to land.
+ * The enrol handler sends a course back to its own page; the VIP goes back to
+ * /vip/, where the bounce notice is printed above the button.
  *
  * @param string $back Where the handler would send them.
  * @param string $slug What was being bought.
@@ -414,7 +433,7 @@ function zandi_vip_enrol_back( $back, $slug ) {
 		return $back;
 	}
 
-	return (string) apply_filters( 'zandi_vip_back_url', zandi_section_url( 'courses' ) );
+	return (string) apply_filters( 'zandi_vip_back_url', zandi_vip_url() );
 }
 add_filter( 'zandi_enrol_back_url', 'zandi_vip_enrol_back', 10, 2 );
 
@@ -754,4 +773,873 @@ function zandi_vip_receipt_line( $order ) {
 	}
 
 	return '';
+}
+
+/* =========================================================================
+ * 8. The pages: /vip/, the tile, the pass and the panel
+ *
+ * The owner's choices of 17 December 2026 — see the file header. Nothing here
+ * prints while the VIP cannot be bought, except /vip/ itself.
+ * ====================================================================== */
+
+/**
+ * The VIP page's slug.
+ *
+ * @return string
+ */
+function zandi_vip_page_slug() {
+	return (string) apply_filters( 'zandi_vip_page_slug', 'vip' );
+}
+
+/**
+ * Whether the current request is /vip/.
+ *
+ * @return bool
+ */
+function zandi_is_vip_page() {
+	return (bool) get_query_var( 'zandi_vip' );
+}
+
+/**
+ * The VIP page's address, with the «ساده» permalink fallback every route has.
+ *
+ * @return string
+ */
+function zandi_vip_url() {
+	return zandi_pretty_permalinks()
+		? home_url( '/' . zandi_vip_page_slug() . '/' )
+		: home_url( '/?zandi_vip=1' );
+}
+
+/**
+ * Whether /vip/ asks search engines to stay away.
+ *
+ * True until the product is linked and can be bought. Before that the page
+ * answers so the owner can read it, but it sells something nobody can buy, so
+ * it is neither indexed nor in the sitemap. The day the product is on sale it
+ * is both, with nothing to change here.
+ *
+ * @return bool
+ */
+function zandi_vip_noindex() {
+	return (bool) apply_filters( 'zandi_vip_noindex', ! zandi_vip_on_sale() );
+}
+
+/**
+ * Whether to offer the VIP to whoever is looking: it is on sale and they do
+ * not have it. The tile and the pass both ask this.
+ *
+ * @return bool
+ */
+function zandi_vip_offer_visible() {
+	if ( ! zandi_vip_on_sale() ) {
+		return false;
+	}
+
+	return ! ( is_user_logged_in() && zandi_student_is_vip( get_current_user_id() ) );
+}
+
+/**
+ * A count as a word, the way the headlines say it: «پنج دوره».
+ *
+ * @param int $count Count.
+ * @return string Persian digits past ten.
+ */
+function zandi_vip_count_word( $count ) {
+	$words = array( 1 => 'یک', 'دو', 'سه', 'چهار', 'پنج', 'شش', 'هفت', 'هشت', 'نه', 'ده' );
+	$count = (int) $count;
+
+	return isset( $words[ $count ] ) ? $words[ $count ] : zandi_fa_digits( (string) $count );
+}
+
+/**
+ * A count, in words or in Persian digits.
+ *
+ * @param int    $count Count.
+ * @param string $style 'word' or 'digit'.
+ * @return string
+ */
+function zandi_vip_count( $count, $style = 'word' ) {
+	return 'word' === $style ? zandi_vip_count_word( $count ) : zandi_fa_digits( (string) (int) $count );
+}
+
+/**
+ * The podcast's length as the page says it: 180 days is «شش ماه».
+ *
+ * A length that is not whole months is said in days rather than rounded.
+ *
+ * @param string $style 'word' or 'digit'.
+ * @return array{count:string,unit:string} Both empty when there is no podcast.
+ */
+function zandi_vip_podcast_length( $style = 'word' ) {
+	$days = zandi_vip_podcast_days();
+
+	if ( $days <= 0 ) {
+		return array( 'count' => '', 'unit' => '' );
+	}
+
+	if ( 0 === $days % 30 ) {
+		return array( 'count' => zandi_vip_count( intdiv( $days, 30 ), $style ), 'unit' => 'ماه' );
+	}
+
+	return array( 'count' => zandi_fa_digits( (string) $days ), 'unit' => 'روز' );
+}
+
+/**
+ * One session's length as a noun: «یک ساعت», «۹۰ دقیقه».
+ *
+ * zandi_vip_session_length_text() is the adjective, «یک ساعته».
+ *
+ * @return string Empty when no length is set.
+ */
+function zandi_vip_session_length_noun() {
+	$minutes = zandi_vip_offer()['session_minutes'];
+
+	if ( $minutes <= 0 ) {
+		return '';
+	}
+
+	return 60 === $minutes ? 'یک ساعت' : zandi_fa_digits( (string) $minutes ) . ' دقیقه';
+}
+
+/**
+ * Joins Persian list items: «الف، ب و ج».
+ *
+ * @param array<int,string> $items Items.
+ * @param string            $last  What goes before the last item.
+ * @return string
+ */
+function zandi_vip_join( $items, $last = ' و ' ) {
+	$items = array_values( array_filter( array_map( 'strval', (array) $items ), 'strlen' ) );
+
+	if ( count( $items ) < 2 ) {
+		return implode( '', $items );
+	}
+
+	$end = array_pop( $items );
+
+	return implode( '، ', $items ) . $last . $end;
+}
+
+/**
+ * What the VIP holds, in the words every headline is built from.
+ *
+ * Built rather than written out, so a VIP with a sixth course, or without the
+ * sessions, says so everywhere at once.
+ *
+ * @param string $style 'word' for «پنج دوره», 'digit' for «۵ دوره».
+ * @return array{courses:string,sessions:string,podcast:string}
+ */
+function zandi_vip_parts( $style = 'word' ) {
+	$sessions = zandi_vip_private_sessions();
+	$podcast  = zandi_vip_podcast_length( $style );
+
+	return array(
+		'courses'  => zandi_vip_count( count( zandi_vip_courses() ), $style ) . ' دوره',
+		'sessions' => $sessions ? zandi_vip_count( $sessions, $style ) . ' جلسه‌ی خصوصی با شیما' : '',
+		'podcast'  => '' !== $podcast['count'] ? $podcast['count'] . ' ' . $podcast['unit'] . ' پادکست' : '',
+	);
+}
+
+/**
+ * The headline: «پنج دوره و پنج جلسه‌ی خصوصی با شیما، با یک خرید».
+ *
+ * @return string
+ */
+function zandi_vip_headline() {
+	$parts = zandi_vip_parts( 'word' );
+
+	return zandi_vip_join( array( $parts['courses'], $parts['sessions'] ) ) . '، با یک خرید';
+}
+
+/**
+ * The line under a headline: «و شش ماه پادکست، همه با یک خرید».
+ *
+ * @param string $ending What everything comes with — «یک خرید», «یک لایسنس».
+ * @return string
+ */
+function zandi_vip_podcast_line( $ending ) {
+	$parts = zandi_vip_parts( 'word' );
+
+	return '' !== $parts['podcast']
+		? 'و ' . $parts['podcast'] . '، همه با ' . $ending
+		: 'همه با ' . $ending;
+}
+
+/**
+ * The VIP's courses by their short names: «پایه A1، متوسط A2، … و مکالمه A2».
+ *
+ * @return string Unescaped. Pass it through zandi_bidi().
+ */
+function zandi_vip_course_names() {
+	$names = array();
+
+	foreach ( zandi_vip_courses() as $slug ) {
+		$course = zandi_get_course( $slug );
+
+		if ( $course ) {
+			$name    = isset( $course['short_name'] ) ? $course['short_name'] : $course['title'];
+			$names[] = (string) preg_replace( '/^دوره\s+/u', '', $name );
+		}
+	}
+
+	return zandi_vip_join( $names );
+}
+
+/**
+ * A course's title without the emoji the course page ends it with.
+ *
+ * The page title is «… 🇫🇷»; in a list of five the flags would be five more
+ * things to look at.
+ *
+ * @param string $title Title.
+ * @return string
+ */
+function zandi_vip_plain_title( $title ) {
+	return trim( (string) preg_replace( '/[\x{1F000}-\x{1FAFF}\x{2600}-\x{27BF}\x{FE0F}\x{200D}\s]+$/u', '', (string) $title ) );
+}
+
+/**
+ * The VIP's courses, grouped the way the page lists them.
+ *
+ * Every line is the catalogue's own: the course's title, and its sessions and
+ * hours for a main course. A conversation course has no session count, so its
+ * first fact is a short «for whom» from the copy.
+ *
+ * @return array<string,array{title:string,note:string,courses:array}> Empty groups are left out.
+ */
+function zandi_vip_course_groups() {
+	$copy   = zandi_vip_page_copy();
+	$groups = array(
+		'main'         => array(
+			'title'   => $copy['main_title'],
+			'note'    => $copy['main_note'],
+			'courses' => array(),
+		),
+		'conversation' => array(
+			'title'   => $copy['conv_title'],
+			'note'    => $copy['conv_note'],
+			'courses' => array(),
+		),
+	);
+
+	foreach ( zandi_vip_courses() as $slug ) {
+		$course = zandi_get_course( $slug );
+
+		if ( ! $course ) {
+			continue;
+		}
+
+		$family = ( isset( $course['family'] ) && 'conversation' === $course['family'] ) ? 'conversation' : 'main';
+		$first  = 'conversation' === $family
+			? ( isset( $copy['conv_lines'][ $slug ] ) ? $copy['conv_lines'][ $slug ] : '' )
+			: ( isset( $course['sessions_text'] ) ? $course['sessions_text'] : '' );
+
+		$groups[ $family ]['courses'][] = array(
+			'slug'  => $slug,
+			'level' => isset( $course['level'] ) ? (string) $course['level'] : '',
+			'name'  => isset( $course['short_name'] ) ? $course['short_name'] : $course['title'],
+			'line'  => zandi_vip_plain_title( $course['title'] ),
+			// «،» and not «·»: a middle dot before «۱۶» reads as a Persian zero.
+			'meta'  => implode( '، ', array_filter( array( $first, isset( $course['hours_text'] ) ? (string) $course['hours_text'] : '' ) ) ),
+			'url'   => zandi_course_url( $slug ),
+		);
+	}
+
+	return array_filter(
+		$groups,
+		function ( $group ) {
+			return (bool) $group['courses'];
+		}
+	);
+}
+
+/**
+ * The four numbers under the VIP headline.
+ *
+ * @return array<int,array{value:string,label:string}>
+ */
+function zandi_vip_stats() {
+	$stats   = array();
+	$stats[] = array(
+		'value' => zandi_fa_digits( (string) count( zandi_vip_courses() ) ),
+		'label' => 'دوره',
+	);
+
+	if ( zandi_vip_private_sessions() ) {
+		$stats[] = array(
+			'value' => zandi_fa_digits( (string) zandi_vip_private_sessions() ),
+			'label' => 'جلسه‌ی خصوصی',
+		);
+	}
+
+	$podcast = zandi_vip_podcast_length( 'digit' );
+
+	if ( '' !== $podcast['count'] ) {
+		$stats[] = array(
+			'value' => $podcast['count'],
+			'label' => $podcast['unit'] . ' پادکست',
+		);
+	}
+
+	$stats[] = array(
+		'value' => '۱',
+		'label' => 'کلید لایسنس',
+	);
+
+	return $stats;
+}
+
+/**
+ * The «what is in it» lines on the price card.
+ *
+ * @return array<int,string> Unescaped. Pass each through zandi_bidi().
+ */
+function zandi_vip_includes_list() {
+	$items   = array( sprintf( '%s دوره با یک کلید لایسنس اسپات‌پلیر', zandi_vip_count_word( count( zandi_vip_courses() ) ) ) );
+	$length  = zandi_vip_session_length_text();
+	$podcast = zandi_vip_podcast_length( 'word' );
+
+	if ( zandi_vip_private_sessions() ) {
+		$items[] = trim( sprintf( '%1$s جلسه‌ی خصوصی %2$s با شیما', zandi_vip_count_word( zandi_vip_private_sessions() ), $length ) );
+	}
+
+	if ( '' !== $podcast['count'] ) {
+		$items[] = 'ماه' === $podcast['unit']
+			? sprintf( '%1$s ماه (%2$s روز) پادکست Bonjour Monjour', $podcast['count'], zandi_fa_digits( (string) zandi_vip_podcast_days() ) )
+			: sprintf( '%s روز پادکست Bonjour Monjour', $podcast['count'] );
+	}
+
+	return array_map( 'zandi_vip_tidy', $items );
+}
+
+/**
+ * Collapses the double space an empty slot leaves.
+ *
+ * @param string $text Text.
+ * @return string
+ */
+function zandi_vip_tidy( $text ) {
+	return trim( (string) preg_replace( '/\s{2,}/u', ' ', (string) $text ) );
+}
+
+/**
+ * The three explainers under «VIP یعنی چی؟».
+ *
+ * @return array<int,array{icon:string,title:string,body:string}>
+ */
+function zandi_vip_explainers() {
+	$copy    = zandi_vip_page_copy();
+	$courses = zandi_vip_count_word( count( zandi_vip_courses() ) );
+	$items   = array(
+		array(
+			'icon'  => 'key',
+			'title' => sprintf( $copy['explain_key_title'], $courses ),
+			'body'  => sprintf( $copy['explain_key_body'], $courses ),
+		),
+	);
+
+	if ( zandi_vip_private_sessions() ) {
+		$items[] = array(
+			'icon'  => 'user',
+			'title' => sprintf( $copy['explain_sessions_title'], zandi_vip_count_word( zandi_vip_private_sessions() ) ),
+			'body'  => zandi_vip_tidy( sprintf( $copy['explain_sessions_body'], zandi_vip_count_word( zandi_vip_private_sessions() ), zandi_vip_session_length_noun() ) ),
+		);
+	}
+
+	$podcast = zandi_vip_podcast_length( 'word' );
+
+	if ( '' !== $podcast['count'] ) {
+		$items[] = array(
+			'icon'  => 'mic',
+			'title' => sprintf( $copy['explain_podcast_title'], $podcast['count'] . ' ' . $podcast['unit'] ),
+			'body'  => sprintf( $copy['explain_podcast_body'], zandi_fa_digits( (string) zandi_vip_podcast_days() ) ),
+		);
+	}
+
+	return $items;
+}
+
+/**
+ * The four steps after buying.
+ *
+ * @return array<int,array{text:string,link:string,url:string}>
+ */
+function zandi_vip_steps() {
+	$copy  = zandi_vip_page_copy();
+	$count = zandi_vip_count_word( count( zandi_vip_courses() ) );
+	$steps = array(
+		array( 'text' => $copy['step_key'] ),
+		array( 'text' => sprintf( $copy['step_player'], $count ) ),
+	);
+
+	if ( zandi_vip_podcast_days() ) {
+		$steps[] = array( 'text' => $copy['step_podcast'] );
+	}
+
+	if ( zandi_vip_private_sessions() ) {
+		$steps[] = array(
+			'text' => $copy['step_sessions'],
+			'link' => $copy['step_sessions_link'],
+			'url'  => zandi_support_url(),
+		);
+	}
+
+	return $steps;
+}
+
+/**
+ * The questions at the foot of /vip/.
+ *
+ * The one about a course that is not in it is asked only while such a course
+ * exists and is «به‌زودی» — today مکالمه B1. The day it joins, the question goes.
+ *
+ * @return array<int,array{q:string,a:string}>
+ */
+function zandi_vip_faq() {
+	$copy  = zandi_vip_page_copy();
+	$count = zandi_vip_count_word( count( zandi_vip_courses() ) );
+	$faq   = array(
+		array(
+			'q' => $copy['faq_licence_q'],
+			'a' => sprintf( $copy['faq_licence_a'], $count ),
+		),
+	);
+
+	if ( zandi_vip_private_sessions() ) {
+		$faq[] = array(
+			'q' => $copy['faq_sessions_q'],
+			'a' => zandi_vip_tidy( sprintf( $copy['faq_sessions_a'], zandi_vip_session_length_noun() ) ),
+		);
+	}
+
+	$faq[] = array(
+		'q' => $copy['faq_support_q'],
+		'a' => $copy['faq_support_a'],
+	);
+
+	$catalogue = function_exists( 'zandi_courses_raw' ) ? zandi_courses_raw() : zandi_courses_data();
+
+	foreach ( $catalogue as $slug => $course ) {
+		if ( zandi_vip_includes( $slug ) || empty( $course['coming_soon'] ) || ! empty( $course['draft'] ) ) {
+			continue;
+		}
+
+		$name  = (string) preg_replace( '/^دوره\s+/u', '', isset( $course['short_name'] ) ? $course['short_name'] : $course['title'] );
+		$faq[] = array(
+			'q' => sprintf( $copy['faq_missing_q'], $name ),
+			'a' => sprintf( $copy['faq_missing_a'], $name ),
+		);
+	}
+
+	return $faq;
+}
+
+/**
+ * The VIP's buy control.
+ *
+ * A form to the same handler every course's button posts to, with `vip` as the
+ * course — zandi_woo_handle_enrol() reads the product through the course map,
+ * and the VIP is linked in that map. A student who has it gets their panel
+ * instead, and while it cannot be bought the contact page, which is staffed.
+ *
+ * @param array $args `id` and `class`.
+ * @return void
+ */
+function zandi_vip_control( $args = array() ) {
+	$args  = wp_parse_args(
+		$args,
+		array(
+			'id'    => '',
+			'class' => '',
+		)
+	);
+	$copy  = zandi_vip_page_copy();
+	$state = zandi_vip_enrol_state();
+	$id    = $args['id'] ? ' id="' . esc_attr( $args['id'] ) . '"' : '';
+	$class = trim( 'vip-btn ' . $args['class'] );
+
+	if ( 'owned' === $state ) {
+		printf(
+			'<a class="%1$s" href="%2$s"%3$s>%4$s</a>',
+			esc_attr( $class ),
+			esc_url( zandi_panel_url() . '#vip-key' ),
+			$id, // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Escaped above.
+			esc_html( $copy['owned_cta'] )
+		);
+		return;
+	}
+
+	if ( 'unavailable' === $state ) {
+		printf(
+			'<a class="%1$s" href="%2$s"%3$s>%4$s</a>',
+			esc_attr( $class ),
+			esc_url( zandi_support_url() ),
+			$id, // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Escaped above.
+			esc_html( $copy['unavailable_cta'] )
+		);
+		return;
+	}
+	?>
+	<form method="post" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>" class="vip-form"<?php echo $id; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Escaped above. ?>>
+		<input type="hidden" name="action" value="zandi_enrol">
+		<input type="hidden" name="course" value="<?php echo esc_attr( zandi_vip_slug() ); ?>">
+		<?php wp_nonce_field( 'zandi_enrol', 'zandi_enrol_nonce', false ); ?>
+		<button type="submit" class="<?php echo esc_attr( $class ); ?>"><?php echo esc_html( $copy['buy'] ); ?></button>
+	</form>
+	<?php
+}
+
+/**
+ * The VIP's price, formatted, or '' when the product has none to print.
+ *
+ * @return string
+ */
+function zandi_vip_price_text() {
+	$price = zandi_vip_price();
+
+	return $price > 0 ? zandi_price_toman( $price ) : '';
+}
+
+/**
+ * The tile under a course page's FIRST enrol button.
+ *
+ * Only there: under the other three it would be four offers of something else
+ * on a page that is selling this course. Only for a course the VIP holds, only
+ * while the VIP can be bought, and never to a student who already has it.
+ *
+ * A link, all of it, because the owner asked for a square to tap. It sits
+ * UNDER the button, never between the price and it.
+ *
+ * @param array|string $course Course array or slug.
+ * @return void
+ */
+function zandi_vip_tile( $course ) {
+	$slug = is_array( $course ) && isset( $course['slug'] ) ? (string) $course['slug'] : (string) $course;
+
+	if ( ! zandi_vip_includes( $slug ) || ! zandi_vip_offer_visible() ) {
+		return;
+	}
+
+	$copy  = zandi_vip_page_copy();
+	$parts = zandi_vip_parts( 'digit' );
+	$title = $parts['sessions'] ? $parts['courses'] . ' + ' . $parts['sessions'] : $parts['courses'];
+	?>
+	<a class="c-vip-tile" href="<?php echo esc_url( zandi_vip_url() ); ?>">
+		<span class="c-vip-tile__stub">
+			<?php zandi_icon( 'sparkle', array( 'class' => 'c-vip-tile__star', 'fill' => 'currentColor', 'stroke' => 0 ) ); ?>
+			<span class="c-vip-tile__mark" dir="ltr" lang="en">VIP</span>
+		</span>
+		<span class="c-vip-tile__body">
+			<span class="c-vip-tile__eyebrow"><?php echo esc_html( $copy['tile_eyebrow'] ); ?></span>
+			<span class="c-vip-tile__title"><?php echo esc_html( $title ); ?></span>
+			<span class="c-vip-tile__note"><?php echo esc_html( zandi_vip_podcast_line( 'یک خرید' ) ); ?></span>
+			<span class="c-vip-tile__more"><?php echo esc_html( $copy['tile_more'] ); ?><?php zandi_icon( zandi_chevron_forward(), array( 'class' => 'c-vip-tile__chev' ) ); ?></span>
+		</span>
+	</a>
+	<?php
+}
+
+/**
+ * The guilloché lines on the pass's stub — the engraving on a ticket.
+ *
+ * @return string SVG markup.
+ */
+function zandi_vip_guilloche() {
+	$width  = 96;
+	$height = 150;
+	$paths  = '';
+
+	for ( $y = -7; $y < $height + 14; $y += 7 ) {
+		$paths .= sprintf( '<path d="M0 %1$d Q 24 %2$d 48 %1$d T 96 %1$d"/>', $y, $y - 6 );
+		$paths .= sprintf( '<path d="M0 %1$d Q 24 %2$d 48 %1$d T 96 %1$d"/>', $y + 3, $y + 9 );
+	}
+
+	return sprintf(
+		'<svg class="vip-pass__lines" viewBox="0 0 %1$d %2$d" preserveAspectRatio="none" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="0.7">%3$s</svg>',
+		$width,
+		$height,
+		$paths
+	);
+}
+
+/**
+ * The rosette — rotated ellipses, the engraving on a banknote — that sits
+ * faintly in a corner of the VIP's navy panels. Decoration only.
+ *
+ * @param string $class Class for the wrapper.
+ * @return void
+ */
+function zandi_vip_rosette( $class ) {
+	$rings = '';
+
+	for ( $angle = 0; $angle < 180; $angle += 9 ) {
+		$rings .= sprintf( '<ellipse cx="100" cy="100" rx="92" ry="38" transform="rotate(%d 100 100)"/>', $angle );
+	}
+
+	printf(
+		'<svg class="%1$s" viewBox="0 0 200 200" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="0.35">%2$s</svg>',
+		esc_attr( 'vip-rosette ' . $class ),
+		$rings // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Built from integers above.
+	);
+}
+
+/**
+ * The pass at the top of /courses/.
+ *
+ * @return void
+ */
+function zandi_vip_pass() {
+	if ( ! zandi_vip_offer_visible() ) {
+		return;
+	}
+
+	$copy = zandi_vip_page_copy();
+	?>
+	<section class="vip-pass-band" aria-label="<?php echo esc_attr( $copy['pass_label'] ); ?>">
+		<div class="container">
+			<a class="vip-pass" href="<?php echo esc_url( zandi_vip_url() ); ?>">
+				<span class="vip-pass__stub" aria-hidden="true">
+					<?php echo zandi_vip_guilloche(); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Built from integers above. ?>
+					<span class="vip-pass__mark" dir="ltr">VIP</span>
+					<span class="vip-pass__word" dir="ltr">PASS</span>
+				</span>
+				<span class="vip-pass__body">
+					<span class="vip-pass__title"><?php echo esc_html( zandi_vip_headline() ); ?></span>
+					<span class="vip-pass__note"><?php echo esc_html( zandi_vip_podcast_line( 'یک لایسنس' ) ); ?></span>
+					<span class="vip-pass__more"><?php echo zandi_bidi( $copy['pass_more'] ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Escaped inside zandi_bidi(). ?><?php zandi_icon( zandi_chevron_forward(), array( 'class' => 'vip-pass__chev' ) ); ?></span>
+				</span>
+			</a>
+			<p class="vip-pass-band__list"><?php echo zandi_bidi( zandi_vip_course_names() ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Escaped inside zandi_bidi(). ?></p>
+		</div>
+	</section>
+	<?php
+}
+
+/**
+ * The VIP's own licence for a student: its key and the player's download link.
+ *
+ * Read off the VIP product, not off a course: a student who bought A1 before
+ * the VIP has A1's own key on the A1 entry, and this is the key that opens all
+ * five. From the same two places the course cards read, in the same order —
+ * the SpotPlayer plugin's own table first (zandi_spotplayer_fill_licences()),
+ * then the licence saved on the order line.
+ *
+ * @param int $user_id Student.
+ * @return array{code:string,download:string} Both empty while SpotPlayer has not issued it.
+ */
+function zandi_vip_licence( $user_id ) {
+	$user_id    = (int) $user_id;
+	$product_id = zandi_vip_product_id();
+	$none       = array(
+		'code'     => '',
+		'download' => '',
+	);
+
+	if ( ! $user_id || ! $product_id ) {
+		return $none;
+	}
+
+	if ( function_exists( 'zandi_spotplayer_licences_by_product' ) ) {
+		$spot = zandi_spotplayer_licences_by_product( $user_id );
+
+		if ( ! empty( $spot[ $product_id ]['code'] ) ) {
+			return array(
+				'code'     => (string) $spot[ $product_id ]['code'],
+				'download' => isset( $spot[ $product_id ]['download'] ) ? (string) $spot[ $product_id ]['download'] : '',
+			);
+		}
+	}
+
+	if ( function_exists( 'zandi_student_purchases' ) ) {
+		$purchases = zandi_student_purchases( $user_id );
+
+		if ( ! empty( $purchases['licences'][ $product_id ] ) ) {
+			return array(
+				'code'     => (string) $purchases['licences'][ $product_id ],
+				'download' => '',
+			);
+		}
+	}
+
+	return $none;
+}
+
+/**
+ * Adds «جلسه‌های خصوصی» to the panel's tabs, after «دوره‌های من», for a
+ * student who has the VIP — the card it points at is drawn in that order.
+ *
+ * @param array $items Tabs.
+ * @return array
+ */
+function zandi_vip_panel_nav( $items ) {
+	if ( ! zandi_vip_private_sessions() || ! is_user_logged_in() || ! zandi_student_is_vip( get_current_user_id() ) ) {
+		return $items;
+	}
+
+	$copy = zandi_vip_page_copy();
+
+	array_splice(
+		$items,
+		1,
+		0,
+		array(
+			array(
+				'label' => $copy['panel_nav'],
+				'url'   => '#vip-sessions',
+			),
+		)
+	);
+
+	return $items;
+}
+add_filter( 'zandi_panel_nav', 'zandi_vip_panel_nav' );
+
+/**
+ * Every word the VIP's pages print.
+ *
+ * Counts are slots, filled from zandi_vip_offer(), so a sixth course or a
+ * change to the sessions reaches every sentence. The sessions are never called
+ * «رایگان»: they are part of what VIP buys (owner, 17 December 2026), and
+ * tests/test-vip.php fails on the word anywhere in here.
+ *
+ * Booking the sessions through /contact/ is a placeholder until the owner
+ * says how she wants them booked.
+ *
+ * @return array<string,mixed>
+ */
+function zandi_vip_page_copy() {
+	return (array) apply_filters(
+		'zandi_vip_page_copy',
+		array(
+			// <head>.
+			'title'                  => 'VIP — همه‌ی دوره‌ها با یک خرید',
+			'meta'                   => 'VIP آکادمی زندی: %1$s، %2$s و %3$s Bonjour Monjour، با یک کلید لایسنس و یک خرید.',
+			'crumb'                  => 'VIP',
+
+			// The hero.
+			'lead_sessions'          => '%1$s جلسه‌ی %2$s و یک به یک با خود شیما',
+			'price_label'            => 'یک بار پرداخت',
+			'unit'                   => 'تومان',
+			'buy'                    => 'خرید VIP',
+			'owned_cta'              => 'رفتن به پنل',
+			'owned_note'             => 'تو عضو VIP هستی. کلید و دوره‌هات توی پنلت منتظرتن.',
+			'unavailable_cta'        => 'خرید با هماهنگی',
+
+			// VIP یعنی چی؟
+			'what_eyebrow'           => 'VIP یعنی چی؟',
+			'what_title'             => '%s چیز، با یک خرید',
+			'explain_key_title'      => 'یک کلید، %s دوره',
+			'explain_key_body'       => 'بعد از خرید یه کلید لایسنس توی پنلت می‌گیری. یک بار واردش کنی، هر %1$s دوره توی اسپات‌پلیر برات باز می‌شه؛ لازم نیست %1$s تا کلید نگه داری.',
+			'explain_sessions_title' => '%s جلسه‌ی خصوصی با شیما',
+			'explain_sessions_body'  => '%1$s جلسه‌ی آنلاین و یک به یک با خود شیما، هر کدوم %2$s. زمان هر جلسه رو با هم هماهنگ می‌کنیم.',
+			'explain_podcast_title'  => '%s پادکست Bonjour Monjour',
+			'explain_podcast_body'   => '%s روز عضویت گروه پادکست: ۱۰۰ قسمت کوتاه با متن کامل، هر قسمت حدود ۱۵ دقیقه.',
+
+			// The courses.
+			'courses_eyebrow'        => 'دوره‌های VIP',
+			'courses_title'          => '%s دوره، در دو مسیر',
+			'main_title'             => 'دوره‌های اصلی',
+			'main_note'              => 'پشتیبانی ۲۴ ساعته و مصاحبه‌ی پایان دوره',
+			'conv_title'             => 'دوره‌های مکالمه',
+			'conv_note'              => 'تمرکز کامل روی صحبت کردن',
+			'conv_lines'             => array(
+				'conversation-a1' => 'برای کسی که پایه A1 رو داره',
+				'conversation-a2' => 'هم‌زمان با دوره متوسط A2',
+				'conversation-b1' => 'هم‌زمان با دوره پیشرفته B1',
+			),
+			'course_more'            => 'جزئیات دوره',
+			'course_more_sr'         => 'جزئیات %s',
+
+			// The price card.
+			'price_eyebrow'          => 'قیمت VIP',
+			'pay'                    => 'پرداخت از ایران: درگاه بانکی · پرداخت از خارج: کارت به کارت',
+
+			// After buying.
+			'steps_eyebrow'          => 'بعد از خرید',
+			'steps_title'            => '%s قدم تا شروع',
+			'step_key'               => 'بعد از پرداخت، کلید لایسنس توی «پنل من» ظاهر می‌شه.',
+			'step_player'            => 'اسپات‌پلیر رو نصب کن و همون یک کلید رو واردش کن؛ هر %s دوره اضافه می‌شن.',
+			'step_podcast'           => 'از «پادکست من» تلگرامت رو وصل کن تا گروه پادکست برات باز بشه.',
+			'step_sessions'          => 'برای زمان جلسه‌های خصوصی، از %s با ما هماهنگ کن.',
+			'step_sessions_link'     => 'صفحه تماس',
+
+			// Questions.
+			'faq_eyebrow'            => 'سوال‌های رایج',
+			'faq_title'              => 'قبل از خرید بدون',
+			'faq_licence_q'          => 'لایسنس VIP چطوری کار می‌کنه؟',
+			'faq_licence_a'          => 'یه کلید می‌گیری که هر %1$s دوره رو با هم باز می‌کنه. اسپات‌پلیر رو نصب می‌کنی، کلید رو واردش می‌کنی و هر %1$s دوره توش ظاهر می‌شن.',
+			'faq_sessions_q'         => 'جلسه‌های خصوصی چطوری برگزار می‌شه؟',
+			'faq_sessions_a'         => 'آنلاین و یک به یک با خود شیما، هر جلسه %s. بعد از خرید، زمانشون رو از صفحه تماس هماهنگ می‌کنی.',
+			'faq_support_q'          => 'پشتیبانی و مصاحبه‌ی پایان دوره چی؟',
+			'faq_support_a'          => 'دوره‌های اصلی A1، A2 و B1 پشتیبانی ۲۴ ساعته و مصاحبه‌ی پایان دوره دارن، درست مثل وقتی جداگونه خریده بشن. دوره‌های مکالمه این دو تا رو ندارن.',
+			'faq_missing_q'          => '%s هم توشه؟',
+			'faq_missing_a'          => 'نه. %s هنوز منتشر نشده و جزو VIP نیست.',
+			'all_courses'            => 'همه‌ی دوره‌ها رو جداگونه ببین',
+
+			// The tile under a course page's first button.
+			'tile_eyebrow'           => 'یا همه با هم',
+			'tile_more'              => 'ببین چی داره',
+
+			// The pass on /courses/.
+			'pass_label'             => 'VIP — همه‌ی دوره‌ها با یک خرید',
+			'pass_more'              => 'ببین VIP چی داره',
+
+			// The panel.
+			'panel_badge'            => 'عضو VIP',
+			'panel_nav'              => 'جلسه‌های خصوصی',
+			'key_title'              => 'کلید VIP',
+			'key_label'              => 'کلید لایسنس اسپات پلیر · یکی برای هر %s دوره',
+			'key_sr'                 => 'کپی کلید VIP',
+			'key_pending'            => 'کلید VIP داره ساخته می‌شه',
+			'key_pending_body'       => 'معمولاً چند ثانیه بعد از پرداخت آماده می‌شه. اگه چند دقیقه گذشت و هنوز نیومد، از صفحه تماس بگو.',
+			'key_download'           => 'دانلود پلیر',
+			'key_help'               => 'چطور دوره‌ها رو باز کنم؟',
+			'key_steps'              => array(
+				'پلیر اسپات پلیر رو روی گوشی یا کامپیوترت نصب کن.',
+				'کلید لایسنس بالا رو کپی کن.',
+				'پلیر رو باز کن و کلید رو وارد کن تا هر %s دوره اضافه بشن.',
+			),
+			'tiles_note'             => 'هر %s دوره با همون یک کلید باز می‌شن',
+			'sessions_title'         => 'جلسه‌های خصوصی با شیما',
+			'sessions_count'         => '%1$s جلسه‌ی %2$s',
+			'sessions_body'          => 'آنلاین و یک به یک با خود شیما. زمان هر جلسه رو با ما هماهنگ کن.',
+			'sessions_cta'           => 'هماهنگ کردن جلسه',
+		)
+	);
+}
+
+/**
+ * The meta description for /vip/.
+ *
+ * @return string
+ */
+function zandi_vip_meta_description() {
+	$copy  = zandi_vip_page_copy();
+	$parts = zandi_vip_parts( 'word' );
+
+	return zandi_vip_tidy( sprintf( $copy['meta'], $parts['courses'] . ' فرانسه (' . zandi_vip_course_names() . ')', $parts['sessions'], $parts['podcast'] ) );
+}
+
+/**
+ * The hero's lead: «پنج دوره با یک کلید لایسنس، پنج جلسه‌ی یک ساعته و یک به یک
+ * با خود شیما، و شش ماه پادکست Bonjour Monjour.»
+ *
+ * @return string Unescaped. Pass it through zandi_bidi().
+ */
+function zandi_vip_lead() {
+	$copy     = zandi_vip_page_copy();
+	$parts    = zandi_vip_parts( 'word' );
+	$items    = array( $parts['courses'] . ' با یک کلید لایسنس' );
+	$sessions = zandi_vip_private_sessions();
+
+	if ( $sessions ) {
+		$items[] = zandi_vip_tidy( sprintf( $copy['lead_sessions'], zandi_vip_count_word( $sessions ), zandi_vip_session_length_text() ) );
+	}
+
+	if ( '' !== $parts['podcast'] ) {
+		$items[] = $parts['podcast'] . ' Bonjour Monjour';
+	}
+
+	return zandi_vip_join( $items, '، و ' ) . '.';
 }

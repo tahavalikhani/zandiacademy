@@ -16,6 +16,27 @@ defined( 'ABSPATH' ) || exit;
 
 $zandi_copy    = zandi_panel_copy();
 $zandi_courses = zandi_student_courses( $args['user']->ID );
+$zandi_owned   = $zandi_courses;
+
+/*
+ * A VIP STUDENT'S COURSES ARE TILES, NOT CARDS (option B, 17 December 2026).
+ * Their one key is in the «کلید VIP» card above, so a card per course would
+ * print the same key five times; a tile says which course and links to its
+ * page and its group. A course the student owns outside the VIP keeps its full
+ * card below the tiles.
+ */
+$zandi_vip_tiles = array();
+
+if ( ! empty( $args['vip'] ) ) {
+	foreach ( $zandi_courses as $zandi_index => $zandi_entry ) {
+		if ( ! empty( $zandi_entry['vip'] ) ) {
+			$zandi_vip_tiles[] = $zandi_entry;
+			unset( $zandi_courses[ $zandi_index ] );
+		}
+	}
+
+	$zandi_courses = array_values( $zandi_courses );
+}
 
 /*
  * ONCE, NOT ONCE PER CARD. zandi_podcast_state() reads a user-meta mirror, and
@@ -34,7 +55,7 @@ $zandi_podcast = ( $zandi_courses && function_exists( 'zandi_podcast_state' ) ) 
 <section class="panel-section" id="my-courses" aria-labelledby="my-courses-title">
 	<h2 class="panel-section__title" id="my-courses-title"><?php echo esc_html( $zandi_copy['courses_title'] ); ?></h2>
 
-	<?php if ( ! $zandi_courses ) : ?>
+	<?php if ( ! $zandi_courses && ! $zandi_vip_tiles ) : ?>
 
 		<div class="empty-note">
 			<p class="empty-note__title"><?php echo esc_html( $zandi_copy['courses_empty'] ); ?></p>
@@ -55,6 +76,58 @@ $zandi_podcast = ( $zandi_courses && function_exists( 'zandi_podcast_state' ) ) 
 
 	<?php else : ?>
 
+		<?php
+		if ( $zandi_vip_tiles ) :
+			$zandi_vip_copy = zandi_vip_page_copy();
+			?>
+			<ul class="panel-vip-courses">
+				<?php foreach ( $zandi_vip_tiles as $zandi_tile ) : ?>
+					<li class="panel-vip-course">
+						<?php if ( ! empty( $zandi_tile['level'] ) ) : ?>
+							<span class="panel-vip-course__code" dir="ltr" aria-hidden="true"><?php echo esc_html( $zandi_tile['level'] ); ?></span>
+						<?php endif; ?>
+
+						<h3 class="panel-vip-course__title"><?php echo zandi_bidi( $zandi_tile['title'] ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Escaped inside zandi_bidi(). ?></h3>
+
+						<p class="panel-vip-course__links">
+							<?php if ( ! empty( $zandi_tile['url'] ) ) : ?>
+								<a href="<?php echo esc_url( $zandi_tile['url'] ); ?>">
+									<?php echo esc_html( $zandi_copy['course_page'] ); ?>
+									<span class="screen-reader-text"><?php echo esc_html( ' — ' . $zandi_tile['title'] ); ?></span>
+									<?php zandi_icon( zandi_chevron_forward(), array( 'class' => 'panel-vip-course__chev' ) ); ?>
+								</a>
+							<?php endif; ?>
+
+							<?php
+							// The class's own group — the label is the panel's, the one
+							// string allowed to name the app (CLAUDE.md).
+							if ( ! empty( $zandi_tile['group'] ) ) :
+								?>
+								<a href="<?php echo esc_url( $zandi_tile['group'] ); ?>" target="_blank" rel="noopener noreferrer">
+									<span aria-hidden="true"><?php echo esc_html( $zandi_copy['course_group'] ); ?></span>
+									<span class="screen-reader-text"><?php echo esc_html( sprintf( $zandi_copy['course_group_sr'], $zandi_tile['title'] ) ); ?></span>
+									<?php zandi_icon( zandi_chevron_forward(), array( 'class' => 'panel-vip-course__chev' ) ); ?>
+								</a>
+							<?php endif; ?>
+						</p>
+					</li>
+				<?php endforeach; ?>
+
+				<?php
+				/*
+				 * Repeats what the key card already says, as the sixth cell of
+				 * the grid, so hidden from screen readers: the list is five
+				 * courses, and nothing is lost.
+				 */
+				?>
+				<li class="panel-vip-course panel-vip-course--note" aria-hidden="true">
+					<?php zandi_icon( 'key' ); ?>
+					<span><?php echo esc_html( sprintf( $zandi_vip_copy['tiles_note'], zandi_vip_count_word( count( zandi_vip_courses() ) ) ) ); ?></span>
+				</li>
+			</ul>
+		<?php endif; ?>
+
+		<?php if ( $zandi_courses ) : ?>
 		<ul class="panel-courses">
 			<?php foreach ( $zandi_courses as $zandi_course ) : ?>
 				<li class="card panel-course">
@@ -261,9 +334,10 @@ $zandi_podcast = ( $zandi_courses && function_exists( 'zandi_podcast_state' ) ) 
 				</li>
 			<?php endforeach; ?>
 		</ul>
+		<?php endif; ?>
 
 		<?php
-		$zandi_next = zandi_panel_next_course( $zandi_courses );
+		$zandi_next = zandi_panel_next_course( $zandi_owned );
 
 		if ( $zandi_next ) :
 			?>

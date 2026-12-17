@@ -1084,6 +1084,89 @@ function zandi_course_has_price( $course, $unit = 'toman' ) {
 }
 
 /**
+ * The price a course is about to go up to, or 0.
+ *
+ * THE OWNER'S PRICE RISE (17 December 2026): A1, A2 and B1 go up «soon» —
+ * ۱۳٬۹۹۰٬۰۰۰، ۱۵٬۹۹۰٬۰۰۰ and ۱۷٬۹۹۰٬۰۰۰ تومان — and until then each page shows
+ * the new price crossed out beside today's, labelled «قیمت جدید به‌زودی:».
+ * She asked for no date: not a date, not a count of days.
+ *
+ * The figure is never written in this file. It is the linked product's
+ * «قیمت عادی» while the product has a «قیمت فروش ویژه» below it, read by
+ * zandi_woo_live_prices() into `price_next_toman` — WooCommerce's own sale, so
+ * the two numbers live side by side in one product editor and cannot drift.
+ * Deleting the sale price is the price rise: the cross goes, the new price is
+ * the price, and checkout charges it, all from the same edit.
+ *
+ * Nothing here is a «was» price. The label says the crossed number is the
+ * coming one, and that is the only honest way to cross out a number nobody
+ * has ever paid.
+ *
+ * @param array<string,mixed> $course A course from zandi_courses_data().
+ * @return int Toman, or 0 when there is nothing to announce.
+ */
+function zandi_course_next_price( $course ) {
+	$next = isset( $course['price_next_toman'] ) ? (int) $course['price_next_toman'] : 0;
+	$now  = isset( $course['price_toman'] ) ? (int) $course['price_toman'] : 0;
+
+	return ( $now > 0 && $next > $now ) ? $next : 0;
+}
+
+/**
+ * The words around the coming price.
+ *
+ * @return array<string,string>
+ */
+function zandi_price_next_copy() {
+	return (array) apply_filters(
+		'zandi_price_next_copy',
+		array(
+			'label' => 'قیمت جدید به‌زودی:',
+			'unit'  => 'تومان',
+		)
+	);
+}
+
+/**
+ * «قیمت جدید به‌زودی: ۱۳٬۹۹۰٬۰۰۰ تومان», the number crossed.
+ *
+ * The cross is a diagonal drawn by CSS on the number alone, not
+ * `text-decoration: line-through`: a horizontal line runs exactly through the
+ * Persian zero, which is a dot at mid-height, and «۱۳٬۹۹۰٬۰۰۰» read as a bar
+ * (the owner circled it, 17 December 2026). «تومان» stays clear.
+ *
+ * A <span>, not <s> or <del>: a screen reader that announces those would call
+ * the coming price a deletion. Read aloud, the line says exactly what it
+ * means. With the cross removed — Windows' high-contrast mode drops
+ * backgrounds — it still says exactly what it means.
+ *
+ * @param int    $amount Toman.
+ * @param string $class  Extra classes for the line.
+ * @param string $tag    'p', or 'span' where the line sits inside a paragraph
+ *                       already — WooCommerce prints its price HTML in a <p>.
+ * @return string Escaped markup, or '' for no amount.
+ */
+function zandi_price_next_markup( $amount, $class = '', $tag = 'p' ) {
+	$amount = (int) $amount;
+	$tag    = 'span' === $tag ? 'span' : 'p';
+
+	if ( $amount <= 0 ) {
+		return '';
+	}
+
+	$copy = zandi_price_next_copy();
+
+	return sprintf(
+		'<%5$s class="%1$s"><span class="c-price-next__label">%2$s</span> <span class="c-price-next__value"><span class="c-price-next__amount">%3$s</span> <span class="c-price-next__unit">%4$s</span></span></%5$s>',
+		esc_attr( trim( 'c-price-next ' . $class ) ),
+		esc_html( $copy['label'] ),
+		esc_html( zandi_price_toman( $amount ) ),
+		esc_html( $copy['unit'] ),
+		$tag
+	);
+}
+
+/**
  * Whether a course page is still being written.
  *
  * A draft is reachable at its own address, so the owner can read it on the real

@@ -26,7 +26,15 @@ $course = $args['course'];
 			 * Only when there is a price to show. A course that is not on sale,
 			 * or whose product is not linked yet, has none, and «۰ تومان» on a
 			 * button is worse than no number.
+			 *
+			 * While the price is about to rise, the coming figure sits above the
+			 * button, crossed — the button keeps today's, which is what checkout
+			 * will charge.
 			 */
+			if ( zandi_course_on_sale( $course['slug'] ) && zandi_course_has_price( $course ) ) {
+				echo zandi_price_next_markup( zandi_course_next_price( $course ), 'c-price-next--center' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Escaped in zandi_price_next_markup().
+			}
+
 			zandi_enrol_control(
 				$course,
 				array(
