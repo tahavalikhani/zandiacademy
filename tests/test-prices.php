@@ -9,11 +9,16 @@
  * page shows the new price crossed out, labelled «قیمت جدید به‌زودی:», with
  * today's price bolder above it. NO DATE: she struck it out of the design.
  *
- * It is WooCommerce's own sale. «قیمت عادی» is the new price, «قیمت فروش ویژه»
- * today's; deleting the sale price IS the rise. What is pinned:
+ * The coming prices are in inc/courses.php (since 18 December 2026: from a
+ * WooCommerce sale alone, nothing showed until six fields were filled in
+ * wp-admin, and her A1 page had no line). A sale on the product still names its
+ * own. Setting a product's price to the new figure IS the rise. What is pinned:
  *
- *   - the crossed price comes from the product, and only while it is on sale
- *     with a regular price above today's — never from a number in the code;
+ *   - the catalogue announces A1, A2 and B1 with nothing set in wp-admin, and
+ *     never a conversation course;
+ *   - a crossed price shows only while it is above today's live price, so
+ *     raising the product's price ends the line by itself;
+ *   - a product on sale names its own coming price, over the catalogue's;
  *   - the hero, the closing block and the other-courses row all print it, and
  *     a course with no rise prints exactly what it printed before;
  *   - no date, no countdown, nothing that can go stale;
@@ -117,6 +122,31 @@ $zandi_copy = implode( ' ', zandi_price_next_copy() );
 check_true( 'no date in the copy — she struck it out', 0 === preg_match( '/[۰-۹0-9]|(?<!\p{L})(دی|بهمن|روز|تا)(?!\p{L})/u', $zandi_copy ) );
 
 /* ---------------------------------------------------------------------- */
+echo "\n— From the catalogue, with nothing set in wp-admin —\n";
+
+/*
+ * 18 December 2026: the owner's A1 page showed no line. It came only from a
+ * WooCommerce sale on the product, and none had been set. Her figures are now
+ * in inc/courses.php, so the line is there the moment the theme is.
+ *
+ * Asked in a process of its own, with no WooCommerce file loaded:
+ * zandi_courses_data() and the product map are both cached for the request,
+ * so asking here would fix them as «nothing linked» for every check below.
+ */
+$zandi_probe = shell_exec(
+	escapeshellarg( PHP_BINARY ) . ' -r ' . escapeshellarg(
+		'require ' . var_export( __DIR__ . '/wp-stub.php', true ) . '; foreach ( array( "content", "courses" ) as $f ) { require ZANDI_THEME . "/inc/$f.php"; } $o = array(); foreach ( zandi_courses_data() as $s => $c ) { $o[ $s ] = zandi_course_next_price( $c ); } echo json_encode( $o );'
+	)
+);
+$zandi_catalogue = (array) json_decode( (string) $zandi_probe, true );
+check( 'A1 announces ۱۳٬۹۹۰٬۰۰۰ with no product linked', $zandi_catalogue['a1'] ?? null, 13990000 );
+check( 'A2 announces ۱۵٬۹۹۰٬۰۰۰', $zandi_catalogue['a2'] ?? null, 15990000 );
+check( 'B1 announces ۱۷٬۹۹۰٬۰۰۰', $zandi_catalogue['b1'] ?? null, 17990000 );
+foreach ( array( 'conversation-a1', 'conversation-a2', 'conversation-b1' ) as $zandi_conv_slug ) {
+	check( $zandi_conv_slug . ' announces nothing — not part of the rise', $zandi_catalogue[ $zandi_conv_slug ] ?? null, 0 );
+}
+
+/* ---------------------------------------------------------------------- */
 echo "\n— From the product: WooCommerce's own sale —\n";
 
 $zandi_products = array(
@@ -148,6 +178,47 @@ check( 'A1: today\'s price is the sale price', (int) $a1['price_toman'], 8970000
 check( 'A1: the coming price is the regular price', zandi_course_next_price( $a1 ), 13990000 );
 check( 'A2: the same, with its own figures', array( (int) $a2['price_toman'], zandi_course_next_price( $a2 ) ), array( 9970000, 15990000 ) );
 check( 'B1 with no sale price: the new price IS the price, and nothing is crossed', array( (int) $b1['price_toman'], zandi_course_next_price( $b1 ) ), array( 17990000, 0 ) );
+
+/*
+ * The products as the owner has them before touching the rise: linked, priced
+ * at today's figure, no sale. The catalogue's figure stands.
+ */
+/*
+ * The products as the owner has them before touching the rise: linked, priced
+ * at today's figure, no sale. The course data is cached for the request, so
+ * these go through the price filter itself, the way a fresh page load would.
+ */
+$zandi_saved     = array( $GLOBALS['stub_regular'], $GLOBALS['stub_sale'] );
+$zandi_catalogue = array(
+	'a1' => array( 'slug' => 'a1', 'price_toman' => 8970000, 'price_next_toman' => 13990000 ),
+	'a2' => array( 'slug' => 'a2', 'price_toman' => 9970000, 'price_next_toman' => 15990000 ),
+	'b1' => array( 'slug' => 'b1', 'price_toman' => 11970000, 'price_next_toman' => 17990000 ),
+);
+$zandi_load = function ( $slug ) use ( $zandi_catalogue ) {
+	$courses = zandi_woo_live_prices( $zandi_catalogue );
+	return $courses[ $slug ];
+};
+
+$GLOBALS['stub_regular'] = array( 101 => '8970000', 102 => '9970000', 103 => '11970000' );
+$GLOBALS['stub_sale']    = array();
+check(
+	'linked, today\'s price, no sale: the catalogue\'s coming prices show',
+	array( zandi_course_next_price( $zandi_load( 'a1' ) ), zandi_course_next_price( $zandi_load( 'a2' ) ), zandi_course_next_price( $zandi_load( 'b1' ) ) ),
+	array( 13990000, 15990000, 17990000 )
+);
+
+$GLOBALS['stub_regular'][101] = '13990000';
+check( 'the rise: A1\'s price set to ۱۳٬۹۹۰٬۰۰۰ — the line goes by itself', zandi_course_next_price( $zandi_load( 'a1' ) ), 0 );
+check( 'and A1 now costs it', (int) $zandi_load( 'a1' )['price_toman'], 13990000 );
+
+$GLOBALS['stub_regular'][101] = '14500000';
+check( 'a rise to another figure ends the line too — never a cross under a price that arrived', zandi_course_next_price( $zandi_load( 'a1' ) ), 0 );
+
+$GLOBALS['stub_regular'] = array( 101 => '12500000' );
+$GLOBALS['stub_sale']    = array( 101 => '8970000' );
+check( 'a sale set in wp-admin names its own coming price, over the catalogue\'s', zandi_course_next_price( $zandi_load( 'a1' ) ), 12500000 );
+
+list( $GLOBALS['stub_regular'], $GLOBALS['stub_sale'] ) = $zandi_saved;
 
 /* ---------------------------------------------------------------------- */
 echo "\n— On the page —\n";

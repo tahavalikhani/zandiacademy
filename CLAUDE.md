@@ -1078,22 +1078,28 @@ Full detail in [`README.md`](README.md).
     checked, not the administrator applying the code. The Jalali conversion is
     arithmetic, not ext-intl; `tests/test-coupons.php` checks it against ICU
     for every day of 1395–1415.
-  - **Never tick «به‌جز محصولات فروش ویژه» while «قیمت جدید به‌زودی» is on**:
-    that line IS a WooCommerce sale, so A1, A2 and B1 are sale items and the
-    code would apply to none of them. Saving such a coupon names the courses
-    it skips.
+  - **«به‌جز محصولات فروش ویژه» skips any course with a sale price set.** If
+    the owner ever shows the price rise through a WooCommerce sale instead of
+    the catalogue figures, A1, A2 and B1 become sale items and such a code
+    applies to none of them. Saving such a coupon names the courses it skips.
   - **The FAQ question** («کد تخفیف دارم؛ کجا واردش کنم؟») is on the homepage
     and `/contact/` list, every main course page and the conversation pages,
     after the instalments question, and only while codes are on. It is built
     from the field's own labels, so the two cannot drift.
-- **«قیمت جدید به‌زودی» is WooCommerce's own sale, read backwards.** On the
-  product, «قیمت عادی» holds the NEW price and «قیمت فروش ویژه» today's;
-  `zandi_course_price_next()` reads the regular price only while
-  `is_on_sale()`, and `zandi_course_next_price()` shows it only when it is
-  higher than today's. So the price rise is one edit — delete the sale price,
-  or schedule its end — and the cross disappears, the page and the checkout
-  charge the new price, and nothing in the repo changes. With no sale set,
-  nothing is crossed. The label says the crossed number is the COMING price:
+- **«قیمت جدید به‌زودی» comes from the catalogue, and the product can override
+  it.** Each main course carries the owner's coming price as `price_next_toman`
+  in `inc/courses.php` (A1 ۱۳٬۹۹۰٬۰۰۰، A2 ۱۵٬۹۹۰٬۰۰۰، B1 ۱۷٬۹۹۰٬۰۰۰).
+  `zandi_course_next_price()` shows it only while it is HIGHER than today's
+  price, and today's is the linked product's live price. **So the price rise is
+  one edit per product: set its price to the new figure.** The cross then
+  disappears by itself, and the page and the checkout charge the new price.
+  A WooCommerce sale on the product still works: «قیمت عادی» above a running
+  «قیمت فروش ویژه» replaces the catalogue's figure
+  (`zandi_course_price_next()`). **Until 18 December 2026 the sale was the ONLY
+  source**, so nothing showed until six fields were filled in wp-admin. The
+  owner's next screenshot of the A1 page had no line, and she asked why the
+  prices had not changed. `zandi_woo_live_prices()` must never write 0 over the
+  catalogue's figure; that is what hid it. The label says the crossed number is the COMING price:
   never write it as a «was» price, because nobody has ever paid it. **No date
   and no countdown** (owner, 17 December 2026). The cross is a diagonal
   gradient (`--cross` in `style.css`) on a span, not `<del>`: a straight
@@ -1609,7 +1615,7 @@ Answered by the owner on 29 July 2026. Do not re-ask these.
 | Instagram | `https://www.instagram.com/shima_zandi.fr` |
 | Course + podcast bundle | **Thirty days, all three main courses, decided 12 September 2026.** The conversation courses carry no gift (owner, 29 October 2026: «only for main courses»). Buying A1, A2 or B1 grants one month of پادکست Bonjour Monjour — the same length as the ماهانه plan, so the gift is worth ۵۹۰٬۰۰۰ تومان rather than being a token. It stacks onto whatever the student already had. Told on the course page under every «ثبت‌نام» button, on the WooCommerce receipt, and in the panel under the licence — as a small bonus card with «۳۰ روز رایگان» as its largest type. Two earlier versions were rejected — one too loud, one invisible — and the rule above records what each cost, so do not redesign it without reading that first. See the rule above before changing the number: it is one entry per course in `inc/courses.php` and one filter. |
 | VIP | **One product, decided 17 December 2026: A1, A2, B1, مکالمه A1, مکالمه A2 on one SpotPlayer licence, six months (180 days) of podcast and five private one-hour online sessions with Shima.** Price ۹۹٬۹۰۰٬۰۰۰ تومان, set on the product («99,900T» in her message). Yellow-gold, elegant, not loud. **Designs chosen the same day and built:** the navy tile under the first enrol button, the «VIP PASS» ticket on `/courses/`, a short `/vip/` page, and panel option «B». See the rule above. |
-| Price rise | **Announced 17 December 2026, no date given:** A1 ۱۳٬۹۹۰٬۰۰۰، A2 ۱۵٬۹۹۰٬۰۰۰، B1 ۱۷٬۹۹۰٬۰۰۰ تومان. Until then the course pages show «قیمت جدید به‌زودی:» with the new price crossed and today's price larger. No date and no countdown — both were drawn and the owner struck them. Euro unchanged. The conversation courses and VIP are not part of it. See the price-rise rule above. |
+| Price rise | **Announced 17 December 2026, no date given:** A1 ۱۳٬۹۹۰٬۰۰۰، A2 ۱۵٬۹۹۰٬۰۰۰، B1 ۱۷٬۹۹۰٬۰۰۰ تومان. Until then the course pages show «قیمت جدید به‌زودی:» with the new price crossed and today's price larger. No date and no countdown — both were drawn and the owner struck them. Euro unchanged. The conversation courses and VIP are not part of it. The figures are in `inc/courses.php` since 18 December 2026; on the day, the owner sets each product's price to the new figure and the line goes. See the price-rise rule above. |
 | Signup gift | **Seven days of پادکست Bonjour Monjour for signing up at `/free-podcast/`, decided 27 September 2026.** Only signups from that page; nowhere else on the site. Given at signup, no daily-visit condition — a three-day check-in was considered and dropped by the owner as too much to ask. No WooCommerce product: a free product anyone could add to the cart would be unlimited free days. On/off switch under تنظیمات ← همگانی. See the rule above. |
 | Course video hosting | **Self-hosted, decided 21 August 2026.** Aparat was the plan and was dropped: ads are its business model and there is no publisher-side way to disable them, so the owner cannot buy an ad-free embed at any price (the June 2025 pre-roll removal was reported as *موقتاً* and came back). The paid Iranian platforms — ابرآروان, نگاوید, کاویمو — are all real and ad-free, but they are priced for hosting a library and these are six short marketing clips; the course library itself is already on SpotPlayer. Files go in the Media Library, never in this repo — see the rule above. Revisit if a clip ever needs DRM or the traffic outgrows the host. |
 | Persian typeface | **Peyda — licensed and committed.** The owner bought Peyda 4 (SemiPro); the theme uses the `PeydaWeb-*` Font Family web build, and the five web weights are in `assets/fonts/peyda/`. fontiran confirmed that keeping them here is acceptable **on condition the repository stays private** — a public repo would be redistributing a paid font, so if it is ever opened up the files must be removed *and purged from history*. `zandi_peyda_files()` detects them and switches `--font-persian` over; delete them and the site falls back to Vazirmatn with nothing broken. See that folder's README. (This row said "NOT committed, blocked by `.gitignore`" until 10 August 2026. Neither was true.) |

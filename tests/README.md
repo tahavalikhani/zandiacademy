@@ -21,7 +21,7 @@ php tests/test-hero.php          # the homepage's two buttons: their words, and 
 php tests/test-conjugation.php   # /conjugation/: the rebuilt tables against Wiktionary's, every verb, every view
 php tests/test-seo.php           # what the site tells search engines about the academy and Shima
 php tests/test-vip.php           # VIP: five courses, one licence, the podcast days, the sessions, its pages and panel
-php tests/test-prices.php        # «قیمت جدید به‌زودی»: the crossed coming price, from a WooCommerce sale, with no date
+php tests/test-prices.php        # «قیمت جدید به‌زودی»: the crossed coming price, gone once the product's price rises, with no date
 php tests/test-coupons.php       # کد تخفیف: the checkout field without JS, the start date, the phone list, the FAQ
 php tests/test-checkout.php      # checkout's shape: the shortcode kept away from wpautop, one card of fields, a full-width summary
 ```

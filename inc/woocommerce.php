@@ -400,8 +400,9 @@ function zandi_course_price( $course ) {
  * The price a linked course goes up to, in Toman, or 0.
  *
  * The product's «قیمت عادی» while a «قیمت فروش ویژه» below it is running —
- * WooCommerce's own sale. zandi_course_next_price() in inc/courses.php says
- * why the owner's price rise is kept this way and not as a figure in code.
+ * WooCommerce's own sale. When there is none, the course's own
+ * `price_next_toman` in inc/courses.php stands instead;
+ * zandi_course_next_price() there says how the two fit together.
  *
  * is_on_sale() is WooCommerce's test, so a sale given an end date in the
  * product editor («زمان‌بندی») stops showing the cross on that date by itself.
@@ -463,8 +464,18 @@ function zandi_woo_live_prices( $courses ) {
 			continue;
 		}
 
-		$courses[ $slug ]['price_toman']      = zandi_course_price( $course );
-		$courses[ $slug ]['price_next_toman'] = zandi_course_price_next( $course );
+		$courses[ $slug ]['price_toman'] = zandi_course_price( $course );
+
+		/*
+		 * A sale on the product names the coming price; without one the
+		 * catalogue's own figure stands. Writing 0 over it here is what kept
+		 * «قیمت جدید به‌زودی» off every page until a sale was set in wp-admin.
+		 */
+		$next = zandi_course_price_next( $course );
+
+		if ( $next > 0 ) {
+			$courses[ $slug ]['price_next_toman'] = $next;
+		}
 	}
 
 	$running = false;

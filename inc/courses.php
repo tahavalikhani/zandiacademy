@@ -58,6 +58,14 @@ function zandi_courses_data() {
 				'price_euro'   => 219,
 				'podcast_days' => 30,
 
+				/*
+				 * The owner's price rise (17 December 2026): shown as «قیمت جدید
+				 * به‌زودی:» with this figure crossed, for as long as today's price
+				 * is lower. Raising the product's price to it in wp-admin ends the
+				 * line by itself. See zandi_course_next_price().
+				 */
+				'price_next_toman' => 13990000,
+
 				'about_title' => 'بیا یک بار برای همیشه، درست شروع کنیم',
 				'about_body'  => array(
 					'خیلی‌هامون فرانسه رو یه بار شروع کردیم و ول کردیم. یه اپلیکیشن، چند تا ویدیو یوتیوب، یه کلاس که سرش شلوغ بود. مشکل تو نبودی، مشکل این بود که هیچ‌کدوم از اینا یه مسیر نداشتن.',
@@ -218,6 +226,14 @@ function zandi_courses_data() {
 				'price_euro'   => 249,
 				'podcast_days' => 30,
 
+				/*
+				 * The owner's price rise (17 December 2026): shown as «قیمت جدید
+				 * به‌زودی:» with this figure crossed, for as long as today's price
+				 * is lower. Raising the product's price to it in wp-admin ends the
+				 * line by itself. See zandi_course_next_price().
+				 */
+				'price_next_toman' => 15990000,
+
 				'about_title' => 'جایی که فرانسه‌ت از «بلدم» می‌رسه به «می‌تونم»',
 				'about_body'  => array(
 					'سطح A1 بهت ابزار داد. A2 بهت آزادی می‌ده.',
@@ -367,6 +383,14 @@ function zandi_courses_data() {
 				'price_toman'  => 11970000,
 				'price_euro'   => 319,
 				'podcast_days' => 30,
+
+				/*
+				 * The owner's price rise (17 December 2026): shown as «قیمت جدید
+				 * به‌زودی:» with this figure crossed, for as long as today's price
+				 * is lower. Raising the product's price to it in wp-admin ends the
+				 * line by itself. See zandi_course_next_price().
+				 */
+				'price_next_toman' => 17990000,
 
 				'about_title' => 'از این‌جا به بعد، فرانسه زبان توئه',
 				'about_body'  => array(
@@ -1093,12 +1117,24 @@ function zandi_course_has_price( $course, $unit = 'toman' ) {
  * the new price crossed out beside today's, labelled «قیمت جدید به‌زودی:».
  * She asked for no date: not a date, not a count of days.
  *
- * The figure is never written in this file. It is the linked product's
- * «قیمت عادی» while the product has a «قیمت فروش ویژه» below it, read by
- * zandi_woo_live_prices() into `price_next_toman` — WooCommerce's own sale, so
- * the two numbers live side by side in one product editor and cannot drift.
- * Deleting the sale price is the price rise: the cross goes, the new price is
- * the price, and checkout charges it, all from the same edit.
+ * The figure has two sources, and the product wins:
+ *
+ *   - `price_next_toman` in each main course's entry above, the owner's own
+ *     figures. Until 18 December 2026 nothing was written here and the line
+ *     came only from a WooCommerce sale set on the product (next item). That
+ *     needed six fields filled in wp-admin, the right way round, before anything
+ *     showed, and the owner's next screenshot of the A1 page had no line on it.
+ *     From the catalogue it shows the moment the theme is deployed.
+ *   - The linked product's «قیمت عادی» while a «قیمت فروش ویژه» below it is
+ *     running, read by zandi_woo_live_prices(). It replaces the catalogue's
+ *     figure, so a sale set in wp-admin still says what it always said.
+ *
+ * Either way the line shows only while the coming price is ABOVE today's, and
+ * today's is the product's live price. So the price rise is one edit per
+ * product, the obvious one: set its price to the new figure. Today's price then
+ * equals the coming one, the cross goes, the new price is the price, and
+ * checkout charges it. A rise to any other figure, higher or lower, ends the
+ * line too; it can never cross out a price that has already arrived.
  *
  * Nothing here is a «was» price. The label says the crossed number is the
  * coming one, and that is the only honest way to cross out a number nobody
