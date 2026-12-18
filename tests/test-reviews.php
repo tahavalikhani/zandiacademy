@@ -65,6 +65,8 @@ $expected = array(
 	'بهاره سلطانی'       => '321db8e3d2e8c2c5ce4e797c88bf4c05',
 	'علی دانش'           => '89aac5fee5e746234abd0b57c86dc12b',
 	'ساغر'               => 'c3d7f24b86ff1e54e925e1e42124d011',
+	// 18 December 2026, from the owner's message: «صبا (A1, A2)».
+	'صبا'                => '1448ba806d05d0313a56f67a29d12e12',
 );
 
 $items = zandi_testimonials();
@@ -119,6 +121,13 @@ check( 'students who bought more than one course lead', $groups, $sorted );
 $names = wp_list_pluck( $items, 'name' );
 check( 'مهدیه is in the list', in_array( 'مهدیه ولیزاده', $names, true ), true );
 check( 'مهدیه is not the first card', 0 === array_search( 'مهدیه ولیزاده', $names, true ), false );
+
+// Added at the end of the array on 18 December 2026 so no card already on the
+// site moved: she leads with the other returning students, after عرفان, and
+// مهدیه is still third.
+check( 'صبا is a returning student', $byname['صبا']['courses'], array( 'a1', 'a2' ) );
+check( 'صبا follows عرفان', array_search( 'صبا', $names, true ) - array_search( 'عرفان مهدی زاده', $names, true ), 1 );
+check( 'مهدیه is still third', array_search( 'مهدیه ولیزاده', $names, true ), 2 );
 
 /* ==========================================================================
    3. The badge — levels only for a student who bought more than one course
