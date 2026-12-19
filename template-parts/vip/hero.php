@@ -14,6 +14,7 @@ defined( 'ABSPATH' ) || exit;
 
 $zandi_copy   = zandi_vip_page_copy();
 $zandi_price  = zandi_vip_price_text();
+$zandi_euro   = zandi_vip_price_euro_text();
 $zandi_state  = zandi_vip_enrol_state();
 $zandi_notice = function_exists( 'zandi_enrol_notice' ) ? zandi_enrol_notice() : '';
 ?>
@@ -62,6 +63,9 @@ $zandi_notice = function_exists( 'zandi_enrol_notice' ) ? zandi_enrol_notice() :
 					<span class="vip-hero__price-label"><?php echo esc_html( $zandi_copy['price_label'] ); ?></span>
 					<span class="vip-hero__price-value"><?php echo esc_html( $zandi_price ); ?> <span class="vip-hero__unit"><?php echo esc_html( $zandi_copy['unit'] ); ?></span></span>
 				</p>
+				<?php if ( '' !== $zandi_euro ) : ?>
+					<p class="vip-hero__alt"><?php echo esc_html( $zandi_copy['or'] ); ?> <span dir="ltr" class="latin"><?php echo esc_html( $zandi_euro ); ?></span></p>
+				<?php endif; ?>
 			<?php endif; ?>
 
 			<?php if ( 'owned' === $zandi_state ) : ?>

@@ -219,6 +219,32 @@
 	color: var(--vip-on-navy);
 }
 
+/*
+ * «یا ۱۰۰۰ €» — the price from outside Iran, under the Toman one and quieter,
+ * as on a course page. The hero's sits under the value, at the far end of the
+ * row from the label; the price card's sits under its number.
+ * Both are on navy, so the muted ink is the card's own, not --muted.
+ */
+.vip-hero__alt,
+.vip-buy__alt {
+	margin: 0;
+	font-size: 0.875rem;
+	color: var(--vip-on-navy);
+}
+
+/* A flex row, not text-align: style.css forces `start` on every <p> with
+   !important (the justification plugin), and justify-content is not that. */
+.vip-hero__alt {
+	display: flex;
+	justify-content: flex-end;
+	gap: 0.3em;
+	margin-block-start: -0.55rem;
+}
+
+.vip-buy__alt {
+	margin-block-start: -0.7rem;
+}
+
 .vip-hero__owned {
 	margin: 0;
 	font-size: 0.9rem;

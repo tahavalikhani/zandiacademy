@@ -63,8 +63,13 @@
  * from the catalogue, so adding مکالمه B1 when it launches changes the pages by
  * itself.
  *
- * NO PRICE IS WRITTEN HERE. The owner has not set one, and the product's price
- * is the price — the same rule the conversation courses launched under.
+ * NO TOMAN PRICE IS WRITTEN HERE. The product's price is the price — the same
+ * rule the conversation courses launched under — because it is what checkout
+ * charges. The owner's figure (۱۰۰ میلیون، 19 December 2026) is set on the
+ * product in wp-admin, and the pages print it short, «۱۰۰م تومان», at her
+ * request. The EURO price is written here, in zandi_vip_offer(), because
+ * WooCommerce sells in تومان and has nowhere to hold it — the same reason each
+ * course's euro price is in inc/courses.php.
  *
  * @package Zandi
  */
@@ -96,7 +101,10 @@ function zandi_vip_slug() {
  * site records that they are owed and says so, and the times are arranged by
  * hand.
  *
- * @return array{courses:array<int,string>,podcast_days:int,private_sessions:int,session_minutes:int}
+ * `price_euro` is the owner's €1000 (19 December 2026), for students paying
+ * from outside Iran. 0 prints no euro line.
+ *
+ * @return array{courses:array<int,string>,podcast_days:int,private_sessions:int,session_minutes:int,price_euro:int}
  */
 function zandi_vip_offer() {
 	/**
@@ -114,6 +122,7 @@ function zandi_vip_offer() {
 			'podcast_days'     => 180,
 			'private_sessions' => 5,
 			'session_minutes'  => 60,
+			'price_euro'       => 1000,
 		)
 	);
 
@@ -122,6 +131,7 @@ function zandi_vip_offer() {
 		'podcast_days'     => isset( $offer['podcast_days'] ) ? max( 0, (int) $offer['podcast_days'] ) : 0,
 		'private_sessions' => isset( $offer['private_sessions'] ) ? max( 0, (int) $offer['private_sessions'] ) : 0,
 		'session_minutes'  => isset( $offer['session_minutes'] ) ? max( 0, (int) $offer['session_minutes'] ) : 0,
+		'price_euro'       => isset( $offer['price_euro'] ) ? max( 0, (int) $offer['price_euro'] ) : 0,
 	);
 }
 
@@ -1291,14 +1301,32 @@ function zandi_vip_control( $args = array() ) {
 }
 
 /**
- * The VIP's price, formatted, or '' when the product has none to print.
+ * The VIP's price in millions — «۱۰۰م» — or '' when the product has none.
+ *
+ * Short at the owner's request (19 December 2026): «۱۰۰م تومان», not
+ * «۱۰۰٬۰۰۰٬۰۰۰». The templates print «تومان» after it.
  *
  * @return string
  */
 function zandi_vip_price_text() {
 	$price = zandi_vip_price();
 
-	return $price > 0 ? zandi_price_toman( $price ) : '';
+	return $price > 0 ? zandi_price_toman_short( $price ) : '';
+}
+
+/**
+ * The VIP's euro price, «۱۰۰۰ €», or '' when the offer carries none.
+ *
+ * Written the way a course page writes its euro line: Persian digits, no
+ * thousands separator, the sign after a no-break space. The caller isolates it
+ * left-to-right so the sign stays on the number's own side.
+ *
+ * @return string
+ */
+function zandi_vip_price_euro_text() {
+	$offer = zandi_vip_offer();
+
+	return $offer['price_euro'] > 0 ? zandi_fa_digits( (string) $offer['price_euro'] ) . "\u{00A0}€" : '';
 }
 
 /**
@@ -1521,6 +1549,7 @@ function zandi_vip_page_copy() {
 			'lead_sessions'          => '%1$s جلسه‌ی %2$s و یک به یک با خود شیما',
 			'price_label'            => 'یک بار پرداخت',
 			'unit'                   => 'تومان',
+			'or'                     => 'یا',
 			'buy'                    => 'خرید VIP',
 			'owned_cta'              => 'رفتن به پنل',
 			'owned_note'             => 'تو عضو VIP هستی. کلید و دوره‌هات توی پنلت منتظرتن.',

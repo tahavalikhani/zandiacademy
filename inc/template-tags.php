@@ -792,6 +792,31 @@ function zandi_price_toman( $amount ) {
 }
 
 /**
+ * A Toman price in millions, the way the owner writes it: «۱۰۰م».
+ *
+ * The owner's instruction for the VIP (19 December 2026): «۱۰۰م تومان», not
+ * «۱۰۰٬۰۰۰٬۰۰۰». A price that is not a whole number of millions keeps up to
+ * three decimals with the Persian decimal separator («۹۹٫۹م»), so nothing is
+ * rounded away. Under a million there is nothing to shorten and the full
+ * figure comes back. The caller prints «تومان» after it, as it does after
+ * zandi_price_toman().
+ *
+ * @param int $amount Amount in Toman.
+ * @return string
+ */
+function zandi_price_toman_short( $amount ) {
+	$amount = (int) $amount;
+
+	if ( $amount < 1000000 ) {
+		return zandi_price_toman( $amount );
+	}
+
+	$millions = rtrim( rtrim( number_format( $amount / 1000000, 3, '.', '' ), '0' ), '.' );
+
+	return zandi_fa_digits( str_replace( '.', '٫', $millions ) ) . 'م';
+}
+
+/**
  * A yes/no mark for the "who it is for" lists.
  *
  * Shape carries the meaning alongside colour — a ring for yes, a slash for no —

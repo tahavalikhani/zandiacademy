@@ -1265,10 +1265,18 @@ Full detail in [`README.md`](README.md).
     `/contact/` to arrange the times. That is a placeholder until the owner says
     how she wants them booked. `tests/test-vip.php` fails on «رایگان» anywhere
     in `zandi_vip_copy()`.
-  - **The price is the product's, never the code's.** The owner gave «99,900T»;
-    it was read as ۹۹٬۹۰۰٬۰۰۰ تومان («T» as هزار تومان). That is above the
-    five courses plus six months of podcast bought separately (۴۱٬۸۹۴٬۰۰۰ in
-    December 2026), so no page may print «اگه جداگونه بخری» next to it:
+  - **The Toman price is the product's, never the code's**, because it is what
+    checkout charges. Since 19 December 2026 it is ۱۰۰ میلیون تومان (it was
+    «99,900T», read as ۹۹٬۹۰۰٬۰۰۰), set on the product in wp-admin. **The pages
+    print it short, «۱۰۰م تومان», never «۱۰۰,۰۰۰,۰۰۰»** — the owner's
+    instruction, through `zandi_price_toman_short()`, which keeps a fraction
+    («۹۹٫۹م») rather than round it. The VIP only; course prices are still
+    written in full. **The euro price, €1000, is in `zandi_vip_offer()`**
+    (`price_euro`), because WooCommerce sells in تومان and has nowhere to hold
+    it, which is also why each course's euro is in `inc/courses.php`; it
+    prints «یا ۱۰۰۰ €» under both Toman prices on `/vip/`. The VIP is above
+    the five courses plus six months of podcast bought separately (۴۱٬۸۹۴٬۰۰۰
+    in December 2026), so no page may print «اگه جداگونه بخری» next to it:
     `zandi_vip_separate_total()` exists for the day it is lower, and must be
     compared against the price before it is shown.
   - **مکالمه B1 is not in it** while it is «به‌زودی». When it launches, adding it
@@ -1614,7 +1622,7 @@ Answered by the owner on 29 July 2026. Do not re-ask these.
 | Telegram | Three accounts, all in `zandi_contact()`. Support is **`https://t.me/tav_1089`** — questions, level checks, exercise corrections and interview scheduling. Shima's own is **`https://t.me/shima_zandi`**, shown in `/panel/` only. `https://t.me/zandiacademy_fr` is the public **channel**, not support (this row called it "the real support channel" until 2 September 2026, which is what sent students to a broadcast channel for help). Named only in `/contact/`, the footer and the panel — see the rule above. |
 | Instagram | `https://www.instagram.com/shima_zandi.fr` |
 | Course + podcast bundle | **Thirty days, all three main courses, decided 12 September 2026.** The conversation courses carry no gift (owner, 29 October 2026: «only for main courses»). Buying A1, A2 or B1 grants one month of پادکست Bonjour Monjour — the same length as the ماهانه plan, so the gift is worth ۵۹۰٬۰۰۰ تومان rather than being a token. It stacks onto whatever the student already had. Told on the course page under every «ثبت‌نام» button, on the WooCommerce receipt, and in the panel under the licence — as a small bonus card with «۳۰ روز رایگان» as its largest type. Two earlier versions were rejected — one too loud, one invisible — and the rule above records what each cost, so do not redesign it without reading that first. See the rule above before changing the number: it is one entry per course in `inc/courses.php` and one filter. |
-| VIP | **One product, decided 17 December 2026: A1, A2, B1, مکالمه A1, مکالمه A2 on one SpotPlayer licence, six months (180 days) of podcast and five private one-hour online sessions with Shima.** Price ۹۹٬۹۰۰٬۰۰۰ تومان, set on the product («99,900T» in her message). Yellow-gold, elegant, not loud. **Designs chosen the same day and built:** the navy tile under the first enrol button, the «VIP PASS» ticket on `/courses/`, a short `/vip/` page, and panel option «B». See the rule above. |
+| VIP | **One product, decided 17 December 2026: A1, A2, B1, مکالمه A1, مکالمه A2 on one SpotPlayer licence, six months (180 days) of podcast and five private one-hour online sessions with Shima.** Price ۱۰۰ میلیون تومان since 19 December 2026 (was «99,900T»), set on the product and printed «۱۰۰م تومان»; €1000 in `zandi_vip_offer()`. Yellow-gold, elegant, not loud. **Designs chosen the same day and built:** the navy tile under the first enrol button, the «VIP PASS» ticket on `/courses/`, a short `/vip/` page, and panel option «B». See the rule above. |
 | Price rise | **Announced 17 December 2026, no date given:** A1 ۱۳٬۹۹۰٬۰۰۰، A2 ۱۵٬۹۹۰٬۰۰۰، B1 ۱۷٬۹۹۰٬۰۰۰ تومان. Until then the course pages show «قیمت جدید به‌زودی:» with the new price crossed and today's price larger. No date and no countdown — both were drawn and the owner struck them. Euro unchanged. The conversation courses and VIP are not part of it. The figures are in `inc/courses.php` since 18 December 2026; on the day, the owner sets each product's price to the new figure and the line goes. See the price-rise rule above. |
 | Signup gift | **Seven days of پادکست Bonjour Monjour for signing up at `/free-podcast/`, decided 27 September 2026.** Only signups from that page; nowhere else on the site. Given at signup, no daily-visit condition — a three-day check-in was considered and dropped by the owner as too much to ask. No WooCommerce product: a free product anyone could add to the cart would be unlimited free days. On/off switch under تنظیمات ← همگانی. See the rule above. |
 | Course video hosting | **Self-hosted, decided 21 August 2026.** Aparat was the plan and was dropped: ads are its business model and there is no publisher-side way to disable them, so the owner cannot buy an ad-free embed at any price (the June 2025 pre-roll removal was reported as *موقتاً* and came back). The paid Iranian platforms — ابرآروان, نگاوید, کاویمو — are all real and ad-free, but they are priced for hosting a library and these are six short marketing clips; the course library itself is already on SpotPlayer. Files go in the Media Library, never in this repo — see the rule above. Revisit if a clip ever needs DRM or the traffic outgrows the host. |
