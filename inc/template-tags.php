@@ -792,14 +792,16 @@ function zandi_price_toman( $amount ) {
 }
 
 /**
- * A Toman price in millions, the way the owner writes it: «۱۰۰م».
+ * A Toman price in millions, the way the owner writes it: «۱۰۰ میلیون».
  *
- * The owner's instruction for the VIP (19 December 2026): «۱۰۰م تومان», not
- * «۱۰۰٬۰۰۰٬۰۰۰». A price that is not a whole number of millions keeps up to
- * three decimals with the Persian decimal separator («۹۹٫۹م»), so nothing is
- * rounded away. Under a million there is nothing to shorten and the full
- * figure comes back. The caller prints «تومان» after it, as it does after
- * zandi_price_toman().
+ * The owner's instruction for the VIP (19 December 2026): «۱۰۰ میلیون
+ * تومان», not «۱۰۰٬۰۰۰٬۰۰۰». She first asked for «۱۰۰م تومان» and changed it
+ * the same day; «۱۰۰م» also reads as «صدم», hundredth. A price that is not a
+ * whole number of millions keeps up to three decimals with the Persian decimal
+ * separator («۹۹٫۹ میلیون»), so nothing is rounded away. Under a million there
+ * is nothing to shorten and the full figure comes back. The space before
+ * «میلیون» is a no-break space, so the number and its word never wrap apart.
+ * The caller prints «تومان» after it, as it does after zandi_price_toman().
  *
  * @param int $amount Amount in Toman.
  * @return string
@@ -813,7 +815,7 @@ function zandi_price_toman_short( $amount ) {
 
 	$millions = rtrim( rtrim( number_format( $amount / 1000000, 3, '.', '' ), '0' ), '.' );
 
-	return zandi_fa_digits( str_replace( '.', '٫', $millions ) ) . 'م';
+	return zandi_fa_digits( str_replace( '.', '٫', $millions ) ) . "\u{00A0}میلیون";
 }
 
 /**

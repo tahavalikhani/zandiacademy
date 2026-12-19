@@ -66,7 +66,7 @@
  * NO TOMAN PRICE IS WRITTEN HERE. The product's price is the price — the same
  * rule the conversation courses launched under — because it is what checkout
  * charges. The owner's figure (۱۰۰ میلیون، 19 December 2026) is set on the
- * product in wp-admin, and the pages print it short, «۱۰۰م تومان», at her
+ * product in wp-admin, and the pages print it «۱۰۰ میلیون تومان», at her
  * request. The EURO price is written here, in zandi_vip_offer(), because
  * WooCommerce sells in تومان and has nowhere to hold it — the same reason each
  * course's euro price is in inc/courses.php.
@@ -1301,10 +1301,10 @@ function zandi_vip_control( $args = array() ) {
 }
 
 /**
- * The VIP's price in millions — «۱۰۰م» — or '' when the product has none.
+ * The VIP's price in millions — «۱۰۰ میلیون» — or '' when the product has none.
  *
- * Short at the owner's request (19 December 2026): «۱۰۰م تومان», not
- * «۱۰۰٬۰۰۰٬۰۰۰». The templates print «تومان» after it.
+ * In words at the owner's request (19 December 2026): «۱۰۰ میلیون تومان»,
+ * not «۱۰۰٬۰۰۰٬۰۰۰» and not «۱۰۰م». The templates print «تومان» after it.
  *
  * @return string
  */

@@ -418,10 +418,12 @@ check_true( 'no page copy calls the sessions free', false === mb_strpos( $zandi_
 check_true( 'no «اگه جداگونه بخری»: the VIP costs more than its parts', false === mb_strpos( $zandi_page_copy, 'جداگونه بخری' ) );
 
 $zandi_html = vip_page();
-// Short, the owner's way (19 December 2026): «۱۰۰م تومان», never the full figure.
-check_true( 'the page prints the product\'s price, short', false !== strpos( $zandi_html, '۱۰۰م <span class="vip-hero__unit">تومان</span>' ) );
-check( 'twice — the hero and the price card', preg_match_all( '/۱۰۰م <span class="vip-(hero|buy)__unit">تومان</', $zandi_html ), 2 );
+// In millions, the owner's way (19 December 2026): «۱۰۰ میلیون تومان», never
+// the full figure, and not «۱۰۰م» — her first wording, which also reads «صدم».
+check_true( 'the page prints the product\'s price, short', false !== strpos( $zandi_html, "۱۰۰\u{00A0}میلیون <span class=\"vip-hero__unit\">تومان</span>" ) );
+check( 'twice — the hero and the price card', preg_match_all( "/۱۰۰\u{00A0}میلیون <span class=\"vip-(hero|buy)__unit\">تومان</u", $zandi_html ), 2 );
 check_true( 'never «۱۰۰,۰۰۰,۰۰۰»', false === strpos( $zandi_html, '۱۰۰,۰۰۰,۰۰۰' ) );
+check_true( 'never «۱۰۰م»', false === strpos( $zandi_html, '۱۰۰م' ) );
 check( 'the euro price from the offer', zandi_vip_offer()['price_euro'], 1000 );
 check( 'written as a course page writes its euro', zandi_vip_price_euro_text(), "۱۰۰۰\u{00A0}€" );
 check( 'under both Toman prices, isolated left-to-right', substr_count( $zandi_html, 'یا <span dir="ltr" class="latin">۱۰۰۰' . "\u{00A0}" . '€</span>' ), 2 );
@@ -431,9 +433,9 @@ add_filter( 'zandi_vip_offer', $zandi_no_euro );
 check( 'no euro figure, no euro line', preg_match( '/vip-(hero|buy)__alt/', vip_page() ), 0 );
 remove_filter( 'zandi_vip_offer', $zandi_no_euro );
 
-check( 'short: a whole number of millions', zandi_price_toman_short( 100000000 ), '۱۰۰م' );
-check( 'short: a fraction keeps its digits, with the Persian separator', zandi_price_toman_short( 99900000 ), '۹۹٫۹م' );
-check( 'short: down to the thousand', zandi_price_toman_short( 8970000 ), '۸٫۹۷م' );
+check( 'short: a whole number of millions', zandi_price_toman_short( 100000000 ), "۱۰۰\u{00A0}میلیون" );
+check( 'short: a fraction keeps its digits, with the Persian separator', zandi_price_toman_short( 99900000 ), "۹۹٫۹\u{00A0}میلیون" );
+check( 'short: down to the thousand', zandi_price_toman_short( 8970000 ), "۸٫۹۷\u{00A0}میلیون" );
 check( 'short: under a million is the full figure', zandi_price_toman_short( 590000 ), '۵۹۰,۰۰۰' );
 check( 'two buy buttons, both posting `vip` to the course handler', substr_count( $zandi_html, 'name="course" value="vip"' ), 2 );
 check( 'and only one carries #enrol', substr_count( $zandi_html, 'id="enrol"' ), 1 );
