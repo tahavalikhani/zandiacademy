@@ -7,6 +7,7 @@ music.json: {"style": wedding|lift|street, "beat": seconds of one beat, "drop": 
   wedding  Persian 6/8 party (shish-o-hasht): santur, daf, tonbak, hand claps, a bright synth zurna. Harmonic minor.
   lift     elevator lounge (vibraphone, brushes) that becomes disco-funk when the band is full
   street   a street brass band: tuba, trumpets, snare, claps
+  musette  a Paris café band: accordion, two swinging guitars, double bass, brushes; claps, kick and a second accordion when it is full
 Written note by note here, synthesized from scratch: no samples, no copyright."""
 import sys, json
 import numpy as np
@@ -46,6 +47,10 @@ def zurna(m, d): t = T(d); f = hz(m); w = f * (1 + .007 * S(6, t) * np.minimum(1
 def vibe(m, d=.8): t = T(d); f = hz(m); return (S(f, t) + .3 * S(f * 4, t) * np.exp(-t / .05) + .1 * S(f * 10, t) * np.exp(-t / .012)) * (1 - .28 * S(5.6, t) ** 2) * np.exp(-t / .26) * np.minimum(1, t / .002) * .85
 def rhode(m, d=.6): t = T(d); f = hz(m); return end((np.sin(2 * np.pi * f * t + .9 * np.exp(-t / .2) * S(f, t)) + .16 * S(f * 7, t) * np.exp(-t / .03)) * np.exp(-t / .3) * np.minimum(1, t / .003) * .8)
 def brass(m, d): t = T(d); f = hz(m); x = saw(f * .997, t) + saw(f * 1.003, t, 1) + .7 * saw(f, t, 2); y = np.zeros(len(t)); a = lp(x, 1100); b = lp(x, 5200); e = np.minimum(1, t / .03) * np.exp(-t / .22); y = a * (1 - .6 * e) + b * e; return end(y * np.minimum(1, t / .014) * np.minimum(1, (d - t) / .03) * .42)
+def accord(m, d):                            # two reeds, a little apart: the musette sound
+    t = T(d); f = hz(m); x = sum((S(f * k * q, t, k) * a) for q in (.9965, 1.0045) for k, a in ((1, .8), (2, .55), (3, .62), (4, .3), (5, .34), (6, .14), (7, .18), (9, .08))); return end(lp(x, 6500) * np.minimum(1, t / .016) * np.minimum(1, (d - t) / .03) * (1 + .1 * S(6.2, t)) * .26)
+def gtr(ch, d=.16): t = T(d); return end((sum(sum(S(hz(m) * k, t + i * .004, k) * a * np.exp(-t / q) for k, a, q in ((1, .7, .09), (2, .5, .06), (3, .4, .045), (4, .22, .03), (6, .12, .02))) for i, m in enumerate(ch)) / len(ch) + bp(nz(d), 1800, 6000) * np.exp(-t / .008) * .22) * np.minimum(1, t / .002) * 1.3)
+def dbass(m, d): t = T(d); f = hz(m); return end((S(f, t) + .55 * S(2 * f, t) * np.exp(-t / .16) + .25 * S(3 * f, t) * np.exp(-t / .07) + bp(nz(d), 700, 2500) * np.exp(-t / .006) * .25) * np.exp(-t / (d * .9)) * np.minimum(1, t / .004) * 1.1)
 def tuba(m, d): t = T(d); f = hz(m); return end(np.tanh((saw(f, t) * .5 + S(f, t) * 1.1) * (1 + .6 * np.exp(-t / .03))) * np.minimum(1, t / .012) * np.exp(-t / (d * .8)))
 def bass(m, d): t = T(d); f = hz(m); return end(np.tanh((saw(f, t) * np.exp(-t / .06) * 1.1 + S(f, t)) * 1.7) * np.exp(-t / max(.1, d * .8)) * np.minimum(1, t / .003))
 def strings(ch, d): t = T(d); return end(lp(sum(saw(hz(m) * q, t, p) for m in ch for q, p in ((.995, 0), (1.004, 2))), 3600) / len(ch) * np.minimum(1, t / .05) * np.minimum(1, (d - t) / .06) * .7, 20)
@@ -104,6 +109,29 @@ elif ST == 'lift':                           # 4 beats, 16 steps; F major lounge
                 if s in (0, 6, 8, 14): put('bass', t, bass(rt + (7 if s in (6, 8) else 0), STEP * 2.4), .62)
                 if s in (0, 3, 7, 10): put('chord', t, sum(rhode(m, .34) for m in ch) / 4, .95)
                 if ml[s]: put('lead', t, vibe(ml[s]), .72, -.15)
+elif ST == 'musette':                        # 4 beats, swung eighths: 8 steps a bar; the accordion sings, the guitars pump on every beat
+    STEP = BEAT / 2; BAR = BEAT * 4; CH, MEL = C['ch'], C['mel']
+    for k in range(int(-DROP / BAR) - 2, int((LEN - DROP) / BAR) + 2):
+        b0 = DROP + k * BAR; ch, rt = CH[k % len(CH)]; ml = MEL[k % len(MEL)]
+        for s in range(8):
+            sw = .32 if s % 2 else 0; t = b0 + (s + sw) * STEP; F = full(t)
+            if t < -.2 or t >= FINAL - .02 or quiet(t): continue
+            if s % 2 == 0:
+                put('bass', t, dbass(rt + (0 if s % 4 == 0 else 7), BEAT * .92), .95 if F else .75)
+                put('chord', t, gtr(ch, .2 if s % 4 == 0 else .11), (.55 if s % 4 == 0 else .95) * (1 if F else .8), -.35)
+                if F: put('chord', t + .008, gtr([m + 12 for m in ch], .09), .35, .4)
+                if F: K(t, .95)
+                elif s == 0: K(t, .5)
+                put('hat', t, memo('b', brush), .4 if s % 4 else .24, .2)
+            else: put('hat', t, memo('h', hat), .24 if F else .15, .3)
+            if s in (2, 6): put('clap', t, memo('s', snare), .5 if F else .2); F and put('clap', t, memo('c', clap), .72)
+            if F and s in (3, 7): put('perc', t, memo('j', jing), .45, .4)
+            if ml[s]:
+                n = 1
+                while s + n < 8 and ml[s + n] is None: n += 1
+                d = STEP * n * .9; put('lead', t, accord(ml[s], d), .85 if F else .72, .1)
+                if F: put('lead', t, accord(ml[s] - 12, d), .42, -.3); put('lead', t, accord(min((m for m in [c + o for c in ch for o in (0, 12)] if m < ml[s] - 2), key=lambda m: ml[s] - m, default=ml[s] - 12), d), .4, .4)
+                else: put('lead', t, vibe(ml[s] + 12, .4), .14, -.4)
 else:                                        # street brass band: 2/4 counted as 4 beats, G harmonic minor
     STEP = BEAT / 4; BAR = BEAT * 4; CH = [([62, 67, 70], 43), ([62, 66, 69], 38), ([60, 63, 67], 36), ([62, 66, 72], 38)]
     MEL = [[79, _, 79, 78, 79, _, 82, _, 81, 79, 78, 79, 74, _, _, _], [78, _, 78, 76, 78, _, 81, _, 79, 78, 75, 78, 74, _, _, _], [75, _, 75, 74, 75, _, 79, _, 82, 81, 79, 77, 79, _, 75, _], [74, _, 78, _, 81, _, 84, _, 82, 81, 79, 78, 79, _, 74, 78]]
@@ -134,14 +162,14 @@ for a, b in FULL:
     if a > 1.2 and not quiet(a - .3): put('fx', a - BEAT * 3, riser(BEAT * 3 - .03), .5)
 for x in HITS + [FINAL]:
     put('fx', x, memo('cr', crash), .7); K(x, 1.15)
-ch, rt = CH[0]; put('bass', FINAL, bass(rt, 1.0), .9); put('chord', FINAL, stab(ch, 1.2), .8); put('lead', FINAL, (santur if ST == 'wedding' else vibe if ST == 'lift' else lambda m: brass(m, .5))(ch[0] + 12), .8)
+ch, rt = CH[0]; put('bass', FINAL, bass(rt, 1.0), .9); put('chord', FINAL, stab(ch, 1.2), .8); put('lead', FINAL, (santur if ST == 'wedding' else (lambda m: accord(m, .7)) if ST == 'musette' else vibe if ST == 'lift' else lambda m: brass(m, .5))(ch[0] + 12), .8)
 sc = np.ones(N)
 for kt in kicks:
     i = int(kt * SR); L = int(.15 * SR)
     if 0 <= i < N: n = min(L, N - i); sc[i:i + n] = np.minimum(sc[i:i + n], .4 + .6 * (np.arange(n) / L) ** .7)
 for b in ('bass', 'chord'): bus[b] *= sc[:, None]
 d = int(3 * STEP * SR); e = np.zeros_like(bus['lead']); e[d:, 0] = bus['lead'][:-d, 1] * .2; e[2 * d:, 1] += bus['lead'][:-2 * d, 0] * .12; bus['lead'] += e
-G = dict(wedding=dict(kick=.85, bass=.6, clap=.75, hat=.5, perc=.75, lead=.62, chord=.55, fx=.5), lift=dict(kick=.95, bass=.62, clap=.6, hat=.5, perc=.55, lead=.62, chord=.7, fx=.5), street=dict(kick=.9, bass=.72, clap=.62, hat=.45, perc=.6, lead=.6, chord=.6, fx=.5))[ST]
+G = dict(wedding=dict(kick=.85, bass=.6, clap=.75, hat=.5, perc=.75, lead=.62, chord=.55, fx=.5), lift=dict(kick=.95, bass=.62, clap=.6, hat=.5, perc=.55, lead=.62, chord=.7, fx=.5), musette=dict(kick=.8, bass=.72, clap=.55, hat=.5, perc=.55, lead=.72, chord=.72, fx=.45), street=dict(kick=.9, bass=.72, clap=.62, hat=.45, perc=.6, lead=.6, chord=.6, fx=.5))[ST]
 mix = sum(bus[b] * G[b] for b in bus)
 if C.get('light'):                           # the light parts, louder or softer by this many dB
     g = np.full(N, 10 ** (C['light'] / 20)); [g.__setitem__(slice(int(a * SR), int(b * SR)), 1.0) for a, b in FULL]; k = int(.06 * SR); mix *= np.convolve(np.pad(g, (k, k), 'edge'), np.ones(k) / k, 'same')[k:-k][:, None]

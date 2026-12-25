@@ -3,7 +3,7 @@ Object.entries({A: roof('a'), B: city, C: callS, D: neigh, E: bakery, F: shyS, G
 add(big('t0', 'مامانش به *کل', 36, 150) + big('t1', '*شهر گفته:', 200, 170)); outline('#t0,#t1'); $$('#t0 .w,#t1 .w').forEach(x => x.style.opacity = 1);
 function build() {
   const T = (l, k = 0) => lw(l, k), C = (l, k = 0) => T(l, k) - .1;
-  const cB = C(0, 5), cC = C(1), cD = C(1, 2) - .02, cE = C(1, 3), cF = C(2), cG = C(2, 5), cH = C(3), cI = C(4), cJ = C(5), cK = C(5, 3), cL = C(6), cM = C(7), cN = C(8), cO = C(9), cP = C(9, 5), cQ = T(10) - .08, cR = C(11), cS = C(12), cT = C(13), cU = C(13, 6), cV = C(14), cW = C(15), cX = C(16), LP = C(16, 2) + .02, cB2 = C(16, 5), LP2 = 39.86;
+  const cB = C(0, 5), cC = C(1), cD = C(1, 2) - .02, cE = C(1, 3), cF = C(2), cG = C(2, 5), cH = C(3), cI = C(4), cJ = C(5), cK = C(5, 3), cL = C(6), cM = C(7), cN = C(8), cO = C(9), cP = C(9, 5), cQ = T(10) - .08, cR = C(11), cS = C(12), cT = C(13), cU = C(13, 6), cV = C(14), cW = C(15), cX = C(16), LP = C(16, 2) + .02, cB2 = C(16, 5), LP2 = 40.96;
   [['A', 0, cB], ['B', cB, cC], ['C', cC, cD], ['D', cD, cE], ['E', cE, cF], ['F', cF, cG], ['G', cG, cH], ['H', cH, cI], ['I', cI, cJ], ['J', cJ, cK], ['K', cK, cL], ['L', cL, cM], ['M', cM, cN], ['N', cN, cO], ['O', cO, cP], ['P', cP, cQ], ['Q', cQ, cR], ['R', cR, cS], ['S', cS, cT], ['T', cT, cU], ['U', cU, cV], ['V', cV, cW], ['W', cW, cX], ['X', cX, LP], ['A', LP, cB2], ['B', cB2, LP2], ['A2', LP2]].forEach(x => show(...x));
   // ===== camera =====
   const A0 = [540, 800, 1.04], cR2 = T(11, 3) - .1, cS2 = T(12, 3) - .05, cV2 = T(14, 3) - .05;
@@ -20,7 +20,7 @@ function build() {
   cam('K', [[cK, 540, 800, 1.0], [cK + .8, 540, 800, 1.04, 'none'], [cL, 540, 640, 1.4, 'power2.in']]);
   cam('L', [[cL, 540, 760, 1.0], [T(6, 1) + .02, 540, 760, 1.04, 'none'], [T(6, 1) + .2, 700, 900, 1.4, 'power4.out'], [cM, 710, 910, 1.46, 'none']]);
   cam('M', [[cM, 540, 780, .96], [cN - .5, 540, 780, 1.02, 'none'], [cN, 540, 740, 1.12, 'power2.in']]);
-  cam('N', [[cN, 420, 700, 1.25], [cN + .4, 540, 740, 1.0, 'power3.out'], [cO, 540, 730, 1.03, 'none']]);
+  cam('N', [[cN, 420, 700, 1.25], [cN + .4, 540, 740, 1.0, 'power3.out'], [T(8, 4) - .08, 540, 735, 1.02, 'none'], [T(8, 4) + .06, 540, 715, 1.05, 'power4.out'], [T(8, 4) + .34, 540, 735, 1.0, 'power2.out'], [cO, 540, 730, 1.02, 'none']]);
   cam('O', [[cO, 540, 820, .92], [T(9, 3), 540, 800, 1.02, 'none'], [cP, 540, 740, 1.22, 'power1.in']]);
   cam('P', [[cP, 540, 760, 1.0], [cQ, 540, 800, 1.3, 'power1.in']]);
   cam('Q', [[cQ, 540, 700, 1.5], [cQ + .22, 540, 760, 1.0, 'power4.out'], [cR, 540, 760, 1.06, 'none']]);
@@ -78,6 +78,6 @@ function build() {
   cue(cT, 'rev', .35); cue(T(13, 2), 'ding', .35); cue(cU, 'success', .4); cue(cU, 'whoosh', .35);
   fl.fromTo('#mbb', {scale: 0, transformOrigin: '35% 100%'}, {scale: 1, duration: .26, ease: 'back.out(1.8)', immediateRender: false}, cV + .02); cue(cV + .02, 'pop', .6); fl.fromTo('#mb2', {scale: 0, transformOrigin: '35% 100%'}, {scale: 1, duration: .22, ease: 'back.out(1.8)', immediateRender: false}, cV2); cue(cV2, 'pop', .5); cue(T(14, 5) + .35, 'applause', .6); cue(T(14, 5) + .3, 'sparkle', .4);
   cue(cW, 'whoosh', .4); tapLink('l', cW + .3, T(15, 5) + .12); cue(cX, 'glitch', .35); cue(cX + .05, 'ding', .35); cue(LP - .06, 'whoosh', .4); cue(LP + .02, 'feedback', .35); cue(cB2, 'whoosh', .35); [0, 1, 2, 3].forEach(i => cue(cB2 + .1 + i * .1, 'pop', .35)); cue(LP2, 'whoosh', .4);
-  captions([[1, null, 0, [2, 1, 2]], [2, T(2, 5) - .1, 0, [5, -3]], [3, null, 0, [4]], [4, null, 0, [4]], [5, null, 0, [3, 4]], [6, null, 0, [3]], [7, null, 0, [2]], [8, null, 0, [4]], [9, cQ - .05, 0, [5, 1]], [11, null, 0, [5]], [12, cS2 - .05, 0, [4, -2]], [13, cV - .05, 0, [4, 3]], [15, null, 0, [4, 2]], [16, 40.3, 0, [2, 3, 3]]]);
+  captions([[1, null, 0, [2, 1, 2]], [2, T(2, 5) - .1, 0, [5, -3]], [3, null, 0, [4]], [4, null, 0, [4]], [5, null, 0, [3, 4]], [6, null, 0, [3]], [7, null, 0, [2]], [8, null, 0, [4, -1]], [9, cQ - .05, 0, [5, 1]], [11, null, 0, [5]], [12, cS2 - .05, 0, [4, -2]], [13, cV - .05, 0, [4, 3]], [15, null, 0, [4, 2]], [16, 41.4, 0, [2, 3, 3]]]);
 }
 start(build);

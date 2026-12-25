@@ -1,4 +1,6 @@
-# Drawn story reels, batch 3: Persian habits in Paris: waiting for the owner's approval
+# Drawn story reels, batch 3: Persian habits in Paris: approved 25 December 2026 («3. Approved (good😂)»)
+
+Made in tools/video/story-reels/reels/: 04-taarof (script 1), 05-soghati (script 2), 06-sir (script 3).
 
 Written 25 December 2026. The ask: «3 other scripts and they should be perfect», «this time maybe it can happen in Paris», «do not put hijab from now on». Nobody in the drawings wears a headscarf, the mothers and grandmothers included.
 
