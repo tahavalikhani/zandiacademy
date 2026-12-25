@@ -12,6 +12,7 @@ The brief, asked for on 25 December 2026 (typed by the account owner). A second 
 - Voice: a warm Persian ElevenLabs voice. Check the credits first. Aran (PEdcOLzbXYhL8IKOswXB) for the Persian story; French lines, above all a girl's, in Victoire, the Parisian voice (O31r762Gb3WFygrEOGh0) (25 December 2026). Never cut inside a sentence. Check every word.
 - Music: new and upbeat for each reel, clearly louder when nobody talks. Under the voice it stays low.
 - Change the scene or the camera at least every 3 seconds, so nobody's eyes get bored (the owner, 25 December 2026). tools/review.py measures it.
+- No hijab on anyone in the drawings from now on, the older women included (the owner, 25 December 2026). The first three reels were made before this. In the kit, do not use the hats scarf, granny, shawl, brim or veil for a woman's headscarf; mom, khale and the grandmothers in kit/home.js need hair instead.
 - Subtitles word by word, easy to read, never over something important.
 
 ## How to work
@@ -39,3 +40,4 @@ The recipe is in the repository tahavalikhani/video-editing: docs/series/story-f
 - Batch 2, written to that (../drafts/story-reels-batch-2.md): scripts 1, 2 and 3 approved the same day, with «make the edit perfect. Use an upbeat bg music». 4 and 5 have no verdict.
 - «Try to change the scene or camera every like 3 seconds so their eyes don't get bored.» Now in the brief above.
 - The three finished reels are sent; their verdict is not in yet.
+- Then: «give me 3 other scripts and they should be perfect», «this time maybe it can happen in Paris», «do not put hijab from now on», «save your work into Zandi Academy repository», «do not touch video editing repository». Written as batch 3 (../drafts/story-reels-batch-3.md), waiting for approval.

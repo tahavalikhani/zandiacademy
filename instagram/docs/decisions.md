@@ -55,3 +55,4 @@ Newest at the bottom. One line each: date, decision, her words if short.
 - 2026-12-25: Voices: Aran for the Persian story, Victoire for the French lines.
 - 2026-12-25: Editing rule: change the scene or the camera about every 3 seconds "so their eyes don't get" bored.
 - 2026-12-25: The three finished reels, their covers and captions sent. Waiting for a verdict.
+- 2026-12-25: No hijab in the drawings from now on. Three new scripts set in Paris asked for and written (drafts/story-reels-batch-3.md). Nothing is built before approval.
