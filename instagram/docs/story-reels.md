@@ -9,7 +9,7 @@ The brief, asked for on 25 December 2026 (typed by the account owner). A second 
 - Script: spoken Tehran Persian, 70 to 90 words, short lines, whole natural sentences, one narrator. Someone who has never heard of us must understand it.
 - Order: hook (at most 8 words), story, what we do in plain words, the offer, one call to action, a last line that returns to the hook.
 - The call to action is always the link in the bio, for the offline courses.
-- Voice: a warm Persian ElevenLabs voice. Check the credits first. Never cut inside a sentence. Check every word.
+- Voice: a warm Persian ElevenLabs voice. Check the credits first. Aran (PEdcOLzbXYhL8IKOswXB) for the Persian story; French lines, above all a girl's, in Victoire, the Parisian voice (O31r762Gb3WFygrEOGh0) (25 December 2026). Never cut inside a sentence. Check every word.
 - Music: new and upbeat for each reel, clearly louder when nobody talks. Under the voice it stays low.
 - Subtitles word by word, easy to read, never over something important.
 
@@ -32,4 +32,7 @@ The recipe is in the repository tahavalikhani/video-editing: docs/series/story-f
 - Never: a promise of a level by a date, a certificate, a refund, instalments, the 7 free podcast days. No price in a reel (prices are about to change).
 
 ## Liked and disliked
-Nothing yet: the first five scripts are in ../drafts/story-reels-batch-1.md, waiting for a verdict.
+- 25 December 2026, batch 1 (café, baguettes, cats, dusty book, washing machine): sent back. «The script should be more about Persian culture and something that they actually watch until the end.»
+- What is wanted instead: awkward moments everyone in Iran knows. The owner's own examples: at a خواستگاری the bride had said she speaks French and now she can't; a mother tells everyone her daughter speaks French, and when somebody tests her she can only say «oui». The end: if she had learned with our academy, this wouldn't have happened.
+- «They must be dramatic!!» So: high stakes, a frozen room, slow zooms, a heartbeat, and the answer kept until late.
+- Batch 2, written to that: ../drafts/story-reels-batch-2.md, waiting for a verdict.

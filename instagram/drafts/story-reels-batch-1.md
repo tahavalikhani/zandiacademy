@@ -1,4 +1,4 @@
-# Drawn story reels, batch 1: five scripts, waiting for approval
+# Drawn story reels, batch 1: NOT chosen (25 December 2026: «more about Persian culture»). See batch 2.
 
 Written 25 December 2026. Nothing is recorded or drawn before a script is approved. How these reels are made and the rules for them: ../docs/story-reels.md.
 
