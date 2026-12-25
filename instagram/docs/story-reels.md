@@ -1,0 +1,35 @@
+# Drawn story reels for @zandiacademy
+
+The brief, asked for on 25 December 2026 (typed by the account owner). A second kind of reel, next to the sentence reels: a funny cartoon story whose end sends people to the offline courses. Where this brief and brand-and-taste.md differ (bright colours, funny people, louder music in the gaps), this brief wins, for story reels only.
+
+## The brief
+- 30 to 40 s, 9:16. Every picture drawn with code: thick ink lines, bright colours, funny people. No real people.
+- One small, funny, everyday story about the viewer's own problem. Often the same scene twice: first it goes wrong, then right, with our help.
+- Every picture shows exactly what the voice says. The ending leads back to the first second (a loop).
+- Script: spoken Tehran Persian, 70 to 90 words, short lines, whole natural sentences, one narrator. Someone who has never heard of us must understand it.
+- Order: hook (at most 8 words), story, what we do in plain words, the offer, one call to action, a last line that returns to the hook.
+- The call to action is always the link in the bio, for the offline courses.
+- Voice: a warm Persian ElevenLabs voice. Check the credits first. Never cut inside a sentence. Check every word.
+- Music: new and upbeat for each reel, clearly louder when nobody talks. Under the voice it stays low.
+- Subtitles word by word, easy to read, never over something important.
+
+## How to work
+1. Show 3 to 5 scripts in a table (Persian | English) with one line on what people see. Build nothing before approval.
+2. After approval take the time it needs: quality over speed.
+3. Check the finished video from start to end: spelling, pictures, voice, music, loop.
+4. Send the video, a cover, and the caption as text to copy.
+5. Write likes and dislikes below. Explain everything in simple words.
+
+## The tools
+The recipe is in the repository tahavalikhani/video-editing: docs/series/story-film.md and docs/series/script-format.md, with the code in marketing/kit, marketing/tools and marketing/reels/36-grandma. After a script is approved, copy what is needed into ../tools/video/ here. Never change that repository, and never bring its app's name, logo, colours or offers here.
+
+## Facts the scripts may use (from the website's code, 25 December 2026)
+- Recorded video courses, watched any time, as many times as you like, with lifetime access.
+- A1 starts from zero. «از همون جلسه اول جمله می‌سازی». Conversation first, grammar behind it.
+- French as it is heard in the metro, in shops and in offices.
+- Main courses only (A1, A2, B1): 24-hour support, corrected homework, a 15-minute interview at the end.
+- Free placement test on the site.
+- Never: a promise of a level by a date, a certificate, a refund, instalments, the 7 free podcast days. No price in a reel (prices are about to change).
+
+## Liked and disliked
+Nothing yet: the first five scripts are in ../drafts/story-reels-batch-1.md, waiting for a verdict.
