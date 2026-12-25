@@ -49,3 +49,9 @@ Newest at the bottom. One line each: date, decision, her words if short.
 - 2026-12-10: Music and effects quieter: «our priority is for the voice to be heard». Everything but the voice now sits 10 dB under the October measurements (was 4), and the music dips 8 dB under the voice (was 6). For every reel from now on.
 - 2026-12-10: A second ElevenLabs account is connected (free plan). On the business-use terms of the free plan: «don't worry about the business use of the 11 Labs free plan, just create them».
 - 2026-12-10: All 15 rendered (60 fps, Victoire, take A of each generation, the quieter mix) and sent to her in three groups: phrase reels, conjugation, sentence breakdowns. Not approved yet: waiting for her verdict on the finished files.
+
+## Drawn story reels, batch 2, 25 December 2026
+- 2026-12-25: Scripts 1 (خواستگاری), 2 (مامانش به کل شهر گفته) and 3 (یه ترجمه، داشت عروسی رو به هم می‌زد) approved: "1. Approved: make the edit perfect. Use an upbeat bg music. 2. Approved 3. Approved". Scripts 4 and 5 were not mentioned.
+- 2026-12-25: Voices: Aran for the Persian story, Victoire for the French lines.
+- 2026-12-25: Editing rule: change the scene or the camera about every 3 seconds "so their eyes don't get" bored.
+- 2026-12-25: The three finished reels, their covers and captions sent. Waiting for a verdict.

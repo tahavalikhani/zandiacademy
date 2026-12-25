@@ -1,4 +1,4 @@
-# Drawn story reels, batch 2: dramatic Persian family moments, waiting for approval
+# Drawn story reels, batch 2: dramatic Persian family moments: 1, 2 and 3 approved on 25 December 2026, 4 and 5 have no verdict yet
 
 Written 25 December 2026, after batch 1 was sent back: «more about Persian culture and something that they actually watch until the end», then «They must be dramatic!!». Played like a TV soap: a secret, a frozen room, slow zooms, a heartbeat, then the reveal. 1 and 2 are the owner's own ideas. Aran tells the story in Persian; the woman's French lines (marked FR) are Victoire, the Parisian voice. The question asked in French is only written in the speech bubble, so the viewer waits for the reveal.
 

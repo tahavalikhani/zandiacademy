@@ -1,0 +1,30 @@
+/* the academy's drawn story reels: page, paper, subtitles, big words. Fonts come from the theme (Peyda is licensed: this repository stays private). */
+@font-face{font-family:Peyda;src:url(../../../../assets/fonts/peyda/PeydaWeb-Regular.woff2);font-weight:400}
+@font-face{font-family:Peyda;src:url(../../../../assets/fonts/peyda/PeydaWeb-SemiBold.woff2);font-weight:600}
+@font-face{font-family:Peyda;src:url(../../../../assets/fonts/peyda/PeydaWeb-Bold.woff2);font-weight:700}
+@font-face{font-family:Peyda;src:url(../../../../assets/fonts/peyda/PeydaWeb-Black.woff2);font-weight:900}
+@font-face{font-family:Playfair;src:url(../../../../assets/fonts/PlayfairDisplay-Variable.woff2);font-weight:400 900}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1080px;height:1920px;overflow:hidden;background:#0E1B3A}
+body{font-family:Peyda,sans-serif;color:#fff;-webkit-font-smoothing:antialiased}
+#stage{position:absolute;inset:0;overflow:hidden;background:#0E1B3A}
+#sv{position:absolute;inset:0;overflow:hidden;background:#12162E}
+#film{position:absolute;left:0;top:0;width:1080px;height:1920px;overflow:hidden}
+#film .shot{visibility:hidden}
+#world{position:absolute;left:0;top:70px;width:1080px;height:1920px}
+#paper{position:absolute;inset:0;mix-blend-mode:multiply;opacity:.5;background:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='540' height='540'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.55' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1  0 0 0 0 .97  0 0 0 0 .9  0 0 0 .55 0'/></filter><rect width='540' height='540' fill='white'/><rect width='540' height='540' filter='url(%23n)'/></svg>")}
+#vig2{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 42%,rgba(0,0,0,0) 54%,rgba(10,12,40,.5))}
+#flash{position:absolute;inset:0;background:#fff;opacity:0;pointer-events:none}
+#grain{position:absolute;inset:-200px;opacity:.06;pointer-events:none;mix-blend-mode:overlay;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='g'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/></filter><rect width='220' height='220' filter='url(%23g)'/></svg>")}
+.big{position:absolute;left:0;right:0;display:flex;justify-content:center;gap:.26em;white-space:nowrap;font-weight:900;color:#fff;line-height:1.25}
+.big .w{display:inline-block;opacity:0}
+.big .lm{color:#FFC83D}.big .rd{color:#FF5263}
+#caps{position:absolute;left:0;top:0;width:1080px;z-index:6}
+.cap2{position:absolute;left:0;right:0;top:1200px;display:flex;justify-content:center;gap:.27em;white-space:nowrap;font-size:74px;line-height:1.4;font-weight:900;color:#fff;visibility:hidden;-webkit-text-stroke:17px #131A38;paint-order:stroke fill;text-shadow:0 8px 0 rgba(19,26,56,.55)}
+.cap2 .w{opacity:0;display:inline-block}
+.cap2.fr{direction:ltr;font-family:Playfair,serif;font-weight:900;font-size:80px}
+.capfa{position:absolute;left:0;right:0;top:1318px;text-align:center;white-space:nowrap;font-size:52px;font-weight:700;color:#FFE7A8;opacity:0;-webkit-text-stroke:13px #131A38;paint-order:stroke fill;word-spacing:.06em}
+.spk{position:absolute;left:0;top:0;width:13px;height:13px;margin:-6px 0 0 -6px;border-radius:7px;opacity:0}
+#rw{position:absolute;inset:0;opacity:0;overflow:hidden}
+#rw .ln{position:absolute;left:-40px;width:1160px;background:rgba(255,255,255,.28)}
+#rwi{position:absolute;left:0;right:0;top:620px;display:flex;justify-content:center;color:#fff;filter:drop-shadow(0 10px 0 #131A38)}

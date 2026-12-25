@@ -184,6 +184,9 @@ tools/video/highlights/       The stories inside @zandiacademy's six
                               highlights. make.sh rebuilds them all.
 docs/video-style/phrase-reel/ The two approved phrase reels, kept WHOLE
                               (MP4) at the owner's request, 27 Nov 2026.
+tools/video/story-reels/      The drawn cartoon story reels (خواستگاری and
+                              the others). README there; the brief is
+                              instagram/docs/story-reels.md.
 docs/video-editing.md         How the owner's course videos are edited —
                               READ BEFORE TOUCHING A VIDEO. Reference frames
                               of the approved edit are in docs/video-style/.

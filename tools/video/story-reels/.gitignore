@@ -1,0 +1,8 @@
+node_modules/
+*.mp3
+*.wav
+*.mp4
+cover.png
+cover-grid.png
+cues.json
+el-*.json
