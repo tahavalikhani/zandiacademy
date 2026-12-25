@@ -27,4 +27,4 @@ Rules learned while making the first three:
 - A line's times come from the voice: `voice_join.py` stops with CUT INSIDE SPEECH when a window lies inside a word. Give that line its own window from a real silence.
 - What a French question means stays a secret until the reveal; the bubble alone shows it.
 
-State on 25 December 2026: 01 to 04 are finished. 05-soghati and 06-sir are drawn and their music is written, but `words.json` of 05 holds estimated times and the two French lines of 06 are a tone. What to record is in `reels/05-soghati/to-record.txt`. When the voices are recorded: write the takes' `el-*.json` and `plan.json`, run `mkvoice.py` and `voice_join.py`, set `end` in `reel.html` and the times in `music.json`, look at the stills, then `make.sh`.
+State on 25 December 2026: all six are finished. The code of 01 to 03 also speaks their French questions, but the owner said not to render those three again; the videos that were sent are older than the code.
